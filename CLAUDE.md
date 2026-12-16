@@ -11,6 +11,7 @@ npm test           # 테스트 (코드 변경 후 반드시)
 npm run typecheck  # 타입 검사
 npm run build      # 프로덕션 빌드 (typecheck 포함)
 npx tsx scripts/art-report.ts   # 비어 있는 아트 키 목록
+npx tsx scripts/art-report.ts --prompts   # 붙여넣을 수 있는 생성 프롬프트
 npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이션
 ```
 
@@ -44,7 +45,18 @@ npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이�
 8. **한국어 문장에는 `core/korean.ts` 의 조사 헬퍼를 쓴다.**
    `"${name} 은(는)"` 같은 문자열을 새로 만들지 않는다.
 
-9. 커밋 전에 `npm test` 와 `npm run build` 가 모두 통과해야 한다.
+9. **전투 중 화면은 엔진의 현재 값을 그리지 않는다.**
+   엔진은 명령 하나로 적의 반격까지 끝내므로, 그대로 그리면 결과만 툭 바뀐다.
+   `src/ui/battle/` 가 로그를 시간순으로 되먹여 '지금 보여줄 상태'를 만든다.
+   - `core/combat.ts` 에 `CombatEvent` 종류를 추가하면
+     `ui/battle/view.ts` 의 `durationOf` 와 `applyEvent` 에도 반드시 넣는다.
+     빠뜨리면 그 사건은 화면에서 그냥 지나간다.
+   - 전투 결과 정산은 `act(state, cmd, { deferSettle: true })` 로 미루고,
+     연출이 끝난 뒤 `settleCombat(state)` 를 부른다.
+   - 연출 유무와 상관없이 게임이 성립해야 한다. `설정 → 전투 연출 → 즉시` 로
+     전부 꺼도 진행에 문제가 없어야 한다.
+
+10. 커밋 전에 `npm test` 와 `npm run build` 가 모두 통과해야 한다.
 
 ## 문서
 

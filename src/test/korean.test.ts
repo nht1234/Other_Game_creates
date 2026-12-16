@@ -43,3 +43,32 @@ describe('w', () => {
     expect(w('드레이크', '이/가')).toBe('드레이크가');
   });
 });
+
+describe("'으로/로' 예외", () => {
+  it('받침이 있으면 으로', () => {
+    expect(josa('화상', '으로/로')).toBe('으로');
+    expect(josa('중독', '으로/로')).toBe('으로');
+  });
+
+  it('받침이 없으면 로', () => {
+    expect(josa('저주', '으로/로')).toBe('로');
+  });
+
+  it('ㄹ 받침은 로 (화살으로가 아니라 화살로)', () => {
+    expect(josa('화살', '으로/로')).toBe('로');
+    expect(josa('출혈', '으로/로')).toBe('로');
+  });
+});
+
+describe('전투 로그에 조사 미처리가 남아 있지 않다', () => {
+  it('모든 상태이상 이름이 조사와 붙는다', async () => {
+    const { registerContent } = await import('../content/index.ts');
+    const { registry } = await import('../core/registry.ts');
+    registerContent({ force: true });
+    for (const def of registry.effects.all()) {
+      for (const pair of ['은/는', '이/가', '을/를', '으로/로'] as const) {
+        expect(josa(def.name, pair)).not.toContain('(');
+      }
+    }
+  });
+});

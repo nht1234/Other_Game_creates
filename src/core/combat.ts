@@ -73,6 +73,13 @@ export type CombatPhase = 'awaitingInput' | 'resolving' | 'ended';
 export interface CombatState {
   rng: RngState;
   combatants: Combatant[];
+  /**
+   * 전투 시작 시점의 체력/마나.
+   *
+   * 엔진은 명령 하나로 여러 턴을 끝내므로, 화면이 과정을 되감아 보여주려면
+   * 출발점이 필요하다. 전투 요약이나 리플레이에도 쓸 수 있다.
+   */
+  start: Record<string, { hp: number; mp: number }>;
   /** 지금 행동할 차례인 개체 */
   activeId: string | null;
   phase: CombatPhase;
@@ -102,9 +109,11 @@ export function createCombat(
   enemies: Combatant[],
   seed: string | number,
 ): CombatState {
+  const combatants = [...party, ...enemies];
   const state: CombatState = {
     rng: createRng(seed),
-    combatants: [...party, ...enemies],
+    combatants,
+    start: Object.fromEntries(combatants.map((c) => [c.id, { hp: c.hp, mp: c.mp }])),
     activeId: null,
     phase: 'resolving',
     outcome: null,
@@ -225,6 +234,51 @@ export function activeCombatant(state: CombatState): Combatant | undefined {
   return find(state, state.activeId);
 }
 
+/**
+ * 앞으로 행동할 순서를 미리 계산한다. 상태를 바꾸지 않는다.
+ *
+ * 행동 게이지 방식은 "누가 언제 움직이는지"가 눈에 보이지 않으면
+ * 그냥 운에 맡기는 것처럼 느껴진다. UI가 순서를 보여주기 위한 함수다.
+ *
+ * 턴 중 속도가 바뀌는 효과까지는 반영하지 않는, 현재 시점 기준의 예측이다.
+ */
+export function previewTurnOrder(state: CombatState, count = 6): string[] {
+  if (isEnded(state)) return [];
+
+  const tracked = state.combatants
+    .filter(isAlive)
+    .map((c) => ({
+      id: c.id,
+      gauge: c.gauge,
+      speed: Math.max(1, currentStats(c).derived.speed),
+    }));
+  if (tracked.length === 0) return [];
+
+  // 이미 행동 차례인 개체가 있으면 그게 첫 순서다
+  const order: string[] = [];
+  if (state.activeId) {
+    const active = tracked.find((t) => t.id === state.activeId);
+    if (active) {
+      order.push(active.id);
+      active.gauge -= GAUGE_MAX;
+    }
+  }
+
+  let guard = 0;
+  while (order.length < count && guard++ < MAX_TICKS) {
+    const ready = tracked.filter((t) => t.gauge >= GAUGE_MAX);
+    if (ready.length > 0) {
+      ready.sort((a, b) => b.gauge - a.gauge || b.speed - a.speed);
+      const next = ready[0] as (typeof tracked)[number];
+      order.push(next.id);
+      next.gauge -= GAUGE_MAX;
+      continue;
+    }
+    for (const t of tracked) t.gauge += t.speed;
+  }
+  return order;
+}
+
 function chargeUntilReady(state: CombatState): Combatant | undefined {
   let ticks = 0;
   while (ticks++ < MAX_TICKS) {
@@ -288,7 +342,7 @@ function applyDotsAndHots(state: CombatState, actor: Combatant): void {
         targetId: actor.id,
         effectId: def.id,
         amount: healed,
-        text: `${w(actor.name, '이/가')} '${def.name}'(으)로 ${healed} 회복했다`,
+        text: `${w(actor.name, '이/가')} '${def.name}'${josa(def.name, '으로/로')} ${healed} 회복했다`,
       });
     } else {
       const dealt = dealDamage(actor, amount * effect.stacks);
@@ -297,7 +351,7 @@ function applyDotsAndHots(state: CombatState, actor: Combatant): void {
         targetId: actor.id,
         effectId: def.id,
         amount: dealt,
-        text: `${w(actor.name, '이/가')} '${def.name}'(으)로 ${dealt} 피해를 입었다`,
+        text: `${w(actor.name, '이/가')} '${def.name}'${josa(def.name, '으로/로')} ${dealt} 피해를 입었다`,
       });
       if (!isAlive(actor)) {
         push(state, { type: 'down', targetId: actor.id, text: `${w(actor.name, '이/가')} 쓰러졌다!` });

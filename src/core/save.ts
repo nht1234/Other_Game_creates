@@ -15,8 +15,20 @@ const BACKUP_KEY = 'gate-hunter:save:backup';
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
 const MIGRATIONS: Record<number, Migration> = {
-  // 예시:
-  // 1: (data) => ({ ...data, newField: 0, version: 2 }),
+  /**
+   * v1 → v2: CombatState에 전투 시작 스냅샷(start)이 생겼다.
+   * 공략 중에 저장된 세이브라면 현재 값으로 채운다. 그 전투의 연출 되감기만
+   * 조금 부정확해질 뿐, 진행에는 영향이 없다.
+   */
+  1: (data) => {
+    const run = (data as { run?: { combat?: Record<string, unknown> | null } }).run;
+    const combat = run?.combat;
+    if (combat && !combat.start) {
+      const combatants = (combat.combatants ?? []) as { id: string; hp: number; mp: number }[];
+      combat.start = Object.fromEntries(combatants.map((c) => [c.id, { hp: c.hp, mp: c.mp }]));
+    }
+    return { ...data, version: 2 };
+  },
 };
 
 export interface SaveSlotInfo {

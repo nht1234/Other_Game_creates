@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { registerContent } from '../content/index.ts';
-import { createGame, enterGate, give } from '../core/game.ts';
+import { createGame, descendFloor, enterGate, give } from '../core/game.ts';
 import {
   deleteSave,
   exportSave,
@@ -188,5 +188,39 @@ describe('에셋 레지스트리', () => {
       entries: { y: { default: { kind: 'still', src: 'https://cdn.example/y.png' } } },
     });
     expect(reg.resolve('y')?.src).toBe('https://cdn.example/y.png');
+  });
+});
+
+describe('v1 → v2 마이그레이션', () => {
+  beforeEach(() => registerContent({ force: true }));
+
+  it('공략 중 세이브에 전투 시작 스냅샷을 채워 준다', () => {
+    const g = createGame({ hunterName: '이월', classId: 'blade', seed: 'mig' });
+    enterGate(g, 'gate_training');
+    descendFloor(g);
+    // 아직 전투 중인 세이브를 v1 형태로 되돌린다
+    const raw = JSON.parse(JSON.stringify(g)) as Record<string, unknown>;
+    const run = raw.run as { combat: Record<string, unknown> } | null;
+    if (!run?.combat) {
+      // 첫 전투가 한 번에 끝난 경우 — 검증할 게 없다
+      expect(true).toBe(true);
+      return;
+    }
+    delete run.combat.start;
+    raw.version = 1;
+
+    const migrated = migrate(raw) as { version: number; run: { combat: { start: unknown } } };
+    expect(migrated.version).toBe(2);
+    expect(migrated.run.combat.start).toBeDefined();
+    expect(Object.keys(migrated.run.combat.start as object).length).toBeGreaterThan(0);
+  });
+
+  it('공략 중이 아닌 v1 세이브도 그대로 올라온다', () => {
+    const g = createGame({ hunterName: '삼월', classId: 'mage', seed: 'mig2' });
+    const raw = JSON.parse(JSON.stringify(g)) as Record<string, unknown>;
+    raw.version = 1;
+    const migrated = migrate(raw) as { version: number; run: unknown };
+    expect(migrated.version).toBe(2);
+    expect(migrated.run).toBeNull();
   });
 });

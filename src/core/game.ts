@@ -27,7 +27,7 @@ import type { RngState } from './rng.ts';
 import { createRng, int } from './rng.ts';
 import { w } from './korean.ts';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 export interface GameState {
   version: number;
@@ -197,7 +197,7 @@ export function enterGate(state: GameState, gateId: string): { ok: boolean; reas
 }
 
 /** 다음 층으로 내려간다. 전투가 시작되고, 적 선공이면 즉시 처리된다. */
-export function descendFloor(state: GameState): boolean {
+export function descendFloor(state: GameState, options: StepOptions = {}): boolean {
   const run = state.run;
   if (!run) return false;
   if (run.phase !== 'briefing' && run.phase !== 'floorCleared' && run.phase !== 'rest') return false;
@@ -207,7 +207,7 @@ export function descendFloor(state: GameState): boolean {
   descend(run, gate, party, state.rng);
   if (run.combat) advance(run.combat);
   syncParty(state, run.combat);
-  afterCombatStep(state);
+  if (!options.deferSettle) afterCombatStep(state);
   state.stats.deepestFloor = Math.max(state.stats.deepestFloor, run.floor);
   return true;
 }
@@ -228,7 +228,22 @@ export function restAtCamp(state: GameState): boolean {
 }
 
 /** 전투 중 플레이어 행동 */
-export function act(state: GameState, command: CombatCommand): boolean {
+export interface StepOptions {
+  /**
+   * 전투 종료 처리(보상 정산, 공략 종료)를 미룬다.
+   *
+   * 엔진은 명령 하나로 전투를 끝내버리므로, 그 자리에서 정산까지 하면
+   * 화면은 마지막 일격을 보여줄 틈이 없다. 연출이 있는 UI는 이걸 켜고,
+   * 재생이 끝난 뒤 settleCombat()을 부른다.
+   */
+  deferSettle?: boolean;
+}
+
+export function act(
+  state: GameState,
+  command: CombatCommand,
+  options: StepOptions = {},
+): boolean {
   const run = state.run;
   const combat = run?.combat;
   if (!run || !combat || combat.phase !== 'awaitingInput') return false;
@@ -242,6 +257,16 @@ export function act(state: GameState, command: CombatCommand): boolean {
 
   submitCommand(combat, command);
   syncParty(state, combat);
+  if (!options.deferSettle) afterCombatStep(state);
+  return true;
+}
+
+/**
+ * deferSettle로 미뤄둔 전투 종료 처리를 지금 끝낸다.
+ * 끝낼 게 없으면 false.
+ */
+export function settleCombat(state: GameState): boolean {
+  if (state.run?.combat?.phase !== 'ended') return false;
   afterCombatStep(state);
   return true;
 }

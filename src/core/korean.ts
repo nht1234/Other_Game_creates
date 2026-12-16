@@ -30,6 +30,18 @@ const LATIN_BATCHIM: Record<string, boolean> = {
   '2': false, '4': false, '5': false, '9': false,
 };
 
+/** 마지막 글자의 종성 코드(0~27). 한글이 아니면 null. */
+function finalJamo(word: string): number | null {
+  const trimmed = word.trim();
+  if (trimmed.length === 0) return null;
+  const code = trimmed.charCodeAt(trimmed.length - 1);
+  if (code < 0xac00 || code > 0xd7a3) return null;
+  return (code - 0xac00) % 28;
+}
+
+/** ㄹ 받침 — '으로/로' 가 '로' 를 쓰는 예외 */
+const JONG_RIEUL = 8;
+
 /** 마지막 글자에 받침이 있는지 판정한다. 판단 불가면 null. */
 export function hasBatchim(word: string): boolean | null {
   const trimmed = word.trim();
@@ -55,6 +67,8 @@ export function hasBatchim(word: string): boolean | null {
  */
 export function josa(word: string, pair: keyof typeof PAIRS | JosaPair): string {
   const [withB, withoutB] = Array.isArray(pair) ? pair : (PAIRS[pair] ?? ['', '']);
+  // '으로/로' 만은 ㄹ 받침이 예외다. '화살으로'가 아니라 '화살로'.
+  if (withB === '으로' && finalJamo(word) === JONG_RIEUL) return withoutB;
   const batchim = hasBatchim(word);
   if (batchim === null) return `${withB}(${withoutB})`;
   return batchim ? withB : withoutB;

@@ -37,6 +37,10 @@ core/             엔진 — 순수 TypeScript, DOM 없음
    ↓
 ui/               React
    ├─ store       GameState 구독 (useSyncExternalStore)
+   ├─ prefs       화면 설정 (연출 속도 등) — 세이브와 분리
+   ├─ battle/     전투 연출 — 엔진 로그를 시간순으로 되먹인다
+   │   ├─ view        BattleView 상태 + applyEvent + durationOf (순수 TS)
+   │   └─ usePlayback 타이머로 재생하는 React 훅
    ├─ components  Art, Bar, Chip, EffectIcons
    └─ screens     Awakening, Gates, Battle, Status, Skills, Inventory
 ```
@@ -61,6 +65,39 @@ checkEnd()           한쪽이 전멸하면 종료
 ```
 
 민첩이 높으면 게이지가 빨리 차서 자연스럽게 턴을 더 자주 얻는다.
+
+`previewTurnOrder()` 는 이 게이지 계산을 복사본 위에서 미리 돌려, 다가오는
+행동 순서를 알려 준다. 엔진 상태는 건드리지 않는다.
+
+## 전투 연출
+
+엔진은 명령 하나를 받으면 **전투가 멈출 때까지** 돌아간다. 플레이어 턴이
+끝나면 적들이 반격하고, 그 결과가 한 번에 돌아온다. 이걸 그대로 그리면
+숫자만 툭 바뀌고 화면에는 아무 일도 일어나지 않는다.
+
+그래서 UI는 엔진의 현재 값을 그리지 않는다.
+
+```
+CombatState.start        전투 시작 시점의 HP/MP 스냅샷 (엔진이 기록)
+   ↓
+startView()              여기서 출발하는 BattleView 를 만든다
+   ↓
+usePlayback()            log[played] 를 하나씩 꺼내
+   ├─ applyEvent()         BattleView 에 반영 (HP 감소, 모션, 팝업, 배너)
+   └─ durationOf()         그 사건이 차지할 시간만큼 기다림 ÷ 배속
+   ↓
+syncToEngine()           다 재생하면 엔진 최종값으로 맞춰 오차를 지운다
+```
+
+- **`view.units[id].hp` 가 화면이 그리는 체력**이다. `combatant.hp` 가 아니다.
+- `CombatEvent` 종류를 추가하면 `durationOf` 와 `applyEvent` 에도 넣어야 한다.
+  빠뜨리면 그 사건은 연출 없이 지나간다 (게임은 정상 동작한다).
+- 연출 도중 보상이 들어오면 전투가 끝나기도 전에 화면이 넘어간다. 그래서
+  `act(state, cmd, { deferSettle: true })` 로 정산을 미루고, 재생이 끝난 뒤
+  `settleCombat(state)` 를 부른다. 미루지 않으면 예전처럼 즉시 정산된다
+  (시뮬레이터와 테스트는 이 경로를 쓴다).
+- 속도와 토글은 `ui/prefs.ts` 에 있고 세이브가 아니라 브라우저에 따로 저장된다.
+  `즉시` 로 두면 연출을 건너뛴다. 연출을 전부 꺼도 게임은 성립해야 한다.
 
 ## 피해 계산
 

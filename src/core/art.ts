@@ -201,3 +201,20 @@ export const ELEMENT_TINT: Record<Element, string> = {
   holy: '#ffe9a8',
   poison: '#86d24a',
 };
+
+/**
+ * 아이디에서 안정적인 색을 뽑는다.
+ *
+ * 그림이 아직 없을 때 모든 몬스터가 똑같은 회색 상자로 보이면 구분이 안 된다.
+ * 같은 몬스터는 늘 같은 색을 갖도록 해 두면, 플레이스홀더만으로도
+ * "아까 그놈"을 알아볼 수 있다.
+ */
+export function hashTint(seed: string, saturation = 62, lightness = 58): string {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i += 1) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const hue = Math.abs(h) % 360;
+  return `hsl(${hue} ${saturation}% ${lightness}%)`;
+}

@@ -10,6 +10,7 @@ import { Inventory } from './screens/Inventory.tsx';
 import { Skills } from './screens/Skills.tsx';
 import { Status } from './screens/Status.tsx';
 import { store, useGame } from './store.ts';
+import { BATTLE_SPEEDS, setPref, usePrefs } from './prefs.ts';
 import { currentDerived } from '../core/hunter.ts';
 
 type Tab = 'gates' | 'status' | 'skills' | 'inventory' | 'system';
@@ -86,6 +87,88 @@ function TopBar({ game }: { game: GameState }): React.ReactElement {
   );
 }
 
+function PresentationSettings(): React.ReactElement {
+  const prefs = usePrefs();
+  return (
+    <div className="settings">
+      <div className="settings__row">
+        <div>
+          <strong>연출 속도</strong>
+          <p className="muted">전투 로그가 화면에 풀리는 속도입니다.</p>
+        </div>
+        <div className="speed-control">
+          {BATTLE_SPEEDS.map((s) => (
+            <button
+              type="button"
+              key={s}
+              className={`speed-control__btn ${
+                !prefs.skipBattleAnim && prefs.battleSpeed === s ? 'speed-control__btn--on' : ''
+              }`}
+              onClick={() => {
+                setPref('skipBattleAnim', false);
+                setPref('battleSpeed', s);
+              }}
+            >
+              {s}×
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`speed-control__btn ${prefs.skipBattleAnim ? 'speed-control__btn--on' : ''}`}
+            onClick={() => setPref('skipBattleAnim', !prefs.skipBattleAnim)}
+          >
+            즉시
+          </button>
+        </div>
+      </div>
+
+      <Toggle
+        label="피해 숫자"
+        hint="맞은 자리에 숫자가 떠오릅니다."
+        on={prefs.damageNumbers}
+        onToggle={() => setPref('damageNumbers', !prefs.damageNumbers)}
+      />
+      <Toggle
+        label="화면 흔들림"
+        hint="치명타나 격파 때 화면이 흔들립니다."
+        on={prefs.screenShake}
+        onToggle={() => setPref('screenShake', !prefs.screenShake)}
+      />
+    </div>
+  );
+}
+
+function Toggle({
+  label,
+  hint,
+  on,
+  onToggle,
+}: {
+  label: string;
+  hint: string;
+  on: boolean;
+  onToggle: () => void;
+}): React.ReactElement {
+  return (
+    <div className="settings__row">
+      <div>
+        <strong>{label}</strong>
+        <p className="muted">{hint}</p>
+      </div>
+      <button
+        type="button"
+        className={`toggle ${on ? 'toggle--on' : ''}`}
+        role="switch"
+        aria-checked={on}
+        aria-label={label}
+        onClick={onToggle}
+      >
+        <span className="toggle__knob" />
+      </button>
+    </div>
+  );
+}
+
 function System({ game }: { game: GameState }): React.ReactElement {
   const [code, setCode] = useState('');
   const [message, setMessage] = useState('');
@@ -110,6 +193,11 @@ function System({ game }: { game: GameState }): React.ReactElement {
           </div>
         </div>
       )}
+
+      <div className="panel">
+        <h3>전투 연출</h3>
+        <PresentationSettings />
+      </div>
 
       <div className="panel">
         <h3>저장</h3>

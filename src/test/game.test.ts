@@ -14,6 +14,7 @@ import {
   healAtBase,
   restAtCamp,
   sell,
+  settleCombat,
   take,
   unequip,
   useItemOutOfCombat,
@@ -417,5 +418,63 @@ describe('submitCommand 안전성', () => {
     const turn = combat.turn;
     submitCommand(combat, { type: 'skill', skillId: 'basic_attack' });
     expect(combat.turn).toBe(turn);
+  });
+});
+
+describe('연출을 위한 정산 미루기', () => {
+  beforeEach(() => registerContent({ force: true }));
+
+  it('deferSettle을 켜면 전투가 끝나도 보상이 들어오지 않는다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_training');
+    descendFloor(g, { deferSettle: true });
+    const gold = g.gold;
+    const exp = g.hunter.exp;
+
+    let guard = 0;
+    while (g.run?.combat?.phase === 'awaitingInput' && guard++ < 60) {
+      const foe = g.run.combat.combatants.find((c) => c.side === 'enemy' && !c.down);
+      act(g, { type: 'skill', skillId: 'basic_attack', targetId: foe?.id }, { deferSettle: true });
+    }
+
+    expect(g.run?.combat?.phase).toBe('ended');
+    // 정산 전 — 공략은 아직 '전투' 단계에 머물러 있어 연출을 끝까지 보여줄 수 있다
+    expect(g.run?.phase).toBe('combat');
+    expect(g.gold).toBe(gold);
+    expect(g.hunter.exp).toBe(exp);
+  });
+
+  it('settleCombat을 부르면 그때 정산된다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_training');
+    descendFloor(g, { deferSettle: true });
+
+    let guard = 0;
+    while (g.run?.combat?.phase === 'awaitingInput' && guard++ < 60) {
+      const foe = g.run.combat.combatants.find((c) => c.side === 'enemy' && !c.down);
+      act(g, { type: 'skill', skillId: 'basic_attack', targetId: foe?.id }, { deferSettle: true });
+    }
+    const won = g.run?.combat?.outcome === 'victory';
+
+    expect(settleCombat(g)).toBe(true);
+    if (won) {
+      expect(g.run === null || g.run.phase !== 'combat').toBe(true);
+    }
+    // 두 번 불러도 아무 일도 일어나지 않는다
+    expect(settleCombat(g)).toBe(false);
+  });
+
+  it('미루지 않으면 예전처럼 즉시 정산된다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_training');
+    descendFloor(g);
+
+    let guard = 0;
+    while (g.run?.combat?.phase === 'awaitingInput' && guard++ < 60) {
+      const foe = g.run.combat.combatants.find((c) => c.side === 'enemy' && !c.down);
+      act(g, { type: 'skill', skillId: 'basic_attack', targetId: foe?.id });
+    }
+    expect(g.run === null || g.run.phase !== 'combat').toBe(true);
+    expect(settleCombat(g)).toBe(false);
   });
 });

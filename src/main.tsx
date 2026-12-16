@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { registerContent, verifyContent } from './content/index.ts';
 import { loadAssetManifest } from './core/art.ts';
 import { App } from './ui/App.tsx';
+import { loadPrefs } from './ui/prefs.ts';
 import { store } from './ui/store.ts';
 import './ui/styles.css';
 
@@ -15,6 +16,7 @@ async function boot(): Promise<void> {
   // 아트가 아직 없어도 게임은 플레이스홀더로 정상 동작한다.
   await loadAssetManifest(import.meta.env.BASE_URL);
 
+  loadPrefs();
   store.loadFromStorage();
 
   const root = document.getElementById('root');
