@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { GameState } from '../core/game.ts';
-import { deleteSave, exportSave, importSave } from '../core/save.ts';
+import { deleteSave, exportSave, importSave, isUsingTemporaryStorage } from '../core/save.ts';
 import { Bar, RankBadge } from './components/Bars.tsx';
 import { Awakening } from './screens/Awakening.tsx';
 import { Gates } from './screens/Gates.tsx';
@@ -89,6 +89,8 @@ function TopBar({ game }: { game: GameState }): React.ReactElement {
 function System({ game }: { game: GameState }): React.ReactElement {
   const [code, setCode] = useState('');
   const [message, setMessage] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const temporary = isUsingTemporaryStorage();
 
   return (
     <div className="system">
@@ -96,6 +98,18 @@ function System({ game }: { game: GameState }): React.ReactElement {
         <h2>설정</h2>
         <p className="muted">진행 상황은 브라우저에 자동 저장됩니다.</p>
       </header>
+
+      {temporary && (
+        <div className="panel panel--notice">
+          <div>
+            <strong>이 환경에서는 브라우저 저장소를 쓸 수 없습니다</strong>
+            <p className="muted">
+              진행 상황이 탭을 닫으면 사라집니다. 이어서 하려면 아래에서 세이브를 내보내
+              텍스트로 보관해 두세요.
+            </p>
+          </div>
+        </div>
+      )}
 
       <div className="panel">
         <h3>저장</h3>
@@ -152,18 +166,28 @@ function System({ game }: { game: GameState }): React.ReactElement {
       <div className="panel panel--danger">
         <h3>기록 삭제</h3>
         <p className="muted">현재 헌터를 지우고 처음부터 다시 시작합니다. 되돌릴 수 없습니다.</p>
-        <button
-          type="button"
-          className="btn btn--danger"
-          onClick={() => {
-            if (confirm('정말 삭제하시겠습니까? 되돌릴 수 없습니다.')) {
-              deleteSave();
-              store.set(null);
-            }
-          }}
-        >
-          삭제하고 새로 각성
-        </button>
+        {confirmDelete ? (
+          <div className="panel__actions">
+            <button
+              type="button"
+              className="btn btn--danger"
+              onClick={() => {
+                deleteSave();
+                setConfirmDelete(false);
+                store.set(null);
+              }}
+            >
+              정말 삭제합니다
+            </button>
+            <button type="button" className="btn" onClick={() => setConfirmDelete(false)}>
+              취소
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="btn btn--danger" onClick={() => setConfirmDelete(true)}>
+            삭제하고 새로 각성
+          </button>
+        )}
       </div>
 
       {message && <p className="system__message">{message}</p>}

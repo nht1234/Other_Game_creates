@@ -28,20 +28,59 @@ export interface SaveSlotInfo {
   updatedAt?: number;
 }
 
-function storage(): Storage | null {
+/**
+ * localStorage를 못 쓰는 환경(사파리 프라이빗 모드, 샌드박스 iframe 등)을 위한 대체 저장소.
+ * 탭을 닫으면 사라지지만, 그 전까지는 저장/불러오기가 평소처럼 동작한다.
+ */
+class MemoryStorage implements Storage {
+  private map = new Map<string, string>();
+  get length(): number {
+    return this.map.size;
+  }
+  clear(): void {
+    this.map.clear();
+  }
+  getItem(key: string): string | null {
+    return this.map.get(key) ?? null;
+  }
+  key(index: number): string | null {
+    return [...this.map.keys()][index] ?? null;
+  }
+  removeItem(key: string): void {
+    this.map.delete(key);
+  }
+  setItem(key: string, value: string): void {
+    this.map.set(key, value);
+  }
+}
+
+let fallback: MemoryStorage | null = null;
+let usingFallback = false;
+
+/** 브라우저 저장소를 쓸 수 없어 메모리에만 보관 중인지 */
+export function isUsingTemporaryStorage(): boolean {
+  storage();
+  return usingFallback;
+}
+
+function storage(): Storage {
   try {
-    if (typeof localStorage === 'undefined') return null;
-    // 사파리 프라이빗 모드 등에서 접근 자체가 던질 수 있다
-    localStorage.getItem('__probe__');
+    if (typeof localStorage === 'undefined') throw new Error('no localStorage');
+    // 접근 자체가 던질 수 있어 읽기와 쓰기를 모두 시험한다
+    const probe = 'gate-hunter:probe';
+    localStorage.setItem(probe, '1');
+    localStorage.removeItem(probe);
+    usingFallback = false;
     return localStorage;
   } catch {
-    return null;
+    usingFallback = true;
+    fallback ??= new MemoryStorage();
+    return fallback;
   }
 }
 
 export function saveGame(state: GameState): boolean {
   const store = storage();
-  if (!store) return false;
   try {
     const previous = store.getItem(STORAGE_KEY);
     if (previous) store.setItem(BACKUP_KEY, previous);
@@ -54,9 +93,7 @@ export function saveGame(state: GameState): boolean {
 }
 
 export function loadGame(): { state: GameState | null; error?: string } {
-  const store = storage();
-  if (!store) return { state: null, error: '이 브라우저에서는 저장 기능을 쓸 수 없습니다' };
-  const raw = store.getItem(STORAGE_KEY);
+  const raw = storage().getItem(STORAGE_KEY);
   if (!raw) return { state: null };
   try {
     return { state: migrate(JSON.parse(raw) as Record<string, unknown>) };
@@ -66,20 +103,18 @@ export function loadGame(): { state: GameState | null; error?: string } {
 }
 
 export function hasSave(): boolean {
-  return !!storage()?.getItem(STORAGE_KEY);
+  return storage().getItem(STORAGE_KEY) !== null;
 }
 
 export function deleteSave(): void {
   const store = storage();
-  if (!store) return;
   const current = store.getItem(STORAGE_KEY);
   if (current) store.setItem(BACKUP_KEY, current);
   store.removeItem(STORAGE_KEY);
 }
 
 export function slotInfo(): SaveSlotInfo {
-  const store = storage();
-  const raw = store?.getItem(STORAGE_KEY);
+  const raw = storage().getItem(STORAGE_KEY);
   if (!raw) return { exists: false };
   try {
     const data = JSON.parse(raw) as GameState;

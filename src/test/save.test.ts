@@ -6,6 +6,7 @@ import {
   exportSave,
   hasSave,
   importSave,
+  isUsingTemporaryStorage,
   loadGame,
   migrate,
   saveGame,
@@ -85,6 +86,42 @@ describe('세이브', () => {
 
   it('미래 버전 세이브는 거부한다', () => {
     expect(() => migrate({ version: 9999 })).toThrow();
+  });
+});
+
+describe('저장소를 쓸 수 없는 환경', () => {
+  it('localStorage가 없어도 저장과 불러오기가 동작한다', () => {
+    vi.stubGlobal('localStorage', undefined);
+    const g = createGame({ hunterName: '임시', classId: 'blade', seed: 'mem' });
+    expect(saveGame(g)).toBe(true);
+    expect(isUsingTemporaryStorage()).toBe(true);
+    expect(loadGame().state?.hunter.name).toBe('임시');
+  });
+
+  it('localStorage 접근이 예외를 던져도 게임이 멈추지 않는다', () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => {
+        throw new Error('denied');
+      },
+      setItem: () => {
+        throw new Error('denied');
+      },
+      removeItem: () => {
+        throw new Error('denied');
+      },
+      clear: () => {},
+      key: () => null,
+      length: 0,
+    });
+    const g = createGame({ hunterName: '차단', classId: 'mage', seed: 'blocked' });
+    expect(() => saveGame(g)).not.toThrow();
+    expect(isUsingTemporaryStorage()).toBe(true);
+    expect(loadGame().state?.hunter.name).toBe('차단');
+  });
+
+  it('정상 환경에서는 임시 저장소를 쓰지 않는다', () => {
+    installStorage();
+    expect(isUsingTemporaryStorage()).toBe(false);
   });
 });
 
