@@ -1,0 +1,205 @@
+/**
+ * 전투 수식을 한곳에 모아둔다.
+ *
+ * 밸런스 조정은 되도록 이 파일과 content/ 의 데이터만 고쳐서 해결한다.
+ * 수식을 바꾸면 src/test/formulas.test.ts 의 기준값도 함께 갱신할 것.
+ */
+
+import type { DerivedStats, Element, Stats, StatModifier } from './types.ts';
+import { STAT_KEYS } from './types.ts';
+import type { RngState } from './rng.ts';
+import { chance, variance } from './rng.ts';
+
+/** 밸런스 상수. 숫자를 만질 때는 거의 항상 여기부터 본다. */
+export const BALANCE = {
+  /** 방어력 경감 계산의 기준값. 클수록 방어력이 약해진다. */
+  mitigationBase: 60,
+  /** 레벨 1당 방어 기준값 증가분 (고레벨 인플레 억제) */
+  mitigationPerLevel: 6,
+  /** 피해량 변동폭 ±10% */
+  damageSpread: 0.1,
+  /** 치명타 확률 상한 */
+  critCap: 0.6,
+  /** 회피율 상한 */
+  dodgeCap: 0.5,
+  /** 상태이상 저항 상한 */
+  tenacityCap: 0.75,
+  /** 속성 상성 배율 */
+  weakMultiplier: 1.5,
+  resistMultiplier: 0.6,
+  immuneMultiplier: 0,
+  /** 방어 태세 시 받는 피해 배율 */
+  defendMultiplier: 0.5,
+  /** 최소 피해량 (0 피해 방지) */
+  minDamage: 1,
+} as const;
+
+/** 1차 스탯 + 레벨 → 2차 스탯 */
+export function deriveStats(stats: Stats, level: number): DerivedStats {
+  return {
+    maxHp: Math.round(60 + stats.vit * 12 + level * 10),
+    maxMp: Math.round(25 + stats.int * 6 + stats.wil * 4 + level * 2),
+    atk: round1(4 + stats.str * 2.0 + stats.agi * 0.5),
+    mag: round1(4 + stats.int * 2.2 + stats.wil * 0.3),
+    def: round1(2 + stats.vit * 1.2 + stats.str * 0.4),
+    res: round1(2 + stats.wil * 1.3 + stats.int * 0.4),
+    crit: clamp(0.05 + stats.per * 0.004, 0, BALANCE.critCap),
+    critDmg: round2(1.5 + stats.per * 0.004),
+    dodge: clamp(0.02 + stats.agi * 0.003, 0, BALANCE.dodgeCap),
+    acc: round2(0.9 + stats.per * 0.003),
+    speed: round1(10 + stats.agi * 0.8),
+    tenacity: clamp(stats.wil * 0.006, 0, BALANCE.tenacityCap),
+  };
+}
+
+/** 여러 StatModifier를 하나로 합친다. flat은 더하고 pct는 더해서 모은다. */
+export function mergeModifiers(mods: readonly StatModifier[]): Required<StatModifier> {
+  const flat: Partial<Stats & DerivedStats> = {};
+  const pct: Partial<DerivedStats> = {};
+  for (const mod of mods) {
+    for (const [key, value] of Object.entries(mod.flat ?? {})) {
+      const k = key as keyof (Stats & DerivedStats);
+      flat[k] = (flat[k] ?? 0) + (value as number);
+    }
+    for (const [key, value] of Object.entries(mod.pct ?? {})) {
+      const k = key as keyof DerivedStats;
+      pct[k] = (pct[k] ?? 0) + (value as number);
+    }
+  }
+  return { flat, pct };
+}
+
+/**
+ * 최종 스탯 계산.
+ * 1차 스탯 flat 보정 → 2차 스탯 파생 → 2차 스탯 flat 보정 → pct 보정 순서.
+ */
+export function applyModifiers(
+  baseStats: Stats,
+  level: number,
+  mods: readonly StatModifier[],
+): { stats: Stats; derived: DerivedStats } {
+  const { flat, pct } = mergeModifiers(mods);
+
+  const stats = { ...baseStats };
+  for (const key of STAT_KEYS) {
+    stats[key] = Math.max(0, stats[key] + (flat[key] ?? 0));
+  }
+
+  const derived = deriveStats(stats, level);
+  for (const key of Object.keys(derived) as (keyof DerivedStats)[]) {
+    const withFlat = derived[key] + (flat[key] ?? 0);
+    const scaled = withFlat * (1 + (pct[key] ?? 0));
+    derived[key] = isRatio(key) ? clampRatio(key, scaled) : Math.max(0, round1(scaled));
+  }
+  derived.maxHp = Math.max(1, Math.round(derived.maxHp));
+  derived.maxMp = Math.max(0, Math.round(derived.maxMp));
+
+  return { stats, derived };
+}
+
+const RATIO_KEYS = new Set<keyof DerivedStats>(['crit', 'dodge', 'acc', 'tenacity']);
+function isRatio(key: keyof DerivedStats): boolean {
+  return RATIO_KEYS.has(key);
+}
+function clampRatio(key: keyof DerivedStats, value: number): number {
+  const cap =
+    key === 'crit'
+      ? BALANCE.critCap
+      : key === 'dodge'
+        ? BALANCE.dodgeCap
+        : key === 'tenacity'
+          ? BALANCE.tenacityCap
+          : 2;
+  return round2(clamp(value, 0, cap));
+}
+
+/** 속성 상성 배율 */
+export function elementMultiplier(
+  element: Element,
+  weaknesses: readonly Element[] = [],
+  resistances: readonly Element[] = [],
+  immunities: readonly Element[] = [],
+): number {
+  if (immunities.includes(element)) return BALANCE.immuneMultiplier;
+  let mult = 1;
+  if (weaknesses.includes(element)) mult *= BALANCE.weakMultiplier;
+  if (resistances.includes(element)) mult *= BALANCE.resistMultiplier;
+  return mult;
+}
+
+/** 방어력에 의한 피해 경감률 0~1 */
+export function mitigation(defense: number, attackerLevel: number): number {
+  const k = BALANCE.mitigationBase + attackerLevel * BALANCE.mitigationPerLevel;
+  return defense / (defense + k);
+}
+
+export interface DamageInput {
+  /** 스킬 위력. 100이면 공격 스탯 1배 */
+  power: number;
+  /** 공격 스탯 (atk 또는 mag) */
+  attackStat: number;
+  /** 방어 스탯 (def 또는 res) */
+  defenseStat: number;
+  attackerLevel: number;
+  critChance: number;
+  critMultiplier: number;
+  elementMultiplier: number;
+  /** 방어 태세 등 추가 배율 */
+  extraMultiplier?: number;
+}
+
+export interface DamageResult {
+  amount: number;
+  crit: boolean;
+}
+
+export function rollDamage(rng: RngState, input: DamageInput): DamageResult {
+  const crit = chance(rng, input.critChance);
+  const base = (input.power / 100) * input.attackStat;
+  const afterDef = base * (1 - mitigation(input.defenseStat, input.attackerLevel));
+  const amount =
+    afterDef *
+    variance(rng, BALANCE.damageSpread) *
+    (crit ? input.critMultiplier : 1) *
+    input.elementMultiplier *
+    (input.extraMultiplier ?? 1);
+
+  if (input.elementMultiplier === 0) return { amount: 0, crit: false };
+  return { amount: Math.max(BALANCE.minDamage, Math.round(amount)), crit };
+}
+
+/** 명중 판정. 명중률 대비 회피율. */
+export function rollHit(rng: RngState, accuracy: number, dodgeRate: number): boolean {
+  const hitChance = clamp(accuracy - dodgeRate, 0.05, 0.99);
+  return chance(rng, hitChance);
+}
+
+/** 상태이상 적중 판정. 기본 확률에서 대상의 저항을 뺀다. */
+export function rollEffect(rng: RngState, baseChance: number, tenacity: number): boolean {
+  return chance(rng, clamp(baseChance * (1 - tenacity), 0, 1));
+}
+
+/** 레벨 n → n+1 에 필요한 경험치 */
+export function expToNextLevel(level: number): number {
+  return Math.round(50 * Math.pow(level, 1.45) + 50);
+}
+
+/** 레벨업 시 지급되는 스탯 포인트 */
+export function statPointsForLevel(level: number): number {
+  return level % 5 === 0 ? 7 : 5;
+}
+
+/** 레벨업 시 지급되는 스킬 포인트 */
+export function skillPointsForLevel(level: number): number {
+  return level % 3 === 0 ? 2 : 1;
+}
+
+export function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+export function round1(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+export function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}

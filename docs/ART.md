@@ -1,0 +1,133 @@
+# 아트 파이프라인 — AI로 만든 2D 이미지/GIF 붙이기
+
+이 게임은 **그림이 한 장도 없어도 돌아간다.** 아트가 없는 자리는 글리프 +
+등급 색상 플레이스홀더로 그려진다. 나중에 AI로 그림을 만들어 넣으면
+코드를 고치지 않고도 화면이 그대로 살아난다.
+
+## 1. 무엇을 만들어야 하는지 뽑기
+
+```bash
+npx tsx scripts/art-report.ts
+```
+
+콘텐츠가 요구하는 아트 키를 전부 모아, 아직 비어 있는 것을 슬롯별로 보여준다.
+각 항목에는 그 대상의 설명이 함께 나오므로 그대로 생성 프롬프트로 쓸 수 있다.
+
+매니페스트에 빈 틀을 자동으로 채워 넣으려면:
+
+```bash
+npx tsx scripts/art-report.ts --stub
+```
+
+## 2. 파일 넣기
+
+이미지를 `public/assets/` 아래, 매니페스트에 적은 경로로 둔다.
+
+```
+public/assets/
+├── manifest.json
+├── class/
+│   └── blade/
+│       ├── portrait.png
+│       └── battler-idle.gif
+├── monster/
+│   └── goblin/
+│       ├── battler-idle.gif
+│       └── battler-hit.png
+└── gate/
+    └── training/
+        └── scene.webp
+```
+
+## 3. 매니페스트에 등록하기
+
+`public/assets/manifest.json`:
+
+```json
+{
+  "version": 1,
+  "basePath": "assets/",
+  "entries": {
+    "monster/goblin/battler": {
+      "default": { "kind": "animated", "src": "monster/goblin/battler-idle.gif", "loop": true },
+      "states": {
+        "hit": { "kind": "still", "src": "monster/goblin/battler-hit.png" }
+      },
+      "prompt": "E급 고블린, 현대 판타지 헌터물, 어두운 던전 조명, 전신, 배경 투명",
+      "credit": "생성 모델명"
+    },
+    "class/blade/portrait": {
+      "default": { "kind": "still", "src": "class/blade/portrait.png" }
+    }
+  }
+}
+```
+
+`prompt` 와 `credit` 은 게임 로직에 쓰이지 않는다. 나중에 같은 화풍으로
+다시 뽑거나 출처를 추적할 때를 위한 기록이다.
+
+## 4. 지원하는 에셋 형태
+
+| kind | 쓰임 | 비고 |
+| --- | --- | --- |
+| `still` | PNG / JPG / WebP / SVG 한 장 | 가장 단순 |
+| `animated` | **GIF / APNG / 애니메이션 WebP** | 브라우저가 알아서 재생한다. AI로 만든 움직이는 그림을 그대로 꽂는 가장 쉬운 길 |
+| `sheet` | 스프라이트시트 | 프레임을 직접 제어해야 할 때. `frameWidth`, `frameHeight`, `frames`, `fps`, `columns` 필요 |
+
+스프라이트시트 예시:
+
+```json
+{
+  "kind": "sheet",
+  "src": "monster/drake/attack.png",
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "frames": 8,
+  "fps": 12,
+  "columns": 4,
+  "loop": false
+}
+```
+
+## 5. 슬롯별 권장 규격
+
+| 슬롯 | 비율 | 권장 크기 | 쓰이는 곳 |
+| --- | --- | --- | --- |
+| `portrait` | 1:1 | 512×512 | 헌터 정보, 클래스 선택, 몬스터 도감 |
+| `battler` | 3:4 | 512×683 | 전투 화면 (배경 투명 권장) |
+| `icon` | 1:1 | 128×128 | 스킬·아이템 아이콘 |
+| `scene` | 16:9 | 1024×576 | 게이트 배경 |
+| `effect` | 자유 | — | 스킬 연출 (GIF 권장) |
+
+## 6. 연출 상태 (`states`)
+
+| 상태 | 언제 |
+| --- | --- |
+| `idle` | 기본. 아무것도 지정하지 않으면 이것 |
+| `attack` | 공격 모션 |
+| `cast` | 스킬 시전 |
+| `hit` | 피격 |
+| `down` | 쓰러짐 |
+
+상태별 에셋이 없으면 자동으로 `default` 로 떨어지므로, **idle 한 장만 있어도 된다.**
+
+## 7. 화풍 통일 요령
+
+아트가 섞이면 게임이 가장 싸 보인다. 생성할 때 공통 접두 프롬프트를 고정해 둔다:
+
+```
+현대 판타지 헌터물, 한국 웹툰풍 채색, 차가운 블루-퍼플 조명,
+어두운 배경에 림라이트, 반신 이상 꽉 찬 구도, 텍스트 없음
+```
+
+여기에 `art-report.ts` 가 뽑아준 대상 설명을 이어 붙이면 된다.
+생성에 쓴 프롬프트는 매니페스트의 `prompt` 필드에 남겨 둘 것.
+
+## 8. 확인
+
+```bash
+npm run dev
+```
+
+브라우저에서 바로 보인다. 플레이스홀더에는 `data-art-key` 속성이 붙어 있으므로
+개발자 도구에서 어떤 키가 비어 있는지 바로 알 수 있다.

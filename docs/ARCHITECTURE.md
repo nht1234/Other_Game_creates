@@ -1,0 +1,113 @@
+# 구조
+
+## 원칙
+
+1. **엔진과 콘텐츠를 분리한다.** 몬스터·스킬·아이템·게이트를 추가할 때
+   `src/content/` 의 데이터만 고친다. `src/core/` 는 건드리지 않는다.
+2. **엔진과 UI를 분리한다.** `src/core/` 는 DOM도 React도 모른다.
+   Node에서 그대로 돌아가므로 테스트와 시뮬레이션이 쉽다.
+3. **모든 무작위는 시드를 거친다.** `Math.random()` 금지.
+   같은 세이브 + 같은 입력이면 같은 결과가 나온다.
+4. **세이브를 깨뜨리지 않는다.** 구조를 바꾸면 `SAVE_VERSION` 을 올리고
+   `save.ts` 의 `MIGRATIONS` 에 변환을 추가한다.
+
+## 레이어
+
+```
+content/          데이터 (몬스터, 스킬, 아이템, 게이트, 클래스, 상태이상)
+   ↓ register
+core/registry     ID → 정의 조회 + 참조 무결성 검사
+   ↓
+core/             엔진 — 순수 TypeScript, DOM 없음
+   ├─ rng         결정론적 난수
+   ├─ types       스탯, 등급, 속성
+   ├─ formulas    전투 수식 + 밸런스 상수
+   ├─ effects     상태이상
+   ├─ skills      스킬 정의 타입
+   ├─ combatant   전투 개체 (헌터/몬스터 공통)
+   ├─ combat      턴제 전투 엔진
+   ├─ monster     몬스터 정의 + 소환
+   ├─ items       아이템 / 인벤토리
+   ├─ hunter      플레이어 + 성장
+   ├─ dungeon     게이트 / 층 / 보상
+   ├─ game        게임 상태 + 상위 API ← UI는 여기만 호출한다
+   ├─ save        직렬화 / 마이그레이션
+   ├─ art         에셋 레지스트리 (AI 생성 이미지 연결점)
+   └─ korean      조사 처리
+   ↓
+ui/               React
+   ├─ store       GameState 구독 (useSyncExternalStore)
+   ├─ components  Art, Bar, Chip, EffectIcons
+   └─ screens     Awakening, Gates, Battle, Status, Skills, Inventory
+```
+
+## 전투 흐름
+
+행동 순서는 **행동 게이지** 방식이다.
+
+```
+chargeUntilReady()   모든 생존자의 gauge += speed, GAUGE_MAX(1000) 초과한 쪽이 행동
+   ↓
+beginTurn()          쿨타임 감소, 지속 피해/회복 적용
+   ↓
+파티면 phase='awaitingInput' 로 멈춤 → UI가 submitCommand() 호출
+적이면 decideAiCommand() 로 AI가 결정
+   ↓
+resolveSkill()       MP 소모 → 대상 선정 → 명중 판정 → 피해 계산 → 상태이상 적용
+   ↓
+endTurn()            상태이상 지속시간 감소, gauge -= GAUGE_MAX
+   ↓
+checkEnd()           한쪽이 전멸하면 종료
+```
+
+민첩이 높으면 게이지가 빨리 차서 자연스럽게 턴을 더 자주 얻는다.
+
+## 피해 계산
+
+```
+mitigation = def / (def + 60 + 공격자레벨 × 6)
+damage = (power / 100) × 공격스탯 × (1 - mitigation)
+       × 변동(±10%) × 치명타배율 × 속성배율 × 추가배율
+```
+
+밸런스 상수는 전부 `core/formulas.ts` 의 `BALANCE` 에 모여 있다.
+
+## 상태 관리
+
+`GameState` 는 React 바깥(`ui/store.ts`)에 있고, 엔진은 상태를 **제자리에서**
+바꾼다. 변경 후 `store.mutate()` 가 버전 카운터를 올려 리렌더를 유발하고,
+600ms 디바운스로 localStorage에 자동 저장한다.
+
+```tsx
+store.mutate((state) => enterGate(state, 'gate_training'));
+```
+
+## 콘텐츠 추가하기
+
+| 추가할 것 | 고칠 파일 |
+| --- | --- |
+| 몬스터 | `src/content/monsters.ts` |
+| 스킬 | `src/content/skills.ts` |
+| 아이템 | `src/content/items.ts` |
+| 게이트 | `src/content/gates.ts` |
+| 클래스 | `src/content/classes.ts` |
+| 상태이상 | `src/content/effects.ts` |
+
+추가 후 `npm test` 를 돌리면 `content.test.ts` 가 참조 무결성과 데이터 규약을
+검사한다. 없는 스킬 ID를 참조하거나, 선행 스킬 등급이 뒤집혀 있거나,
+어떤 층에서도 뽑히지 않는 조우 테이블이 있으면 바로 잡힌다.
+
+## 테스트
+
+```bash
+npm test          # 전체
+npm run typecheck # 타입만
+```
+
+- `rng.test.ts` — 결정론, 분포
+- `formulas.test.ts` — 수식 경계값
+- `combat.test.ts` — 전투 종료 보장, 결정론, 상태이상
+- `game.test.ts` — 인벤토리, 장비, 성장, 게이트 완주 시뮬레이션
+- `content.test.ts` — 콘텐츠 무결성 / 밸런스 규약
+- `save.test.ts` — 세이브 왕복, 마이그레이션, 에셋 레지스트리
+- `korean.test.ts` — 조사 처리

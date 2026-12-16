@@ -1,0 +1,58 @@
+# GATE — 헌터 연대기
+
+현대 판타지 헌터물 **턴제 던전 RPG**. 브라우저에서 돌아간다.
+바이브 코딩으로 만들고, 계속 확장해 나가는 프로젝트.
+
+## 명령
+
+```bash
+npm run dev        # 개발 서버
+npm test           # 테스트 (코드 변경 후 반드시)
+npm run typecheck  # 타입 검사
+npm run build      # 프로덕션 빌드 (typecheck 포함)
+npx tsx scripts/art-report.ts   # 비어 있는 아트 키 목록
+npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이션
+```
+
+## 작업 규칙
+
+1. **콘텐츠를 추가할 때는 `src/content/` 의 데이터만 고친다.**
+   몬스터·스킬·아이템·게이트·클래스·상태이상 모두 데이터 주도다.
+   엔진(`src/core/`)을 고쳐야 한다면, 정말로 새로운 **메커니즘**인지 먼저 따진다.
+
+2. **`src/core/` 에 DOM이나 React를 들이지 않는다.** 순수 TypeScript로 유지한다.
+   그래야 Node에서 시뮬레이션과 테스트가 돈다.
+
+3. **`Math.random()` 을 쓰지 않는다.** 반드시 `core/rng.ts` 의 시드 난수를 쓴다.
+   전투 결정론이 깨지면 세이브·리플레이·테스트가 전부 무너진다.
+
+4. **세이브 호환을 깨지 않는다.** `GameState` 구조를 바꾸면
+   `core/game.ts` 의 `SAVE_VERSION` 을 올리고 `core/save.ts` 의 `MIGRATIONS` 에
+   변환 함수를 추가한다.
+
+5. **밸런스 숫자는 `core/formulas.ts` 의 `BALANCE` 와 콘텐츠 데이터에서만 만진다.**
+   수식 자체를 고쳤다면 `src/test/formulas.test.ts` 의 기준값도 함께 갱신한다.
+   수치를 바꿨으면 `npx tsx scripts/balance.ts` 로 승률을 확인한다.
+   체감으로 판단하지 않는다. 기준은 `docs/DESIGN.md` 의 "밸런스 확인" 절에 있다.
+
+6. **아트는 없어도 돌아가야 한다.** 새 콘텐츠에 `art` 키를 붙이더라도
+   `glyph` 를 함께 넣어 플레이스홀더가 비지 않게 한다.
+
+7. **UI는 `core/game.ts` 의 함수만 호출한다.** 전투 엔진이나 레지스트리를
+   화면에서 직접 조작하지 않는다. 상태 변경은 `store.mutate()` 로 감싼다.
+
+8. **한국어 문장에는 `core/korean.ts` 의 조사 헬퍼를 쓴다.**
+   `"${name} 은(는)"` 같은 문자열을 새로 만들지 않는다.
+
+9. 커밋 전에 `npm test` 와 `npm run build` 가 모두 통과해야 한다.
+
+## 문서
+
+- `docs/DESIGN.md` — 세계관, 시스템, 밸런스 기준, 앞으로 넣을 것
+- `docs/ARCHITECTURE.md` — 레이어 구조, 전투 흐름, 콘텐츠 추가 방법
+- `docs/ART.md` — AI로 만든 이미지/GIF를 붙이는 방법
+
+## 기술 스택
+
+Vite + React 19 + TypeScript (strict). 런타임 의존성은 React뿐이다.
+게임 로직에는 외부 라이브러리를 쓰지 않는다.

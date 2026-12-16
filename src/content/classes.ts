@@ -1,0 +1,87 @@
+/**
+ * 헌터 클래스(각성 직업) 데이터.
+ *
+ * art 키는 public/assets/manifest.json 에 같은 이름으로 등록하면
+ * 플레이스홀더 대신 실제 그림이 나온다. (지금은 전부 비어 있어도 정상)
+ */
+
+import type { HunterClassDef } from '../core/hunter.ts';
+import { makeStats } from '../core/types.ts';
+
+export const CLASSES: HunterClassDef[] = [
+  {
+    id: 'blade',
+    name: '검사',
+    tagline: '마력을 칼날에 싣는 근접 전투 특화 각성자',
+    description:
+      '가장 흔하면서도 가장 믿음직한 각성 계열. 무기에 마력을 흘려보내 적을 베어낸다. ' +
+      '공격과 생존의 균형이 좋아 첫 게이트 공략에 무난하다.',
+    baseStats: makeStats({ str: 14, agi: 10, vit: 12, int: 6, per: 10, wil: 8 }),
+    growth: { str: 2, agi: 1, vit: 2, per: 1 },
+    startingSkills: ['slash'],
+    skillTree: ['slash', 'rend', 'whirlwind', 'battle_cry', 'executioner', 'sword_mastery'],
+    skillSlots: 4,
+    art: { portrait: 'class/blade/portrait', battler: 'class/blade/battler' },
+    glyph: '⚔',
+  },
+  {
+    id: 'mage',
+    name: '마법사',
+    tagline: '원소를 직접 구현하는 고화력 원거리 각성자',
+    description:
+      '마나 회로가 유독 발달한 각성자. 화염·냉기·뇌전을 현실에 끌어온다. ' +
+      '화력은 최상급이지만 맷집이 약해 마나 관리가 생명이다.',
+    baseStats: makeStats({ str: 5, agi: 9, vit: 9, int: 16, per: 10, wil: 11 }),
+    growth: { int: 3, wil: 2, vit: 1 },
+    startingSkills: ['fire_bolt'],
+    skillTree: ['fire_bolt', 'ice_shard', 'chain_lightning', 'frost_nova', 'meteor', 'mana_flow'],
+    skillSlots: 4,
+    art: { portrait: 'class/mage/portrait', battler: 'class/mage/battler' },
+    glyph: '🔥',
+  },
+  {
+    id: 'guardian',
+    name: '수호자',
+    tagline: '파티의 벽. 피해를 받아내고 버티는 각성자',
+    description:
+      '마력을 밖이 아니라 안으로 둘러 몸 자체를 요새로 만드는 계열. ' +
+      '혼자서도 좀처럼 죽지 않아 고위 게이트 장기전에 강하다.',
+    baseStats: makeStats({ str: 12, agi: 6, vit: 18, int: 6, per: 7, wil: 11 }),
+    growth: { vit: 3, str: 2, wil: 1 },
+    startingSkills: ['shield_bash'],
+    skillTree: ['shield_bash', 'iron_will', 'guard_barrier', 'earth_smash', 'last_stand', 'fortitude'],
+    skillSlots: 4,
+    art: { portrait: 'class/guardian/portrait', battler: 'class/guardian/battler' },
+    glyph: '🛡',
+  },
+  {
+    id: 'assassin',
+    name: '암살자',
+    tagline: '한 번에 끝내는 치명타 특화 각성자',
+    description:
+      '그림자와 속도를 다루는 계열. 맞으면 끝장나지만, 애초에 맞지 않고 ' +
+      '먼저 끝낸다는 발상으로 싸운다. 치명타가 터지는 순간의 폭발력은 최고다.',
+    baseStats: makeStats({ str: 11, agi: 17, vit: 9, int: 5, per: 13, wil: 5 }),
+    growth: { agi: 3, per: 2, str: 1 },
+    startingSkills: ['shadow_step'],
+    skillTree: ['shadow_step', 'venom_blade', 'sharpen', 'thousand_cuts', 'void_strike', 'predator'],
+    skillSlots: 4,
+    art: { portrait: 'class/assassin/portrait', battler: 'class/assassin/battler' },
+    glyph: '🌑',
+  },
+  {
+    id: 'healer',
+    name: '치유사',
+    tagline: '파티를 살려내는 희귀 지원 각성자',
+    description:
+      '생명력을 직접 다루는 극희귀 계열. 협회가 가장 비싸게 모셔가는 직군이다. ' +
+      '혼자서는 느리지만, 어떤 게이트든 끝까지 버텨낸다.',
+    baseStats: makeStats({ str: 6, agi: 8, vit: 11, int: 14, per: 8, wil: 13 }),
+    growth: { int: 2, wil: 3, vit: 1 },
+    startingSkills: ['mend'],
+    skillTree: ['mend', 'holy_smite', 'renewal', 'weaken_curse', 'sanctuary', 'divine_grace'],
+    skillSlots: 4,
+    art: { portrait: 'class/healer/portrait', battler: 'class/healer/battler' },
+    glyph: '✨',
+  },
+];
