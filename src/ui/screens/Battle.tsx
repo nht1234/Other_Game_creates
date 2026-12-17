@@ -82,7 +82,13 @@ export function Battle({ game }: { game: GameState }): React.ReactElement | null
 
       {/* 연출 중 아무 데나 누르면 건너뛴다 */}
       <div
-        className={`stage ${playing ? 'stage--playing' : ''}`}
+        className={[
+          'stage',
+          playing ? 'stage--playing' : '',
+          view.hitstop && prefs.screenShake ? 'stage--hitstop' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
         style={{ '--shake': shake } as React.CSSProperties}
         onClick={playing ? skip : undefined}
         role={playing ? 'button' : undefined}
@@ -150,6 +156,19 @@ export function Battle({ game }: { game: GameState }): React.ReactElement | null
             </div>
           )}
         </div>
+
+        {prefs.screenShake && view.flash && (
+          <span
+            key={view.flash.key}
+            className={`flash flash--${view.flash.tone}`}
+            style={
+              view.flash.element
+                ? ({ '--flash-tint': ELEMENT_TINT[view.flash.element] } as React.CSSProperties)
+                : undefined
+            }
+            aria-hidden="true"
+          />
+        )}
 
         {playing && <span className="stage__skip">탭하면 건너뜀</span>}
       </div>
@@ -232,6 +251,9 @@ function TurnOrder({ combat, view }: { combat: CombatState; view: BattleView }):
   );
 }
 
+/** 타격 불똥이 튀는 방향. 고르게 흩어 두면 터지는 느낌이 산다. */
+const SPARK_ANGLES = [0, 52, 104, 156, 208, 260, 312];
+
 const MOTION_ART: Partial<Record<UnitMotion, 'attack' | 'hit' | 'down' | 'cast'>> = {
   act: 'attack',
   cast: 'cast',
@@ -304,7 +326,11 @@ function Battler({
             className={`burst ${shown.impact.crit ? 'burst--crit' : ''}`}
             style={{ '--burst-tint': ELEMENT_TINT[shown.impact.element] } as React.CSSProperties}
             aria-hidden="true"
-          />
+          >
+            {SPARK_ANGLES.map((deg) => (
+              <i key={deg} className="spark" style={{ '--spark-deg': `${deg}deg` } as React.CSSProperties} />
+            ))}
+          </span>
         )}
         <div className="battler__popups" aria-hidden="true">
           {popups.map((p) => (

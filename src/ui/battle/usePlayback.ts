@@ -25,6 +25,8 @@ const BLANK: BattleView = {
   popups: [],
   banner: null,
   shake: 0,
+  flash: null,
+  hitstop: false,
   played: 0,
   round: 1,
 };
@@ -73,7 +75,8 @@ export function usePlayback(combat: CombatState | null, speed: number): Playback
       cursor.current += 1;
       const at = cursor.current;
       setView((v) => prunePopups(applyEvent({ ...v, played: at }, event, lookup), MAX_POPUPS));
-      timer.current = setTimeout(step, durationOf(event) / rate.current);
+      const prev = cursor.current >= 2 ? combat.log[cursor.current - 2] : undefined;
+      timer.current = setTimeout(step, durationOf(event, prev) / rate.current);
     };
 
     step();

@@ -39,6 +39,12 @@ export interface SkillDef {
   applies?: EffectApplication[];
   /** 패시브 스킬의 상시 보정 */
   passive?: StatModifier;
+  /**
+   * 전투 밖에서 쓰이는 능력.
+   * - detect: 갈림길의 위험도를 읽어낸다
+   * - track: 갈림길의 정체를 읽어내고, 수색으로 히든 루트를 찾는다
+   */
+  utility?: 'detect' | 'track';
   /** 습득 조건 */
   requires?: {
     level?: number;

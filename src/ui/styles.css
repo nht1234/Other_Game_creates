@@ -385,6 +385,19 @@ p {
   height: 100%;
   border-radius: 999px;
   transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+/* 방금 깎인 구간 — 한 박자 뒤에 따라 내려온다 */
+.bar__ghost {
+  position: absolute;
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff66;
+  transition: width 0.5s ease-out;
+}
+.bar__track {
+  position: relative;
 }
 .bar--hp .bar__fill {
   background: linear-gradient(90deg, #dc2626, var(--hp));
@@ -683,6 +696,157 @@ p {
 .journal p {
   margin: 0 0 3px;
   font-size: 0.8rem;
+}
+
+/* --- 등급별 게이트 목록 ------------------------------------------------- */
+
+.rank-section {
+  margin-bottom: 18px;
+}
+
+.rank-section__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rank-section__head:hover {
+  border-color: var(--accent);
+}
+
+.rank-section__head .muted {
+  margin: 0;
+  font-size: 0.85em;
+}
+
+.rank-section__fold {
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+.rank-section .gate-list {
+  margin-top: 10px;
+}
+
+.surge-note {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(245, 165, 36, 0.12);
+  border: 1px solid rgba(245, 165, 36, 0.4);
+  font-size: 0.9em;
+}
+
+.gate-card--surge {
+  border-color: rgba(245, 165, 36, 0.55);
+  box-shadow: 0 0 0 1px rgba(245, 165, 36, 0.18);
+}
+
+/* --- 갈림길 ------------------------------------------------------------- */
+
+.paths {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.paths__head h3 {
+  margin: 0 0 2px;
+}
+.paths__head p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.path-card {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--path-tint, var(--line-strong));
+  border-radius: var(--radius);
+  transition: transform 0.12s, border-color 0.18s, background 0.18s;
+}
+.path-card:hover {
+  transform: translateX(3px);
+  background: #1a1f2b;
+}
+.path-card:active {
+  transform: translateX(1px);
+}
+.path-card--unknown {
+  --path-tint: #3a4150;
+}
+.path-card--safe {
+  --path-tint: var(--good);
+}
+.path-card--risky {
+  --path-tint: var(--warn);
+}
+.path-card--deadly {
+  --path-tint: var(--bad);
+}
+.path-card--hidden {
+  background: linear-gradient(90deg, #1d1630, var(--bg-raised) 60%);
+}
+
+.path-card__glyph {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--path-tint) 16%, var(--bg-sunken));
+  border: 1px solid color-mix(in srgb, var(--path-tint) 40%, transparent);
+}
+.path-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.path-card__body strong {
+  font-size: 15px;
+}
+.path-card__body em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.path-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.search-row p {
+  margin: 2px 0 0;
+  font-size: 12px;
 }
 
 /* --- 전투: 무대 --------------------------------------------------------- */
@@ -1046,6 +1210,108 @@ p {
   100% { transform: scale(1.75); opacity: 0; }
 }
 
+
+/* 타격 불똥 — 터지는 자리에서 사방으로 튄다 */
+.spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  margin: -7px 0 0 -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--burst-tint, #fff) 95%, transparent),
+    transparent
+  );
+  transform: rotate(var(--spark-deg)) translateY(-6px);
+  animation: spark-fly 0.46s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
+}
+.burst--crit .spark {
+  width: 4px;
+  height: 20px;
+  animation-duration: 0.62s;
+}
+@keyframes spark-fly {
+  0% { transform: rotate(var(--spark-deg)) translateY(-4px) scaleY(0.4); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: rotate(var(--spark-deg)) translateY(-34px) scaleY(1.1); opacity: 0; }
+}
+
+/* 화면 섬광 — 치명타 / 격파 / 전투 종료에만 쓴다 */
+.flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+  animation: flash-fade 0.42s ease-out forwards;
+}
+.flash--crit {
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--flash-tint, #fff) 45%, transparent) 0%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+}
+.flash--down {
+  background: radial-gradient(circle at 50% 50%, #ffffff30 0%, transparent 60%);
+  animation-duration: 0.3s;
+}
+.flash--victory {
+  background: radial-gradient(circle at 50% 50%, #4ade8038 0%, transparent 65%);
+  animation: flash-hold 1s ease-out forwards;
+}
+.flash--defeat {
+  background: radial-gradient(circle at 50% 50%, #f8717140 0%, transparent 70%);
+  animation: flash-hold 1s ease-out forwards;
+}
+@keyframes flash-fade {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@keyframes flash-hold {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 히트스톱 — 꽂히는 순간 아주 잠깐 멈춘 것처럼 보이게 한다 */
+.stage--hitstop .stage__shake {
+  animation-timing-function: steps(2, end);
+}
+.stage--hitstop {
+  filter: contrast(1.08) saturate(1.1);
+}
+
+/* 적 등장 — 전투가 열릴 때 한 번 */
+.stage__enemies .battler {
+  animation: foe-enter 0.5s cubic-bezier(0.2, 1.1, 0.35, 1) both;
+}
+@keyframes foe-enter {
+  0% { transform: translateY(-18px) scale(0.86); opacity: 0; filter: brightness(2.2); }
+  60% { opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; filter: none; }
+}
+
+/* 시전 차징 — 마법이 나가기 전 기운이 모인다 */
+.battler--cast .battler__figure::after {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  animation: cast-charge 0.42s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes cast-charge {
+  0% { transform: scale(1.7); opacity: 0; }
+  40% { opacity: 0.85; }
+  100% { transform: scale(0.85); opacity: 0; }
+}
+
 /* 떠오르는 숫자 */
 .battler__popups {
   position: absolute;
@@ -1191,11 +1457,43 @@ p {
 .banner--boss {
   color: var(--warn);
   border-color: #fbbf2455;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  padding: 10px 24px;
+  animation: banner-boss 1.1s cubic-bezier(0.2, 1.2, 0.3, 1);
+  box-shadow: 0 0 24px #fbbf2433;
+}
+@keyframes banner-boss {
+  0% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; letter-spacing: 0.4em; }
+  35% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; letter-spacing: 0.04em; }
 }
 .banner--victory {
   color: var(--good);
   border-color: #4ade8055;
   font-size: 17px;
+  box-shadow: 0 0 28px #4ade8033;
+}
+/* 승리 — 뒤에서 빛살이 돈다 */
+.banner--victory::before {
+  content: '';
+  position: absolute;
+  inset: -120%;
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #4ade8022 14deg,
+    transparent 28deg,
+    transparent 60deg,
+    #4ade8022 74deg,
+    transparent 88deg
+  );
+  animation: victory-rays 2.4s linear infinite;
+}
+@keyframes victory-rays {
+  to { transform: rotate(360deg); }
 }
 .banner--defeat {
   color: var(--bad);

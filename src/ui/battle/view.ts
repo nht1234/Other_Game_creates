@@ -39,6 +39,18 @@ export interface Popup {
   element?: Element;
 }
 
+/**
+ * 화면 전체를 한 번 덮는 섬광.
+ *
+ * 치명타·격파·전투 종료처럼 '한 박자 쉬어 가야 하는' 순간에만 쓴다.
+ * 평타마다 번쩍이면 금방 피곤해진다.
+ */
+export interface Flash {
+  key: number;
+  tone: 'crit' | 'down' | 'victory' | 'defeat';
+  element?: Element;
+}
+
 /** 화면 한가운데에 잠깐 뜨는 큰 문구 (스킬명, 승리 등) */
 export interface Banner {
   key: number;
@@ -54,6 +66,10 @@ export interface BattleView {
   banner: Banner | null;
   /** 화면 흔들림 세기 0~1 */
   shake: number;
+  /** 방금 터진 섬광. key가 바뀔 때마다 다시 번쩍인다. */
+  flash: Flash | null;
+  /** 타격이 꽂히는 순간 아주 잠깐 멈춘다 (히트스톱) */
+  hitstop: boolean;
   /** 지금까지 재생한 로그 개수. combat.log.length보다 작으면 아직 연출 중이다. */
   played: number;
   /** 재생 시점의 라운드. 엔진 값을 그대로 쓰면 연출보다 앞서간다. */
@@ -83,6 +99,8 @@ export function emptyView(state: CombatState): BattleView {
     popups: [],
     banner: null,
     shake: 0,
+    flash: null,
+    hitstop: false,
     played: state.log.length,
     round: state.round,
   };
@@ -102,11 +120,34 @@ export function startView(state: CombatState): BattleView {
       motion: 'idle',
     };
   }
-  return { units, actorId: null, popups: [], banner: null, shake: 0, played: 0, round: 1 };
+  return {
+    units,
+    actorId: null,
+    popups: [],
+    banner: null,
+    shake: 0,
+    flash: null,
+    hitstop: false,
+    played: 0,
+    round: 1,
+  };
 }
 
-/** 이벤트 하나가 화면에서 차지하는 시간(ms). speed로 전체를 줄이거나 늘린다. */
-export function durationOf(event: CombatEvent): number {
+/**
+ * 이벤트 하나가 화면에서 차지하는 시간(ms). speed로 전체를 줄이거나 늘린다.
+ *
+ * prev를 받는 이유는 연타 때문이다. 같은 대상에게 연속으로 꽂히는 타격은
+ * 한 대 한 대 같은 간격을 주면 늘어진다. 뒤쪽을 짧게 끊어 한 묶음으로 읽히게 한다.
+ */
+export function durationOf(event: CombatEvent, prev?: CombatEvent): number {
+  if (
+    event.type === 'damage' &&
+    prev?.type === 'damage' &&
+    prev.targetId === event.targetId &&
+    !event.crit
+  ) {
+    return 170;
+  }
   switch (event.type) {
     case 'battle-start':
       return 500;
@@ -118,7 +159,7 @@ export function durationOf(event: CombatEvent): number {
     case 'skill':
       return 420;
     case 'damage':
-      return event.crit ? 460 : 320;
+      return event.crit ? 520 : 320;
     case 'miss':
       return 320;
     case 'heal':
@@ -165,6 +206,8 @@ export function applyEvent(
   let actorId = view.actorId;
   let round = view.round;
   let shake = 0;
+  let flash: Flash | null = null;
+  let hitstop = false;
 
   const touch = (id: string, change: Partial<VisualUnit>): void => {
     const unit = units[id];
@@ -228,6 +271,8 @@ export function applyEvent(
         element: event.element,
       });
       shake = event.crit ? 0.9 : Math.min(0.5, 0.15 + event.amount / 400);
+      hitstop = true;
+      if (event.crit) flash = { key: ++popupSeq, tone: 'crit', element: event.element };
       break;
     }
 
@@ -324,6 +369,7 @@ export function applyEvent(
     case 'down':
       touch(event.targetId, { motion: 'down', down: true, hp: 0 });
       shake = 0.6;
+      flash = { key: ++popupSeq, tone: 'down' };
       break;
 
     case 'flee':
@@ -336,11 +382,16 @@ export function applyEvent(
         text: event.text,
         tone: event.outcome === 'victory' ? 'victory' : 'defeat',
       };
+      flash = {
+        key: ++popupSeq,
+        tone: event.outcome === 'victory' ? 'victory' : 'defeat',
+      };
       actorId = null;
       break;
   }
 
-  return { ...view, units, popups, banner, actorId, round, shake };
+  // 섬광은 새로 난 것만 남긴다. 그대로 끌고 가면 계속 번쩍인다.
+  return { ...view, units, popups, banner, actorId, round, shake, flash, hitstop };
 }
 
 /** 재생이 끝난 뒤 엔진의 최종 상태로 맞춘다. 누적 오차를 여기서 정리한다. */
@@ -350,6 +401,8 @@ export function syncToEngine(view: BattleView, state: CombatState): BattleView {
     units: snapshot(state),
     actorId: state.activeId,
     shake: 0,
+    flash: null,
+    hitstop: false,
     played: state.log.length,
     round: state.round,
   };

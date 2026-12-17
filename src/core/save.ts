@@ -29,6 +29,30 @@ const MIGRATIONS: Record<number, Migration> = {
     }
     return { ...data, version: 2 };
   },
+
+  /**
+   * v2 → v3: 던전이 외길에서 갈림길로 바뀌었다.
+   * 공략 중에 저장된 세이브에는 choices/node/event/searched 가 없다.
+   * 갈림길은 비워 두고 phase 만 맞춰 둔다 — 다음 층으로 갈 때 새로 뽑힌다.
+   */
+  3: (data) => {
+    const run = (data as { run?: Record<string, unknown> | null }).run;
+    if (run) run.expMult ??= 1;
+    return { ...data, surgeGates: [], version: 4 };
+  },
+  2: (data) => {
+    const run = (data as { run?: Record<string, unknown> | null }).run;
+    if (run) {
+      run.choices ??= [];
+      run.node ??= run.combat ? 'combat' : null;
+      run.event ??= null;
+      run.searched ??= true;
+      run.quiet ??= 0;
+      // 예전 'rest' 단계는 그대로 두면 갈림길이 없어 진행이 막힌다
+      if (run.phase === 'rest') run.phase = 'floorCleared';
+    }
+    return { ...data, version: 3 };
+  },
 };
 
 export interface SaveSlotInfo {

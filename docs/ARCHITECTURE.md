@@ -29,11 +29,13 @@ core/             엔진 — 순수 TypeScript, DOM 없음
    ├─ monster     몬스터 정의 + 소환
    ├─ items       아이템 / 인벤토리
    ├─ hunter      플레이어 + 성장
-   ├─ dungeon     게이트 / 층 / 보상
+   ├─ dungeon     게이트 / 갈림길 / 층 / 보상
    ├─ game        게임 상태 + 상위 API ← UI는 여기만 호출한다
    ├─ save        직렬화 / 마이그레이션
    ├─ art         에셋 레지스트리 (AI 생성 이미지 연결점)
    └─ korean      조사 처리
+   ↓
+sim/policy        기준 플레이어 — 밸런스 판정용 (순수 TS, 스크립트·테스트 공용)
    ↓
 ui/               React
    ├─ store       GameState 구독 (useSyncExternalStore)
@@ -44,6 +46,30 @@ ui/               React
    ├─ components  Art, Bar, Chip, EffectIcons
    └─ screens     Awakening, Gates, Battle, Status, Skills, Inventory
 ```
+
+## 게이트 한 층
+
+층마다 갈림길이 생긴다. 흐름은 이렇다.
+
+```
+rollPaths()        그 층에서 고를 수 있는 길 2~3개를 뽑는다
+   │                 - 싸우지 않고 지나갈 수 있는 층 수(maxQuietFloors)를 넘기면
+   │                   전투 노드만 남는다
+   │                 - 각 길의 공개 수준(reveal)은 PER + 탐지/추적 스킬로 정해진다
+   ↓
+takePath()         고른 길로 들어간다
+   │                 - 전투 노드 → spawnEncounter()
+   │                 - 함정이 깔린 조용한 길 → 전투로 뒤집힌다
+   │                 - 보물/빈 통로 → RunEvent 를 남기고 phase='event'
+   ↓
+resolveCombatEnd() 전투였다면 보상을 모아 pending 에 쌓고 다음 갈림길을 뽑는다
+   ↓
+searchFloor()      층마다 한 번. 보통은 자잘한 보상,
+                   추적 스킬이 있으면 히든 루트가 열리기도 한다
+```
+
+`PathChoice` 는 **화면에 보여 줄 정보만** 담는다. 실제 내용(`kind`)은
+들어가기 전까지 확정되어 있지만, `reveal` 이 낮으면 UI가 가린다.
 
 ## 전투 흐름
 
@@ -99,6 +125,21 @@ syncToEngine()           다 재생하면 엔진 최종값으로 맞춰 오차�
 - 속도와 토글은 `ui/prefs.ts` 에 있고 세이브가 아니라 브라우저에 따로 저장된다.
   `즉시` 로 두면 연출을 건너뛴다. 연출을 전부 꺼도 게임은 성립해야 한다.
 
+연출 요소는 전부 `BattleView` 의 필드로 표현된다. CSS가 그걸 보고 그린다.
+
+| 필드 | 화면에서 |
+| --- | --- |
+| `units[id].motion` | 돌진 / 시전 / 피격 / 쓰러짐 자세 |
+| `units[id].impact` | 맞은 자리의 속성 폭발 + 불똥 |
+| `popups` | 떠오르는 피해 숫자 |
+| `banner` | 스킬명, 보스 조우, 승패 |
+| `shake` | 화면 흔들림 |
+| `flash` | 치명타 / 격파 / 승패의 화면 섬광 |
+| `hitstop` | 타격이 꽂히는 순간의 짧은 정지 |
+
+`durationOf(event, prev)` 가 사건의 길이를 정한다. 같은 대상에게 연달아
+꽂히는 타격은 짧게 끊어 연타로 읽히게 한다.
+
 ## 피해 계산
 
 ```
@@ -116,7 +157,7 @@ damage = (power / 100) × 공격스탯 × (1 - mitigation)
 600ms 디바운스로 localStorage에 자동 저장한다.
 
 ```tsx
-store.mutate((state) => enterGate(state, 'gate_training'));
+store.mutate((state) => enterGate(state, 'gate_alley'));
 ```
 
 ## 콘텐츠 추가하기
@@ -147,4 +188,5 @@ npm run typecheck # 타입만
 - `game.test.ts` — 인벤토리, 장비, 성장, 게이트 완주 시뮬레이션
 - `content.test.ts` — 콘텐츠 무결성 / 밸런스 규약
 - `save.test.ts` — 세이브 왕복, 마이그레이션, 에셋 레지스트리
+- `balance.test.ts` — 권장 레벨 클리어율 회귀 (`src/sim/policy.ts` 기준)
 - `korean.test.ts` — 조사 처리

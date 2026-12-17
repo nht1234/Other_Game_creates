@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { registerContent } from '../content/index.ts';
-import { createGame, descendFloor, enterGate, give } from '../core/game.ts';
+import { SAVE_VERSION, createGame, descendFloor, enterGate, give } from '../core/game.ts';
 import {
   deleteSave,
   exportSave,
@@ -50,10 +50,10 @@ describe('세이브', () => {
 
   it('공략 중인 던전도 그대로 복원된다', () => {
     const g = createGame({ hunterName: '진행중', classId: 'blade', seed: 's' });
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     saveGame(g);
     const { state } = loadGame();
-    expect(state?.run?.gateId).toBe('gate_training');
+    expect(state?.run?.gateId).toBe('gate_alley');
   });
 
   it('세이브가 없으면 null을 돌려준다', () => {
@@ -196,7 +196,7 @@ describe('v1 → v2 마이그레이션', () => {
 
   it('공략 중 세이브에 전투 시작 스냅샷을 채워 준다', () => {
     const g = createGame({ hunterName: '이월', classId: 'blade', seed: 'mig' });
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     descendFloor(g);
     // 아직 전투 중인 세이브를 v1 형태로 되돌린다
     const raw = JSON.parse(JSON.stringify(g)) as Record<string, unknown>;
@@ -210,7 +210,7 @@ describe('v1 → v2 마이그레이션', () => {
     raw.version = 1;
 
     const migrated = migrate(raw) as { version: number; run: { combat: { start: unknown } } };
-    expect(migrated.version).toBe(2);
+    expect(migrated.version).toBe(SAVE_VERSION);
     expect(migrated.run.combat.start).toBeDefined();
     expect(Object.keys(migrated.run.combat.start as object).length).toBeGreaterThan(0);
   });
@@ -220,7 +220,40 @@ describe('v1 → v2 마이그레이션', () => {
     const raw = JSON.parse(JSON.stringify(g)) as Record<string, unknown>;
     raw.version = 1;
     const migrated = migrate(raw) as { version: number; run: unknown };
-    expect(migrated.version).toBe(2);
+    expect(migrated.version).toBe(SAVE_VERSION);
     expect(migrated.run).toBeNull();
+  });
+});
+
+describe('v2 → v3 마이그레이션 (갈림길 도입)', () => {
+  beforeEach(() => registerContent({ force: true }));
+
+  it('갈림길 필드가 없던 공략 중 세이브를 살려 낸다', () => {
+    const g = createGame({ hunterName: '사월', classId: 'guardian', seed: 'mig3' });
+    enterGate(g, 'gate_alley');
+    descendFloor(g);
+    const raw = JSON.parse(JSON.stringify(g)) as Record<string, unknown>;
+    const run = raw.run as Record<string, unknown> | null;
+    if (!run) {
+      expect(true).toBe(true);
+      return;
+    }
+    delete run.choices;
+    delete run.node;
+    delete run.event;
+    delete run.searched;
+    delete run.quiet;
+    run.phase = 'rest';
+    raw.version = 2;
+
+    const migrated = migrate(raw) as {
+      version: number;
+      run: { choices: unknown[]; phase: string; quiet: number };
+    };
+    expect(migrated.version).toBe(SAVE_VERSION);
+    expect(Array.isArray(migrated.run.choices)).toBe(true);
+    expect(migrated.run.quiet).toBe(0);
+    // 'rest' 는 갈림길이 없어 진행이 막히므로 정리 단계로 옮긴다
+    expect(migrated.run.phase).toBe('floorCleared');
   });
 });

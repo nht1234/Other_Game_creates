@@ -12,7 +12,10 @@ import {
   give,
   have,
   healAtBase,
+  acknowledgeEvent,
+  choosePath,
   restAtCamp,
+  searchCurrentFloor,
   sell,
   settleCombat,
   take,
@@ -22,18 +25,24 @@ import {
 import type { GameState } from '../core/game.ts';
 import { currentDerived, grantExp, learnSkill, canLearnSkill, rankUp, canRankUp, allocateStat } from '../core/hunter.ts';
 import { registry } from '../core/registry.ts';
+import { pickPath } from '../sim/policy.ts';
+import { isCombatNode, maxQuietFloors } from '../core/dungeon.ts';
 
 function newGame(classId = 'blade'): GameState {
   return createGame({ hunterName: '시험체', classId, seed: 'test-seed' });
 }
 
 /** 공략이 끝날 때까지 자동으로 진행한다. */
-function autoRun(state: GameState, maxSteps = 2000): void {
+function autoRun(state: GameState, maxSteps = 8000): void {
   let guard = 0;
   while (state.run && guard++ < maxSteps) {
     const run = state.run;
-    if (run.phase === 'briefing' || run.phase === 'floorCleared') {
-      descendFloor(state);
+    if (run.phase === 'event') {
+      acknowledgeEvent(state);
+    } else if (run.phase === 'briefing' || run.phase === 'floorCleared') {
+      // 기준 플레이어처럼 고른다 — 체력이 닳으면 안전 구역으로 돈다
+      if (run.event) acknowledgeEvent(state);
+      else choosePath(state, pickPath(state));
     } else if (run.phase === 'rest') {
       restAtCamp(state);
     } else if (run.phase === 'combat') {
@@ -264,8 +273,8 @@ describe('성장', () => {
 describe('게이트 공략', () => {
   it('입장 조건을 확인한다', () => {
     const g = newGame();
-    expect(enterGate(g, 'gate_training').ok).toBe(true);
-    expect(g.run?.gateId).toBe('gate_training');
+    expect(enterGate(g, 'gate_alley').ok).toBe(true);
+    expect(g.run?.gateId).toBe('gate_alley');
   });
 
   it('선행 게이트를 안 깼으면 입장할 수 없다', () => {
@@ -281,24 +290,24 @@ describe('게이트 공략', () => {
 
   it('이미 공략 중이면 다른 게이트에 들어갈 수 없다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
-    expect(enterGate(g, 'gate_training').ok).toBe(false);
+    enterGate(g, 'gate_alley');
+    expect(enterGate(g, 'gate_alley').ok).toBe(false);
   });
 
   it('층을 내려가면 전투가 시작된다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     expect(descendFloor(g)).toBe(true);
     expect(g.run?.floor).toBe(1);
     expect(g.run?.combat).not.toBeNull();
   });
 
-  it('훈련 게이트를 끝까지 공략할 수 있다', () => {
+  it('첫 게이트를 끝까지 공략할 수 있다', () => {
     const g = newGame();
     // 보스를 이길 수 있도록 성장시킨다
     grantExp(g.hunter, 20000);
     g.hunter.statPoints = 0;
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     autoRun(g);
     expect(g.stats.gatesCleared + g.stats.battlesLost).toBeGreaterThan(0);
     expect(g.run).toBeNull();
@@ -307,24 +316,24 @@ describe('게이트 공략', () => {
   it('클리어하면 기록이 남고 보상을 받는다', () => {
     const g = newGame();
     grantExp(g.hunter, 50000);
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     autoRun(g);
-    if (g.clearedGates['gate_training']) {
-      expect(g.clearedGates['gate_training']).toBeGreaterThan(0);
-      expect(have(g, 'w_training_sword')).toBeGreaterThan(0);
+    if (g.clearedGates['gate_alley']) {
+      expect(g.clearedGates['gate_alley']).toBeGreaterThan(0);
+      expect(have(g, 'core_f')).toBeGreaterThan(0);
     }
   });
 
   it('철수하면 공략이 종료된다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     expect(abandonRun(g)).toBe(true);
     expect(g.run).toBeNull();
   });
 
   it('전투 중에는 철수할 수 없다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     descendFloor(g);
     if (g.run?.phase === 'combat') {
       expect(abandonRun(g)).toBe(false);
@@ -334,7 +343,7 @@ describe('게이트 공략', () => {
   it('전멸해도 게임이 깨지지 않고 부활한다', () => {
     const g = newGame();
     g.hunter.hp = 1;
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     let guard = 0;
     while (g.run && guard++ < 500) {
       const run = g.run;
@@ -351,7 +360,7 @@ describe('게이트 공략', () => {
 describe('전투 중 아이템', () => {
   it('포션을 쓰면 인벤토리에서 차감된다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     descendFloor(g);
     const combat = g.run?.combat;
     if (combat?.phase === 'awaitingInput') {
@@ -398,7 +407,7 @@ describe('전투 스텝이 결정론적이다', () => {
     const play = () => {
       const g = createGame({ hunterName: 'A', classId: 'blade', seed: 'fixed-seed' });
       grantExp(g.hunter, 30000);
-      enterGate(g, 'gate_training');
+      enterGate(g, 'gate_alley');
       autoRun(g);
       return { gold: g.gold, level: g.hunter.level, log: g.log.join('|') };
     };
@@ -409,7 +418,7 @@ describe('전투 스텝이 결정론적이다', () => {
 describe('submitCommand 안전성', () => {
   it('입력 대기가 아닐 때 명령을 보내도 무시된다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     descendFloor(g);
     const combat = g.run!.combat!;
     while (combat.phase === 'awaitingInput') {
@@ -426,7 +435,7 @@ describe('연출을 위한 정산 미루기', () => {
 
   it('deferSettle을 켜면 전투가 끝나도 보상이 들어오지 않는다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     descendFloor(g, { deferSettle: true });
     const gold = g.gold;
     const exp = g.hunter.exp;
@@ -446,7 +455,7 @@ describe('연출을 위한 정산 미루기', () => {
 
   it('settleCombat을 부르면 그때 정산된다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     descendFloor(g, { deferSettle: true });
 
     let guard = 0;
@@ -466,7 +475,7 @@ describe('연출을 위한 정산 미루기', () => {
 
   it('미루지 않으면 예전처럼 즉시 정산된다', () => {
     const g = newGame();
-    enterGate(g, 'gate_training');
+    enterGate(g, 'gate_alley');
     descendFloor(g);
 
     let guard = 0;
@@ -476,5 +485,160 @@ describe('연출을 위한 정산 미루기', () => {
     }
     expect(g.run === null || g.run.phase !== 'combat').toBe(true);
     expect(settleCombat(g)).toBe(false);
+  });
+});
+
+describe('던전 갈림길', () => {
+  beforeEach(() => registerContent({ force: true }));
+
+  /** 상위 게이트는 선행 조건이 있다. 테스트에서는 미리 채워 둔다. */
+  function veteran(seed: string, skills: string[] = [], level = 21): GameState {
+    const g = createGame({ hunterName: '베', classId: 'blade', seed });
+    let guard = 0;
+    while (g.hunter.level < level && guard++ < 200) grantExp(g.hunter, 200);
+    while (canRankUp(g.hunter).ok && guard++ < 400) rankUp(g.hunter);
+    for (const id of skills) {
+      if (!learnSkill(g.hunter, id)) throw new Error(`스킬 습득 실패: ${id}`);
+    }
+    for (const gate of registry.gates.all()) g.clearedGates[gate.id] = 1;
+    const d = currentDerived(g.hunter);
+    g.hunter.hp = d.maxHp;
+    g.hunter.mp = d.maxMp;
+    return g;
+  }
+
+  /** 층을 정리한 직후 상태로 맞춘다 — 전투를 거치지 않고 수색만 검증한다. */
+  function atClearedFloor(g: GameState): void {
+    const run = g.run;
+    if (!run) throw new Error('run');
+    run.floor = 1;
+    run.phase = 'floorCleared';
+    run.combat = null;
+    run.node = 'combat';
+    run.searched = false;
+  }
+
+  it('진입하면 갈림길이 주어진다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_alley');
+    expect(g.run?.phase).toBe('briefing');
+    expect((g.run?.choices.length ?? 0)).toBeGreaterThanOrEqual(1);
+  });
+
+  it('갈림길에는 항상 전투로 가는 길이 하나는 있다', () => {
+    for (let seed = 0; seed < 40; seed += 1) {
+      const g = veteran(`path-${seed}`);
+      enterGate(g, 'gate_rift');
+      const run = g.run;
+      if (!run) continue;
+      expect(run.choices.some((c) => isCombatNode(c.kind))).toBe(true);
+    }
+  });
+
+  it('마지막 층 앞에서는 보스 길만 남는다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_alley');
+    let guard = 0;
+    while (g.run && g.run.floor < g.run.maxFloor - 1 && guard++ < 200) {
+      const run = g.run;
+      if (run.phase === 'combat') {
+        if (run.combat?.phase === 'awaitingInput') {
+          const foe = run.combat.combatants.find((c) => c.side === 'enemy' && !c.down);
+          act(g, { type: 'skill', skillId: 'basic_attack', targetId: foe?.id });
+        } else if (run.combat) break;
+      } else if (run.phase === 'event') acknowledgeEvent(g);
+      else if (run.phase === 'rest') restAtCamp(g);
+      else if (run.event) acknowledgeEvent(g);
+      else descendFloor(g);
+    }
+    if (g.run && g.run.floor === g.run.maxFloor - 1 && g.run.choices.length > 0) {
+      expect(g.run.choices.every((c) => c.kind === 'boss')).toBe(true);
+    }
+  });
+
+  it('싸우지 않고 지나갈 수 있는 층에는 상한이 있다', () => {
+    const gate = registry.gates.require('gate_rift');
+    expect(maxQuietFloors(gate)).toBeGreaterThanOrEqual(1);
+    expect(maxQuietFloors(gate)).toBeLessThan(gate.floors);
+  });
+
+  it('보물 길은 즉시 보상을 쌓고 확인 단계로 넘어간다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_alley');
+    const run = g.run;
+    if (!run) throw new Error('run');
+    // 보물 길을 강제로 만들어 넣는다 (함정 없음)
+    run.choices = [
+      { kind: 'treasure', label: '시험용 길', hint: '', reveal: 'exact', danger: 'safe' },
+    ];
+    const before = run.pending.gold;
+    choosePath(g, 0);
+    expect(g.run?.phase).toBe('event');
+    expect(g.run?.event?.kind).toBe('treasure');
+    expect(g.run?.pending.gold ?? 0).toBeGreaterThan(before);
+
+    acknowledgeEvent(g);
+    expect(g.run?.phase).toBe('floorCleared');
+    expect((g.run?.choices.length ?? 0)).toBeGreaterThan(0);
+  });
+
+  it('함정이 깔린 보물 길은 전투로 뒤집힌다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_alley');
+    const run = g.run;
+    if (!run) throw new Error('run');
+    run.choices = [
+      { kind: 'treasure', label: '시험용 길', hint: '', reveal: 'exact', danger: 'risky', trap: true },
+    ];
+    choosePath(g, 0, { deferSettle: true });
+    expect(g.run?.phase).toBe('combat');
+    expect(g.run?.node).toBe('elite');
+    expect(g.run?.quiet).toBe(0);
+  });
+
+  it('수색은 층마다 한 번만 된다', () => {
+    const g = newGame();
+    enterGate(g, 'gate_alley');
+    atClearedFloor(g);
+    expect(searchCurrentFloor(g)).toBe(true);
+    expect(searchCurrentFloor(g)).toBe(false);
+  });
+
+  it('추적 스킬이 없으면 히든 루트를 찾지 못한다', () => {
+    let found = 0;
+    for (let seed = 0; seed < 40; seed += 1) {
+      const g = veteran(`hid-${seed}`);
+      enterGate(g, 'gate_rift');
+      atClearedFloor(g);
+      searchCurrentFloor(g);
+      if (g.run?.choices.some((c) => c.hidden)) found += 1;
+    }
+    expect(found).toBe(0);
+  });
+
+  it('추적 스킬이 있으면 히든 루트를 찾아낸다', () => {
+    let found = 0;
+    for (let seed = 0; seed < 40; seed += 1) {
+      const g = veteran(`hid2-${seed}`, ['sense_danger', 'trace_hunt']);
+      enterGate(g, 'gate_rift');
+      atClearedFloor(g);
+      searchCurrentFloor(g);
+      if (g.run?.choices.some((c) => c.hidden && c.kind === 'hidden')) found += 1;
+    }
+    expect(found).toBeGreaterThan(0);
+  });
+
+  it('탐지 스킬이 있으면 갈림길의 위험도가 드러난다', () => {
+    let plainSeen = 0;
+    let keenSeen = 0;
+    for (let seed = 0; seed < 25; seed += 1) {
+      const plain = veteran(`reveal-${seed}`);
+      const keen = veteran(`reveal-${seed}`, ['sense_danger']);
+      enterGate(plain, 'gate_rift');
+      enterGate(keen, 'gate_rift');
+      plainSeen += plain.run?.choices.filter((c) => c.reveal !== 'unknown').length ?? 0;
+      keenSeen += keen.run?.choices.filter((c) => c.reveal !== 'unknown').length ?? 0;
+    }
+    expect(keenSeen).toBeGreaterThan(plainSeen);
   });
 });

@@ -303,6 +303,8 @@ export function unequipSkill(hunter: Hunter, skillId: string): boolean {
 
 /** 각성 등급 상승 조건 */
 export const RANK_UP_LEVEL: Record<Rank, number> = {
+  // F는 게이트 최하 등급 전용이다. 헌터는 E급으로 각성한다.
+  F: 1,
   E: 1,
   D: 10,
   C: 20,

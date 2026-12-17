@@ -11,23 +11,35 @@ import { syncFromCombatant, toCombatant } from './hunter.ts';
 import type { Hunter } from './hunter.ts';
 import {
   canEnterGate,
-  descend,
   REST_RECOVERY,
   resolveCombatEnd,
   rollClearRewards,
   startRun,
 } from './dungeon.ts';
-import type { GateRun, RunRewards } from './dungeon.ts';
-import { mergeRewards } from './dungeon.ts';
+import type { GateRun, PathSense, RunRewards } from './dungeon.ts';
+import { isCombatNode, mergeRewards, rollPaths, searchFloor, takePath } from './dungeon.ts';
 import type { EquipSlot, Inventory } from './items.ts';
 import { addItem, countOf, createInventory, fitsSlot, removeItem } from './items.ts';
-import { canEquip, createHunter, currentDerived, grantExp } from './hunter.ts';
+import { baseStatsOf, canEquip, createHunter, currentDerived, grantExp } from './hunter.ts';
 import { registry } from './registry.ts';
 import type { RngState } from './rng.ts';
+import type { Rank } from './types.ts';
+import { RANK_ORDER } from './types.ts';
 import { createRng, int } from './rng.ts';
 import { w } from './korean.ts';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 4;
+
+/**
+ * 경험치 급증 게이트 — '과포화'.
+ *
+ * D급 이상 게이트 중 몇 개가 마력으로 과포화되어 경험치가 크게 늘어난다.
+ * 공략을 마치거나 게이트가 닫히면(실패/철수) 다시 뽑는다.
+ * 어디가 터질지는 세이브 시드에 달려 있으므로, 같은 세이브에서는 재현된다.
+ */
+export const SURGE_MULT = 2.6;
+export const SURGE_COUNT = 2;
+const SURGE_MIN_RANK: Rank = 'D';
 
 export interface GameState {
   version: number;
@@ -46,6 +58,8 @@ export interface GameState {
   /** 게이트 ID → 클리어 횟수 */
   clearedGates: Record<string, number>;
   run: GateRun | null;
+  /** 지금 경험치가 과포화된 게이트 ID들 */
+  surgeGates: string[];
 
   /** 스토리/업적 플래그 */
   flags: Record<string, number | boolean | string>;
@@ -81,6 +95,7 @@ export function createGame(params: NewGameParams): GameState {
     essence: 0,
     clearedGates: {},
     run: null,
+    surgeGates: [],
     flags: {},
     log: [],
     stats: {
@@ -91,6 +106,8 @@ export function createGame(params: NewGameParams): GameState {
       deepestFloor: 0,
     },
   };
+
+  rollSurgeGates(state);
 
   // 시작 지급품
   give(state, 'potion_small', 3);
@@ -181,6 +198,30 @@ export function useItemOutOfCombat(state: GameState, itemId: string): boolean {
 // 게이트 공략
 // ---------------------------------------------------------------------------
 
+/** 과포화 게이트를 다시 뽑는다. D급 이상에서만 일어난다. */
+export function rollSurgeGates(state: GameState): void {
+  const pool = registry.gates
+    .all()
+    .filter((g) => RANK_ORDER[g.rank] >= RANK_ORDER[SURGE_MIN_RANK])
+    .map((g) => g.id);
+  if (pool.length === 0) {
+    state.surgeGates = [];
+    return;
+  }
+  const picked: string[] = [];
+  const bag = [...pool];
+  for (let i = 0; i < SURGE_COUNT && bag.length > 0; i += 1) {
+    const [id] = bag.splice(int(state.rng, 0, bag.length - 1), 1);
+    if (id) picked.push(id);
+  }
+  state.surgeGates = picked;
+}
+
+/** 이 게이트의 경험치 배율. 과포화 상태면 SURGE_MULT. */
+export function expMultOf(state: GameState, gateId: string): number {
+  return state.surgeGates.includes(gateId) ? SURGE_MULT : 1;
+}
+
 export function enterGate(state: GameState, gateId: string): { ok: boolean; reason?: string } {
   if (state.run && !isRunOver(state.run)) {
     return { ok: false, reason: '이미 공략 중인 게이트가 있습니다' };
@@ -191,24 +232,96 @@ export function enterGate(state: GameState, gateId: string): { ok: boolean; reas
   const check = canEnterGate(gate, state.hunter.level, state.clearedGates);
   if (!check.ok) return check;
 
-  state.run = startRun(gate);
+  state.run = startRun(gate, state.rng, senseOf(state));
+  state.run.expMult = expMultOf(state, gateId);
+  if (state.run.expMult !== 1) {
+    note(state, `${gate.name} — 마력 과포화 확인. 경험치가 크게 늘어난다`);
+  }
   note(state, `${gate.name}에 진입했다`);
   return { ok: true };
 }
 
 /** 다음 층으로 내려간다. 전투가 시작되고, 적 선공이면 즉시 처리된다. */
-export function descendFloor(state: GameState, options: StepOptions = {}): boolean {
+/**
+ * 헌터가 갈림길에서 읽어낼 수 있는 정보량.
+ *
+ * 감각(PER)이 기본이고, 탐지·추적 계열 스킬을 배웠으면 더 보인다.
+ * 스킬은 utility 필드로 표시한다 — 전투에는 쓰이지 않는 쪽 능력이다.
+ */
+export function senseOf(state: GameState): PathSense {
+  const sense: PathSense = { perception: baseStatsOf(state.hunter).per };
+  for (const id of state.hunter.learnedSkills) {
+    const utility = registry.skills.get(id)?.utility;
+    if (utility === 'detect') sense.detect = true;
+    if (utility === 'track') sense.track = true;
+  }
+  return sense;
+}
+
+/** 갈림길 하나를 골라 들어간다. */
+export function choosePath(
+  state: GameState,
+  index: number,
+  options: StepOptions = {},
+): boolean {
   const run = state.run;
   if (!run) return false;
-  if (run.phase !== 'briefing' && run.phase !== 'floorCleared' && run.phase !== 'rest') return false;
+  if (run.phase !== 'briefing' && run.phase !== 'floorCleared') return false;
+  if (!run.choices[index]) return false;
 
   const gate = registry.gates.require(run.gateId);
   const party = [toCombatant(state.hunter, { instanceId: 'player', keepResources: true })];
-  descend(run, gate, party, state.rng);
+  takePath(run, gate, party, state.rng, index);
   if (run.combat) advance(run.combat);
   syncParty(state, run.combat);
   if (!options.deferSettle) afterCombatStep(state);
   state.stats.deepestFloor = Math.max(state.stats.deepestFloor, run.floor);
+  return true;
+}
+
+/** 예전 외길 동작 — 전투 길을 자동으로 고른다. 시뮬레이터와 테스트가 쓴다. */
+export function descendFloor(state: GameState, options: StepOptions = {}): boolean {
+  const run = state.run;
+  if (!run) return false;
+  if (run.phase !== 'briefing' && run.phase !== 'floorCleared' && run.phase !== 'rest') return false;
+  if (run.phase === 'rest') restAtCamp(state);
+
+  // 평범한 전투 → 보스 → 그 외 전투 순. 정예를 덜컥 집지 않게 한다.
+  let index = run.choices.findIndex((c) => c.kind === 'combat');
+  if (index < 0) index = run.choices.findIndex((c) => c.kind === 'boss');
+  if (index < 0) index = run.choices.findIndex((c) => isCombatNode(c.kind));
+  return choosePath(state, index >= 0 ? index : 0, options);
+}
+
+/** 층을 수색한다. 층마다 한 번. */
+export function searchCurrentFloor(state: GameState): boolean {
+  const run = state.run;
+  if (!run || run.phase !== 'floorCleared' || run.searched) return false;
+  const gate = registry.gates.require(run.gateId);
+  const event = searchFloor(run, gate, state.rng, senseOf(state));
+  if (!event) return false;
+  if (event.gained) {
+    for (const [id, count] of Object.entries(event.gained.items)) {
+      note(state, `${registry.items.get(id)?.name ?? id} ×${count} 회수`);
+    }
+  }
+  return true;
+}
+
+/** 전투가 아닌 장소의 결과를 확인하고 다음 갈림길로 넘어간다. */
+export function acknowledgeEvent(state: GameState): boolean {
+  const run = state.run;
+  if (!run) return false;
+  if (run.phase === 'floorCleared' && run.event) {
+    run.event = null;
+    return true;
+  }
+  if (run.phase !== 'event') return false;
+  const gate = registry.gates.require(run.gateId);
+  run.event = null;
+  run.phase = 'floorCleared';
+  run.searched = true; // 전투가 없던 층은 수색할 것도 없다
+  run.choices = rollPaths(gate, run, state.rng, senseOf(state));
   return true;
 }
 
@@ -222,6 +335,8 @@ export function restAtCamp(state: GameState): boolean {
   state.hunter.hp = Math.min(derived.maxHp, state.hunter.hp + hp);
   state.hunter.mp = Math.min(derived.maxMp, state.hunter.mp + mp);
   run.phase = 'floorCleared';
+  run.searched = true; // 안전 구역에는 뒤질 것이 없다
+  run.choices = rollPaths(registry.gates.require(run.gateId), run, state.rng, senseOf(state));
   run.journal.push(`휴식 — 체력 +${hp}, 마나 +${mp}`);
   note(state, `안전 구역에서 숨을 돌렸다 (체력 +${hp}, 마나 +${mp})`);
   return true;
@@ -287,7 +402,7 @@ function afterCombatStep(state: GameState): void {
   const slain = run.combat.combatants.filter((c) => c.side === 'enemy' && c.down).length;
   const outcome = run.combat.outcome;
 
-  resolveCombatEnd(run, gate, state.rng);
+  resolveCombatEnd(run, gate, state.rng, senseOf(state));
 
   if (outcome === 'victory') {
     state.stats.battlesWon += 1;
@@ -299,12 +414,14 @@ function afterCombatStep(state: GameState): void {
   if (run.phase === 'cleared') {
     const first = !state.clearedGates[run.gateId];
     const clear = rollClearRewards(gate, state.rng);
+    clear.exp = Math.round(clear.exp * (run.expMult ?? 1));
     if (first) mergeRewards(run.pending, clear);
     state.clearedGates[run.gateId] = (state.clearedGates[run.gateId] ?? 0) + 1;
     state.stats.gatesCleared += 1;
     payout(state, run.pending, `${gate.name} 공략 완료`);
     if (first) note(state, `${gate.name} 최초 공략 보상을 받았다`);
     state.run = null;
+    rollSurgeGates(state);
   } else if (run.phase === 'failed') {
     // 전멸 — 보상의 일부만 건진다
     const salvage: RunRewards = {
@@ -315,6 +432,7 @@ function afterCombatStep(state: GameState): void {
     payout(state, salvage, `${gate.name} 공략 실패 — 구조대에 의해 후송됐다`);
     reviveHunter(state);
     state.run = null;
+    rollSurgeGates(state);
   } else if (run.phase === 'escaped') {
     const salvage: RunRewards = {
       exp: Math.floor(run.pending.exp * 0.6),
@@ -323,6 +441,7 @@ function afterCombatStep(state: GameState): void {
     };
     payout(state, salvage, `${gate.name}에서 이탈했다`);
     state.run = null;
+    rollSurgeGates(state);
   }
 }
 
@@ -362,6 +481,7 @@ export function abandonRun(state: GameState): boolean {
   };
   payout(state, salvage, `${gate?.name ?? '게이트'}에서 철수했다`);
   state.run = null;
+  rollSurgeGates(state);
   return true;
 }
 
@@ -370,15 +490,45 @@ export function abandonRun(state: GameState): boolean {
 // ---------------------------------------------------------------------------
 
 /** 협회 의무실 — 골드를 내고 완전 회복 */
-export function healAtBase(state: GameState): boolean {
+/**
+ * 의무실 요금표 — 등급별 기본료 + 회복 1포인트당 단가.
+ *
+ * 예전엔 등급과 무관하게 부족분 × 0.6 이었다. 그런데 최대 체력은 레벨을 따라
+ * 쭉쭉 오르는데 저급 몬스터가 주는 골드는 그대로라, 신입일수록 치료 한 번에
+ * 하루 벌이가 날아갔다. 회복할 돈이 없어서 포션도 못 사는 악순환.
+ *
+ * 그래서 단가를 등급에 묶었다. 낮은 등급에서는 거의 공짜에 가깝고,
+ * 고등급으로 갈수록 비싸지지만 그때는 버는 돈도 자릿수가 다르다.
+ */
+export const HEAL_FEE: Record<Rank, { base: number; perPoint: number }> = {
+  F: { base: 0, perPoint: 0.04 },
+  E: { base: 4, perPoint: 0.08 },
+  D: { base: 15, perPoint: 0.12 },
+  C: { base: 45, perPoint: 0.16 },
+  B: { base: 110, perPoint: 0.2 },
+  A: { base: 240, perPoint: 0.24 },
+  S: { base: 500, perPoint: 0.28 },
+  SS: { base: 900, perPoint: 0.32 },
+};
+
+/** 지금 의무실에서 완전 회복하는 데 드는 돈. 회복할 게 없으면 0. */
+export function healCost(state: GameState): number {
   const derived = currentDerived(state.hunter);
-  const missing = derived.maxHp - state.hunter.hp + (derived.maxMp - state.hunter.mp);
-  if (missing <= 0) return false;
-  const cost = Math.max(10, Math.round(missing * 0.6));
+  const missing =
+    Math.max(0, derived.maxHp - state.hunter.hp) + Math.max(0, derived.maxMp - state.hunter.mp);
+  if (missing <= 0) return 0;
+  const fee = HEAL_FEE[state.hunter.rank];
+  return Math.max(1, Math.round(fee.base + missing * fee.perPoint));
+}
+
+export function healAtBase(state: GameState): boolean {
+  const cost = healCost(state);
+  if (cost <= 0) return false;
   if (state.gold < cost) {
     note(state, `치료비 ${cost} 골드가 부족하다`);
     return false;
   }
+  const derived = currentDerived(state.hunter);
   state.gold -= cost;
   state.hunter.hp = derived.maxHp;
   state.hunter.mp = derived.maxMp;

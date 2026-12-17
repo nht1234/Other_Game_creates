@@ -3,109 +3,17 @@
  *
  * 수치나 수식을 건드렸을 때 "어떤 계열은 못 깬다" 같은 상황을 잡는다.
  * 대화형 조정은 `npx tsx scripts/balance.ts` 로 하고, 결론만 여기에 고정한다.
+ *
+ * 플레이 정책은 `src/sim/policy.ts` 하나뿐이다. 스크립트와 테스트가 서로 다른
+ * 판단을 쓰면 기준이 흔들리기 때문에 여기서 따로 만들지 않는다.
  */
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import { registerContent } from '../content/index.ts';
-import { advance, canUseSkill, lookupSkill } from '../core/combat.ts';
-import { act, createGame, descendFloor, enterGate, restAtCamp } from '../core/game.ts';
-import type { GameState } from '../core/game.ts';
-import {
-  allocateStat,
-  canRankUp,
-  currentDerived,
-  grantExp,
-  learnSkill,
-  rankUp,
-} from '../core/hunter.ts';
+import { acknowledgeEvent, choosePath, enterGate, restAtCamp } from '../core/game.ts';
+import { advance } from '../core/combat.ts';
 import { registry } from '../core/registry.ts';
-import { expToNextLevel } from '../core/formulas.ts';
-import type { Stats } from '../core/types.ts';
-
-const FOCUS: Record<string, (keyof Stats)[]> = {
-  blade: ['str', 'vit', 'str', 'agi'],
-  mage: ['int', 'wil', 'int', 'vit'],
-  guardian: ['vit', 'str', 'vit', 'wil'],
-  assassin: ['agi', 'per', 'agi', 'str'],
-  healer: ['wil', 'int', 'vit', 'int'],
-};
-
-function expFor(level: number): number {
-  let total = 0;
-  for (let i = 1; i < level; i++) total += expToNextLevel(i);
-  return total + 1;
-}
-
-function buildHunter(classId: string, level: number, seed: string): GameState {
-  const game = createGame({ hunterName: '시뮬', classId, seed });
-  if (level > 1) grantExp(game.hunter, expFor(level));
-  const focus = FOCUS[classId] ?? ['str'];
-  let i = 0;
-  while (game.hunter.statPoints > 0) {
-    allocateStat(game.hunter, focus[i++ % focus.length] as keyof Stats, 1);
-  }
-  while (canRankUp(game.hunter).ok) rankUp(game.hunter);
-  for (const id of registry.classes.require(classId).skillTree) learnSkill(game.hunter, id);
-  const d = currentDerived(game.hunter);
-  game.hunter.hp = d.maxHp;
-  game.hunter.mp = d.maxMp;
-  return game;
-}
-
-/** 평범한 플레이어 수준의 전투 판단 */
-function playTurn(game: GameState): void {
-  const combat = game.run?.combat;
-  if (!combat || combat.phase !== 'awaitingInput') return;
-  const player = combat.combatants.find((c) => c.id === 'player');
-  if (!player) return;
-
-  const d = currentDerived(game.hunter);
-  const hpRatio = player.hp / d.maxHp;
-
-  if (hpRatio < 0.35) {
-    for (const id of ['potion_mid', 'potion_small']) {
-      if (game.inventory.stacks.some((s) => s.defId === id)) {
-        act(game, { type: 'item', itemId: id, targetId: 'player' });
-        return;
-      }
-    }
-  }
-  if (hpRatio < 0.45) {
-    const healSkill = player.skills
-      .map((id) => lookupSkill(id))
-      .find((s) => s?.heal && canUseSkill(player, s.id).ok);
-    if (healSkill) {
-      act(game, { type: 'skill', skillId: healSkill.id, targetId: 'player' });
-      return;
-    }
-  }
-  const buff = player.skills
-    .map((id) => lookupSkill(id))
-    .find(
-      (s) =>
-        s &&
-        s.id !== 'defend' &&
-        s.power === 0 &&
-        (s.applies ?? []).some((a) => a.to === 'self') &&
-        canUseSkill(player, s.id).ok &&
-        !(s.applies ?? [])
-          .filter((a) => a.to === 'self')
-          .every((a) => player.effects.some((e) => e.defId === a.effectId)),
-    );
-  if (buff) {
-    act(game, { type: 'skill', skillId: buff.id });
-    return;
-  }
-  if (player.mp < 8 && hpRatio > 0.5) {
-    act(game, { type: 'skill', skillId: 'defend' });
-    return;
-  }
-  const best = player.skills
-    .map((id) => lookupSkill(id))
-    .filter((s) => s && s.power > 0 && !s.heal && canUseSkill(player, s.id).ok)
-    .sort((a, b) => (b?.power ?? 0) - (a?.power ?? 0))[0];
-  act(game, { type: 'skill', skillId: best?.id ?? 'basic_attack' });
-}
+import { buildHunter, pickPath, playTurn, runGate } from '../sim/policy.ts';
 
 function clearRate(classId: string, level: number, gateId: string, trials: number): number {
   let wins = 0;
@@ -113,19 +21,7 @@ function clearRate(classId: string, level: number, gateId: string, trials: numbe
     const game = buildHunter(classId, level, `bal-${classId}-${level}-${gateId}-${t}`);
     for (const g of registry.gates.all()) game.clearedGates[g.id] = 1;
     enterGate(game, gateId);
-
-    let guard = 0;
-    while (game.run && guard++ < 4000) {
-      const run = game.run;
-      if (run.phase === 'briefing' || run.phase === 'floorCleared') descendFloor(game);
-      else if (run.phase === 'rest') restAtCamp(game);
-      else if (run.phase === 'combat') {
-        if (run.combat?.phase === 'awaitingInput') playTurn(game);
-        else if (run.combat) advance(run.combat);
-        else break;
-      } else break;
-    }
-    if (game.stats.gatesCleared > 0) wins++;
+    if (runGate(game).cleared) wins++;
   }
   return wins / trials;
 }
@@ -138,11 +34,18 @@ const TRIALS = 40;
 
 describe('권장 레벨에서는 모든 계열이 게이트를 공략할 수 있다', () => {
   for (const gate of [
-    { id: 'gate_training', level: 2 },
-    { id: 'gate_sewer', level: 9 },
-    { id: 'gate_forest', level: 12 },
-    { id: 'gate_rift', level: 20 },
-    { id: 'gate_nest', level: 30 },
+    { id: 'gate_alley', level: 1 },
+    { id: 'gate_schoolyard', level: 4 },
+    { id: 'gate_training', level: 4 },
+    { id: 'gate_tunnel', level: 9 },
+    { id: 'gate_sewer', level: 11 },
+    { id: 'gate_mill', level: 18 },
+    { id: 'gate_rift', level: 21 },
+    { id: 'gate_glacier', level: 27 },
+    { id: 'gate_nest', level: 31 },
+    { id: 'gate_abyssgate', level: 38 },
+    { id: 'gate_throne', level: 46 },
+    { id: 'gate_apex', level: 69 },
   ]) {
     for (const cls of ['blade', 'mage', 'guardian', 'assassin', 'healer']) {
       it(`${gate.id} — ${cls} (Lv.${gate.level})`, () => {
@@ -156,7 +59,7 @@ describe('권장 레벨에서는 모든 계열이 게이트를 공략할 수 있
 describe('계열 간 격차', () => {
   it('권장 레벨에서 계열별 클리어율 차이가 과하지 않다', () => {
     const rates = ['blade', 'mage', 'guardian', 'assassin', 'healer'].map((cls) =>
-      clearRate(cls, 20, 'gate_rift', TRIALS),
+      clearRate(cls, 21, 'gate_rift', TRIALS),
     );
     expect(Math.max(...rates) - Math.min(...rates)).toBeLessThanOrEqual(0.25);
   });
@@ -172,16 +75,18 @@ describe('권장 레벨보다 한참 낮으면 쉽게 클리어되지 않는다'
 
 describe('보스는 층 보정으로 이중 강화되지 않는다', () => {
   it('마지막 층 보스의 레벨이 정의 레벨과 같다', () => {
-    const game = createGame({ hunterName: 'T', classId: 'blade', seed: 'boss' });
-    grantExp(game.hunter, expFor(40));
+    const game = buildHunter('blade', 40, 'boss');
     for (const g of registry.gates.all()) game.clearedGates[g.id] = 1;
     enterGate(game, 'gate_nest');
 
     let guard = 0;
     while (game.run && game.run.floor < game.run.maxFloor && guard++ < 4000) {
       const run = game.run;
-      if (run.phase === 'briefing' || run.phase === 'floorCleared') descendFloor(game);
-      else if (run.phase === 'rest') restAtCamp(game);
+      if (run.phase === 'briefing' || run.phase === 'floorCleared') {
+        if (run.event) acknowledgeEvent(game);
+        else choosePath(game, pickPath(game));
+      } else if (run.phase === 'rest') restAtCamp(game);
+      else if (run.phase === 'event') acknowledgeEvent(game);
       else if (run.phase === 'combat') {
         if (run.combat?.phase === 'awaitingInput') playTurn(game);
         else if (run.combat) advance(run.combat);

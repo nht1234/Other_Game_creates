@@ -4,17 +4,18 @@
  */
 
 /** 헌터·몬스터·게이트·아이템의 공통 등급 체계 */
-export const RANKS = ['E', 'D', 'C', 'B', 'A', 'S', 'SS'] as const;
+export const RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS'] as const;
 export type Rank = (typeof RANKS)[number];
 
 export const RANK_ORDER: Record<Rank, number> = {
-  E: 0,
-  D: 1,
-  C: 2,
-  B: 3,
-  A: 4,
-  S: 5,
-  SS: 6,
+  F: 0,
+  E: 1,
+  D: 2,
+  C: 3,
+  B: 4,
+  A: 5,
+  S: 6,
+  SS: 7,
 };
 
 /** 속성. 몬스터의 저항/약점과 스킬 피해 계산에 쓰인다. */

@@ -138,14 +138,18 @@ describe('몬스터 데이터 규약', () => {
     }
   });
 
-  it('보스는 일반 몬스터보다 경험치가 많다', () => {
+  it('보스는 같은 등급의 일반 몬스터보다 경험치가 많다', () => {
+    // 등급을 섞어 비교하면 F급 보스가 S급 잡몹에 밀린다. 등급 안에서 본다.
     const bosses = registry.monsters.all().filter((m) => m.boss);
-    const normals = registry.monsters.all().filter((m) => !m.boss);
     expect(bosses.length).toBeGreaterThan(0);
-    const minBossExp = Math.min(...bosses.map((m) => m.exp));
-    const medianNormal =
-      normals.map((m) => m.exp).sort((a, b) => a - b)[Math.floor(normals.length / 2)] ?? 0;
-    expect(minBossExp).toBeGreaterThan(medianNormal);
+    for (const rank of new Set(bosses.map((m) => m.rank))) {
+      const sameRank = registry.monsters.all().filter((m) => m.rank === rank);
+      const normals = sameRank.filter((m) => !m.boss);
+      if (normals.length === 0) continue;
+      const minBossExp = Math.min(...sameRank.filter((m) => m.boss).map((m) => m.exp));
+      const maxNormalExp = Math.max(...normals.map((m) => m.exp));
+      expect(minBossExp, `${rank}급`).toBeGreaterThan(maxNormalExp);
+    }
   });
 
   it('약점과 저항이 겹치지 않는다', () => {

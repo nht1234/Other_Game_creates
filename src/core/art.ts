@@ -182,6 +182,7 @@ export async function loadAssetManifest(publicBase = '/'): Promise<AssetManifest
 // ---------------------------------------------------------------------------
 
 export const RANK_TINT: Record<Rank, string> = {
+  F: '#6b7280',
   E: '#8b94a3',
   D: '#5ec07a',
   C: '#4aa3e8',
