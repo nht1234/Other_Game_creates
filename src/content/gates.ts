@@ -40,6 +40,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 2, max: 4 },
       ],
     },
+    art: { scene: 'gate/alley/scene' },
     glyph: '🚧',
   },
   {
@@ -69,6 +70,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 2, max: 5 },
       ],
     },
+    art: { scene: 'gate/park/scene' },
     glyph: '🛝',
   },
   {
@@ -98,6 +100,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 3, max: 6 },
       ],
     },
+    art: { scene: 'gate/depot/scene' },
     glyph: '📦',
   },
   {
@@ -127,6 +130,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 3, max: 6 },
       ],
     },
+    art: { scene: 'gate/canal/scene' },
     glyph: '🚰',
   },
   {
@@ -157,6 +161,7 @@ export const GATES: GateDef[] = [
         { itemId: 'acc_mana_ring', chance: 0.4 },
       ],
     },
+    art: { scene: 'gate/schoolyard/scene' },
     glyph: '🏫',
   },
 
@@ -223,6 +228,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_small', chance: 1, min: 3, max: 5 },
       ],
     },
+    art: { scene: 'gate/quarry/scene' },
     glyph: '⛏',
   },
   {
@@ -254,6 +260,7 @@ export const GATES: GateDef[] = [
         { itemId: 'acc_mana_ring', chance: 0.5 },
       ],
     },
+    art: { scene: 'gate/shrine/scene' },
     glyph: '⛩',
   },
   {
@@ -285,6 +292,7 @@ export const GATES: GateDef[] = [
         { itemId: 'a_field_suit', chance: 0.4 },
       ],
     },
+    art: { scene: 'gate/marsh/scene' },
     glyph: '🌫',
   },
   {
@@ -316,6 +324,7 @@ export const GATES: GateDef[] = [
         { itemId: 'w_goblin_cleaver', chance: 0.4 },
       ],
     },
+    art: { scene: 'gate/tunnel/scene' },
     glyph: '🚇',
   },
 
@@ -415,6 +424,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_mid', chance: 1, min: 2, max: 3 },
       ],
     },
+    art: { scene: 'gate/catacomb/scene' },
     glyph: '⚱',
   },
   {
@@ -446,6 +456,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_mid', chance: 1, min: 2, max: 4 },
       ],
     },
+    art: { scene: 'gate/cliff/scene' },
     glyph: '🌊',
   },
   {
@@ -478,6 +489,7 @@ export const GATES: GateDef[] = [
         { itemId: 'stim_attack', chance: 1, min: 1, max: 3 },
       ],
     },
+    art: { scene: 'gate/mill/scene' },
     glyph: '⚙',
   },
 
@@ -547,6 +559,7 @@ export const GATES: GateDef[] = [
         { itemId: 'a_rune_plate', chance: 0.45 },
       ],
     },
+    art: { scene: 'gate/foundry/scene' },
     glyph: '🏭',
   },
   {
@@ -578,6 +591,7 @@ export const GATES: GateDef[] = [
         { itemId: 'acc_hunter_badge', chance: 0.45 },
       ],
     },
+    art: { scene: 'gate/cathedral/scene' },
     glyph: '⛪',
   },
   {
@@ -609,6 +623,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_mid', chance: 1, min: 4, max: 6 },
       ],
     },
+    art: { scene: 'gate/glacier/scene' },
     glyph: '🧊',
   },
 
@@ -677,6 +692,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 1, max: 2 },
       ],
     },
+    art: { scene: 'gate/citadel/scene' },
     glyph: '🏰',
   },
   {
@@ -709,6 +725,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 2, max: 3 },
       ],
     },
+    art: { scene: 'gate/abyssgate/scene' },
     glyph: '🕯',
   },
 
@@ -745,6 +762,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_high', chance: 1, min: 3, max: 5 },
       ],
     },
+    art: { scene: 'gate/throne/scene' },
     glyph: '🪑',
   },
   {
@@ -778,6 +796,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 2, max: 4 },
       ],
     },
+    art: { scene: 'gate/void/scene' },
     glyph: '🌑',
   },
 
@@ -814,6 +833,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 3, max: 5 },
       ],
     },
+    art: { scene: 'gate/apex/scene' },
     glyph: '🜏',
   },
   {
@@ -848,6 +868,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 4, max: 6 },
       ],
     },
+    art: { scene: 'gate/calamity/scene' },
     glyph: '🌌',
   },
 ];

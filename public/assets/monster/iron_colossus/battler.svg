@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 683" width="512" height="683" role="img" aria-label="강철 거신">
+<title>강철 거신</title>
+<defs>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="hsl(34 23% 28%)"/><stop offset=".62" stop-color="hsl(28 26% 13%)"/><stop offset="1" stop-color="hsl(28 26% 13%)"/>
+</linearGradient>
+<radialGradient id="au" cx=".5" cy=".46" r=".5">
+<stop offset="0" stop-color="hsl(32 90% 56% / 0.3052)"/><stop offset="1" stop-color="hsl(32 90% 57%)" stop-opacity="0"/>
+</radialGradient>
+<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12.6"/></filter>
+</defs>
+<style>
+.bob{animation:breathe 3.6s ease-in-out infinite;transform-origin:256px 636px}
+.drift{animation:drift 5.2s ease-in-out infinite;transform-origin:256px 342px}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.halo{animation:halo 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-7px) scaleY(1.015)}}
+@keyframes drift{0%,100%{transform:translateY(-10px) rotate(-.6deg)}50%{transform:translateY(12px) rotate(.6deg)}}
+@keyframes pulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.bob,.drift,.pulse,.halo{animation:none}}
+</style>
+<ellipse class="halo" cx="256" cy="307" rx="236" ry="273" fill="url(#au)" style="transform-origin:256px 307px"/>
+<g class="bob">
+<g filter="url(#gl)" fill="hsl(32 90% 57%)" opacity="0.6"><path d="M256 309.1m-25.1 0a25.1 25.1 0 1 0 50.2 0a25.1 25.1 0 1 0 -50.2 0Z"/><path d="M255.7 288.7Q252 278.9 248.4 269.1L246.4 269.5Q247.1 280 247.9 290.4Z"/><path d="M257.5 288.7Q253.8 271 250 253.2L248 253.4Q248.8 271.6 249.5 289.7Z"/><path d="M240.4 322.3Q232.1 335.3 223.7 348.3L225.2 349.5Q236 338.4 246.7 327.3Z"/><path d="M237.8 171.9Q242.9 167.3 247.9 171.9Q242.9 176.4 237.8 171.9Z"/><path d="M264.1 171.9Q269.1 167.3 274.2 171.9Q269.1 176.4 264.1 171.9Z"/></g>
+<g fill="url(#bd)" stroke="hsl(42 52% 67%)" stroke-width="2" stroke-opacity="0.5" stroke-linejoin="round"><path d="M146.4 219.2L179.3 203.2L332.7 203.2L365.6 219.2L345.8 415L166.2 415Z"/><path d="M224.7 193.2L237.2 140.6L274.8 140.6L287.3 193.2Z"/><path d="M182.6 237.2C182.1 247.4 171.2 259.8 161.5 266.2C151.7 272.6 135.8 277.7 124.1 275.8C112.5 273.9 97.3 264.4 91.5 254.9C85.8 245.3 84.2 228.6 89.5 218.6C94.8 208.7 110.7 197.4 123.2 195.1C135.8 192.8 154.8 197.6 164.7 204.6C174.6 211.6 183.2 226.9 182.6 237.2Z"/><path d="M96.4 251.8Q82.5 351.3 88.5 452.8L132.3 457.2Q138.5 356.9 164.5 258.6Z"/><path d="M169 405.2Q170.5 520 172 634.8L228 637.2Q239.5 523 251 408.8Z"/><path d="M166 632L234 632L230 650L170 650Z"/><path d="M429.8 237.2C430.1 248.3 419.7 265.2 409.3 271.3C399 277.5 380.4 276.7 367.7 274.1C355.1 271.4 338.3 264.2 333.4 255.4C328.5 246.6 332.9 230.7 338.4 221C344 211.3 355.3 199.7 366.9 197C378.4 194.3 397.2 198.1 407.7 204.8C418.2 211.5 429.5 226.1 429.8 237.2Z"/><path d="M347.5 258.6Q373.5 356.9 379.7 457.2L423.5 452.8Q429.5 351.3 415.6 251.8Z"/><path d="M261 408.8Q272.5 523 284 637.2L340 634.8Q341.5 520 343 405.2Z"/><path d="M278 632L346 632L342 650L282 650Z"/><path d="M222.2 166.9L200.5 171.9L222.2 176.9Z"/><path d="M227.7 152.7L199.7 144.7L223.4 161.7Z"/><path d="M238.8 142.3L217.1 123L231 148.5Z"/><path d="M253.4 137.8L244.5 121.5L243.6 140Z"/><path d="M268.4 140L270 110.4L258.6 137.8Z"/><path d="M281 148.5L296.3 121.4L273.2 142.3Z"/><path d="M288.6 161.7L301 150.2L284.3 152.7Z"/><path d="M289.8 176.9L308.2 171.9L289.8 166.9Z"/></g>
+<g fill="none" stroke="hsl(42 52% 67%)" stroke-width="1.6" stroke-opacity="0.3" stroke-linecap="round"><path d="M168.3 263.2C193.9 260.5 296.2 249.8 321.7 247.2"/></g>
+<g class="pulse" fill="hsl(32 88% 82%)"><path d="M256 309.1m-25.1 0a25.1 25.1 0 1 0 50.2 0a25.1 25.1 0 1 0 -50.2 0Z"/><path d="M255.7 288.7Q252 278.9 248.4 269.1L246.4 269.5Q247.1 280 247.9 290.4Z"/><path d="M257.5 288.7Q253.8 271 250 253.2L248 253.4Q248.8 271.6 249.5 289.7Z"/><path d="M240.4 322.3Q232.1 335.3 223.7 348.3L225.2 349.5Q236 338.4 246.7 327.3Z"/><path d="M237.8 171.9Q242.9 167.3 247.9 171.9Q242.9 176.4 237.8 171.9Z"/><path d="M264.1 171.9Q269.1 167.3 274.2 171.9Q269.1 176.4 264.1 171.9Z"/></g>
+</g>
+</svg>

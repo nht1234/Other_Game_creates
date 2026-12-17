@@ -30,6 +30,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.18 },
     ],
     ai: { behavior: 'random', skillChance: 0 },
+    art: { battler: 'monster/slime_blob/battler', portrait: 'monster/slime_blob/portrait' },
     glyph: '🫧',
   },
   {
@@ -49,6 +50,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.2 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.1 },
+    art: { battler: 'monster/stray_hound/battler', portrait: 'monster/stray_hound/portrait' },
     glyph: '🐕',
   },
   {
@@ -69,6 +71,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_small', chance: 0.14 },
     ],
     ai: { behavior: 'random', skillChance: 0.25 },
+    art: { battler: 'monster/moss_crawler/battler', portrait: 'monster/moss_crawler/portrait' },
     glyph: '🐛',
   },
   {
@@ -89,6 +92,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_small', chance: 0.2 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.45 },
+    art: { battler: 'monster/dust_wisp/battler', portrait: 'monster/dust_wisp/portrait' },
     glyph: '💨',
   },
   {
@@ -109,6 +113,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.16 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.3 },
+    art: { battler: 'monster/scrap_puppet/battler', portrait: 'monster/scrap_puppet/portrait' },
     glyph: '🤖',
   },
   {
@@ -130,6 +135,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'aggressive', skillChance: 0.4, enrageBelow: 0.4 },
     boss: true,
+    art: { battler: 'monster/alley_king/battler', portrait: 'monster/alley_king/portrait' },
     glyph: '🐺',
   },
   {
@@ -151,6 +157,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'aggressive', skillChance: 0.45 },
     boss: true,
+    art: { battler: 'monster/sludge_mother/battler', portrait: 'monster/sludge_mother/portrait' },
     glyph: '🟢',
   },
   // =========================================================================
@@ -195,7 +202,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_small', chance: 0.14 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.2 },
-    art: { battler: 'monster/goblin_archer/battler' },
+    art: { battler: 'monster/goblin_archer/battler', portrait: 'monster/goblin_archer/portrait' },
     glyph: '🏹',
   },
   {
@@ -215,6 +222,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.15 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.4 },
+    art: { battler: 'monster/cave_rat/battler', portrait: 'monster/cave_rat/portrait' },
     glyph: '🐀',
   },
   {
@@ -257,6 +265,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.18 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.3 },
+    art: { battler: 'monster/kobold/battler', portrait: 'monster/kobold/portrait' },
     glyph: '🦎',
   },
   {
@@ -277,6 +286,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_small', chance: 0.2 },
     ],
     ai: { behavior: 'random', skillChance: 0.4 },
+    art: { battler: 'monster/grave_moth/battler', portrait: 'monster/grave_moth/portrait' },
     glyph: '🦋',
   },
   {
@@ -297,6 +307,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_bone_fragment', chance: 0.3 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.4 },
+    art: { battler: 'monster/bog_hand/battler', portrait: 'monster/bog_hand/portrait' },
     glyph: '🫳',
   },
   {
@@ -318,6 +329,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'support', skillChance: 0.65, enrageBelow: 0.35 },
     boss: true,
+    art: { battler: 'monster/kobold_shaman/battler', portrait: 'monster/kobold_shaman/portrait' },
     glyph: '🪬',
   },
   {
@@ -340,6 +352,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'aggressive', skillChance: 0.5, enrageBelow: 0.4 },
     boss: true,
+    art: { battler: 'monster/tunnel_horror/battler', portrait: 'monster/tunnel_horror/portrait' },
     glyph: '👁',
   },
   // =========================================================================
@@ -364,7 +377,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.18 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.45 },
-    art: { battler: 'monster/ghoul/battler' },
+    art: { battler: 'monster/ghoul/battler', portrait: 'monster/ghoul/portrait' },
     glyph: '🧟',
   },
   {
@@ -387,6 +400,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_small', chance: 0.18 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.6 },
+    art: { battler: 'monster/sewer_slime/battler', portrait: 'monster/sewer_slime/portrait' },
     glyph: '🟩',
   },
   {
@@ -407,7 +421,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.16 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.5 },
-    art: { battler: 'monster/dire_wolf/battler' },
+    art: { battler: 'monster/dire_wolf/battler', portrait: 'monster/dire_wolf/portrait' },
     glyph: '🐺',
   },
   {
@@ -429,6 +443,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.16 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.55 },
+    art: { battler: 'monster/cave_spider/battler', portrait: 'monster/cave_spider/portrait' },
     glyph: '🕷',
   },
   {
@@ -449,6 +464,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'core_d', chance: 0.3 },
     ],
     ai: { behavior: 'support', skillChance: 0.7 },
+    art: { battler: 'monster/bone_priest/battler', portrait: 'monster/bone_priest/portrait' },
     glyph: '💀',
   },
   {
@@ -494,6 +510,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_small', chance: 0.16 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.45 },
+    art: { battler: 'monster/lizardman/battler', portrait: 'monster/lizardman/portrait' },
     glyph: '🦖',
   },
   {
@@ -513,6 +530,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_small', chance: 0.18 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.45 },
+    art: { battler: 'monster/harpy/battler', portrait: 'monster/harpy/portrait' },
     glyph: '🪶',
   },
   {
@@ -535,6 +553,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'tactical', skillChance: 0.6, enrageBelow: 0.4 },
     boss: true,
+    art: { battler: 'monster/spider_matron/battler', portrait: 'monster/spider_matron/portrait' },
     glyph: '🕷',
   },
   {
@@ -557,6 +576,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'aggressive', skillChance: 0.55, enrageBelow: 0.35 },
     boss: true,
+    art: { battler: 'monster/mill_devourer/battler', portrait: 'monster/mill_devourer/portrait' },
     glyph: '⚙',
   },
   // =========================================================================
@@ -577,6 +597,7 @@ export const MONSTERS: MonsterDef[] = [
     gold: { min: 40, max: 80 },
     drops: [{ itemId: 'core_c', chance: 0.25 }],
     ai: { behavior: 'aggressive', skillChance: 0.65 },
+    art: { battler: 'monster/imp/battler', portrait: 'monster/imp/portrait' },
     glyph: '😈',
   },
   {
@@ -594,7 +615,7 @@ export const MONSTERS: MonsterDef[] = [
     gold: { min: 55, max: 100 },
     drops: [{ itemId: 'core_c', chance: 0.35 }],
     ai: { behavior: 'aggressive', skillChance: 0.5 },
-    art: { battler: 'monster/stone_golem/battler' },
+    art: { battler: 'monster/stone_golem/battler', portrait: 'monster/stone_golem/portrait' },
     glyph: '🗿',
   },
   {
@@ -615,6 +636,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_venom_sac', chance: 0.3 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.75 },
+    art: { battler: 'monster/hex_witch/battler', portrait: 'monster/hex_witch/portrait' },
     glyph: '🧙',
   },
   {
@@ -635,6 +657,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'core_c', chance: 0.3 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.6, enrageBelow: 0.5 },
+    art: { battler: 'monster/abyss_hound/battler', portrait: 'monster/abyss_hound/portrait' },
     glyph: '🐕‍🦺',
   },
   {
@@ -681,6 +704,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_bone_fragment', chance: 0.3 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.55 },
+    art: { battler: 'monster/gargoyle/battler', portrait: 'monster/gargoyle/portrait' },
     glyph: '🗿',
   },
   {
@@ -702,6 +726,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_mid', chance: 0.2 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.7 },
+    art: { battler: 'monster/frost_revenant/battler', portrait: 'monster/frost_revenant/portrait' },
     glyph: '🥶',
   },
   {
@@ -725,6 +750,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'aggressive', skillChance: 0.7, enrageBelow: 0.4 },
     boss: true,
+    art: { battler: 'monster/ash_sovereign/battler', portrait: 'monster/ash_sovereign/portrait' },
     glyph: '🜂',
   },
   {
@@ -747,6 +773,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'tactical', skillChance: 0.75, enrageBelow: 0.35 },
     boss: true,
+    art: { battler: 'monster/choir_abomination/battler', portrait: 'monster/choir_abomination/portrait' },
     glyph: '🎼',
   },
   // B급 — 용의 둥지
@@ -766,7 +793,7 @@ export const MONSTERS: MonsterDef[] = [
     gold: { min: 150, max: 280 },
     drops: [{ itemId: 'core_b', chance: 0.3 }],
     ai: { behavior: 'aggressive', skillChance: 0.6 },
-    art: { battler: 'monster/drake/battler' },
+    art: { battler: 'monster/drake/battler', portrait: 'monster/drake/portrait' },
     glyph: '🐲',
   },
   {
@@ -813,6 +840,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_dragon_scale', chance: 0.25 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.6 },
+    art: { battler: 'monster/wyvern/battler', portrait: 'monster/wyvern/portrait' },
     glyph: '🦅',
   },
   {
@@ -833,6 +861,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_dragon_scale', chance: 0.2 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.5 },
+    art: { battler: 'monster/iron_colossus/battler', portrait: 'monster/iron_colossus/portrait' },
     glyph: '🏗',
   },
   {
@@ -856,6 +885,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'aggressive', skillChance: 0.7, enrageBelow: 0.45 },
     boss: true,
+    art: { battler: 'monster/storm_wyrm/battler', portrait: 'monster/storm_wyrm/portrait' },
     glyph: '🌩',
   },
   {
@@ -880,6 +910,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'tactical', skillChance: 0.72, enrageBelow: 0.4 },
     boss: true,
+    art: { battler: 'monster/abyss_gatekeeper/battler', portrait: 'monster/abyss_gatekeeper/portrait' },
     glyph: '🚪',
   },
 
@@ -904,6 +935,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_void_shard', chance: 0.25 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.65 },
+    art: { battler: 'monster/void_stalker/battler', portrait: 'monster/void_stalker/portrait' },
     glyph: '👤',
   },
   {
@@ -925,6 +957,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mana_high', chance: 0.2 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.7 },
+    art: { battler: 'monster/seraph_husk/battler', portrait: 'monster/seraph_husk/portrait' },
     glyph: '🪽',
   },
   {
@@ -945,6 +978,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_void_shard', chance: 0.2 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.55 },
+    art: { battler: 'monster/titan_shard/battler', portrait: 'monster/titan_shard/portrait' },
     glyph: '🧱',
   },
   {
@@ -965,6 +999,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'potion_high', chance: 0.2 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.65, enrageBelow: 0.45 },
+    art: { battler: 'monster/blood_knight/battler', portrait: 'monster/blood_knight/portrait' },
     glyph: '🩸',
   },
   {
@@ -989,6 +1024,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'tactical', skillChance: 0.75, enrageBelow: 0.4 },
     boss: true,
+    art: { battler: 'monster/fallen_king/battler', portrait: 'monster/fallen_king/portrait' },
     glyph: '👑',
   },
   {
@@ -1013,6 +1049,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'tactical', skillChance: 0.78, enrageBelow: 0.4 },
     boss: true,
+    art: { battler: 'monster/void_warden/battler', portrait: 'monster/void_warden/portrait' },
     glyph: '🕳',
   },
 
@@ -1038,6 +1075,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'core_a', chance: 0.5, min: 1, max: 3 },
     ],
     ai: { behavior: 'tactical', skillChance: 0.72 },
+    art: { battler: 'monster/calamity_wraith/battler', portrait: 'monster/calamity_wraith/portrait' },
     glyph: '👻',
   },
   {
@@ -1059,6 +1097,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'core_a', chance: 0.5, min: 1, max: 3 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.7, enrageBelow: 0.4 },
+    art: { battler: 'monster/dread_archon/battler', portrait: 'monster/dread_archon/portrait' },
     glyph: '😈',
   },
   {
@@ -1080,6 +1119,7 @@ export const MONSTERS: MonsterDef[] = [
       { itemId: 'mat_dragon_scale', chance: 0.6, min: 1, max: 3 },
     ],
     ai: { behavior: 'aggressive', skillChance: 0.72, enrageBelow: 0.4 },
+    art: { battler: 'monster/elder_drake/battler', portrait: 'monster/elder_drake/portrait' },
     glyph: '🐉',
   },
   {
@@ -1107,6 +1147,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'tactical', skillChance: 0.8, enrageBelow: 0.45 },
     boss: true,
+    art: { battler: 'monster/gate_sovereign/battler', portrait: 'monster/gate_sovereign/portrait' },
     glyph: '🜏',
   },
   {
@@ -1132,6 +1173,7 @@ export const MONSTERS: MonsterDef[] = [
     ],
     ai: { behavior: 'aggressive', skillChance: 0.82, enrageBelow: 0.5 },
     boss: true,
+    art: { battler: 'monster/world_ender/battler', portrait: 'monster/world_ender/portrait' },
     glyph: '🌌',
   },
 ];

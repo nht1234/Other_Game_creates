@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 683" width="512" height="683" role="img" aria-label="치유사">
+<title>치유사</title>
+<defs>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="hsl(26 23% 27%)"/><stop offset=".62" stop-color="hsl(20 26% 12%)"/><stop offset="1" stop-color="hsl(20 26% 12%)"/>
+</linearGradient>
+<radialGradient id="au" cx=".5" cy=".46" r=".5">
+<stop offset="0" stop-color="hsl(44 90% 56% / 0.2744)"/><stop offset="1" stop-color="hsl(44 87% 55%)" stop-opacity="0"/>
+</radialGradient>
+<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11.2"/></filter>
+</defs>
+<style>
+.bob{animation:breathe 3.6s ease-in-out infinite;transform-origin:256px 636px}
+.drift{animation:drift 5.2s ease-in-out infinite;transform-origin:256px 342px}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.halo{animation:halo 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-7px) scaleY(1.015)}}
+@keyframes drift{0%,100%{transform:translateY(-10px) rotate(-.6deg)}50%{transform:translateY(12px) rotate(.6deg)}}
+@keyframes pulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.bob,.drift,.pulse,.halo{animation:none}}
+</style>
+<ellipse class="halo" cx="256" cy="307" rx="236" ry="273" fill="url(#au)" style="transform-origin:256px 307px"/>
+<g class="bob">
+<g filter="url(#gl)" fill="hsl(44 87% 55%)" opacity="0.6"><path d="M230.7 158.9Q236 154.1 241.3 158.9Q236 163.6 230.7 158.9Z"/><path d="M259 160.5Q264.2 155.7 269.5 160.5Q264.2 165.2 259 160.5Z"/><path d="M364.9 387.6m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z"/></g>
+<g fill="url(#bd)" stroke="hsl(34 49% 65%)" stroke-width="2" stroke-opacity="0.4" stroke-linejoin="round"><path d="M170.6 219.9C161.7 246.5 197.3 330.9 200.6 363.6C203.9 396.3 171.2 407.3 190.5 416C209.9 424.8 297.4 424.8 316.8 416C336.1 407.3 303.4 396.3 306.7 363.6C310 330.9 345.6 246.5 336.7 219.9C327.9 193.3 281.4 203.9 253.7 203.9C226 203.9 179.4 193.3 170.6 219.9Z"/><path d="M256.2 217.5Q257.5 205.2 258.8 192.9L233.5 187.1Q229.3 198.7 225.1 210.3Z"/><path d="M284 158.3C284.2 165.9 281 175.3 276.4 181.7C271.9 188.1 264.1 194.8 256.5 196.7C249 198.6 238.1 197.3 231.1 193.1C224.1 189 216.5 179.8 214.5 172C212.5 164.2 216.2 154.2 219.1 146.3C221.9 138.4 225.5 128.9 231.7 124.4C238 120 249.4 117.5 256.6 119.4C263.8 121.3 270.6 129.5 275.2 136C279.7 142.5 283.7 150.7 284 158.3Z"/><path d="M156.5 223.4Q144.7 271.7 132.8 319.9L162.7 329.2Q180.3 282.8 197.9 236.3Z"/><path d="M132.2 323Q130.2 367.7 128.1 412.3L149.7 414.5Q156.5 370.3 163.3 326.1Z"/><path d="M125.4 413.4a13.5 13.5 0 1 0 26.9 0a13.5 13.5 0 1 0 -26.9 0Z"/><path d="M310.3 238.7Q331.6 279.1 352.9 319.6L381.5 306.9Q365.7 264 349.9 221Z"/><path d="M351.6 312.1Q350.8 354.4 350.1 396.7L371.7 398.4Q377.3 356.4 382.8 314.4Z"/><path d="M347.4 397.6a13.5 13.5 0 1 0 26.9 0a13.5 13.5 0 1 0 -26.9 0Z"/><path d="M193.2 409.8Q201.6 471.9 209.9 534L248.1 531.6Q248.7 469 249.3 406.3Z"/><path d="M209.9 531.5Q210.3 583.3 210.8 635.2L232.7 636.8Q240.4 585.5 248.1 534.1Z"/><path d="M205.8 634L238.8 634L241.8 648L202.8 648Z"/><path d="M262.7 406.3Q263.3 469 264 531.6L302.2 534Q310.5 471.9 318.8 409.7Z"/><path d="M264 534.1Q271.6 585.4 279.3 636.8L301.2 635.2Q301.7 583.4 302.2 531.5Z"/><path d="M274.2 634L307.2 634L310.2 648L271.2 648Z"/><path d="M173.9 231.9L169.4 514.9L169.4 520.8L197.5 549L225.6 517.7L253.7 552.1L281.8 521L309.9 534.3L338 520.2L338 514.9L333.4 231.9Z"/></g>
+<g fill="none" stroke="hsl(34 49% 65%)" stroke-width="1.6" stroke-opacity="0.3" stroke-linecap="round"><path d="M253.7 243.9C254.4 285.7 257.5 453.1 258.3 494.9"/><path d="M203.8 237.9C211.1 245.5 239.7 264.6 247.7 283.9C255.6 303.2 251 342 251.7 353.6"/></g>
+<g class="pulse" fill="hsl(44 88% 80%)"><path d="M230.7 158.9Q236 154.1 241.3 158.9Q236 163.6 230.7 158.9Z"/><path d="M259 160.5Q264.2 155.7 269.5 160.5Q264.2 165.2 259 160.5Z"/><path d="M364.9 387.6m-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z"/></g>
+</g>
+</svg>

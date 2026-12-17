@@ -518,6 +518,13 @@ p {
 .art--battler {
   aspect-ratio: 3 / 4;
 }
+/* 입상은 배경이 비어 있다. 상자가 보이면 서 있는 게 아니라 붙어 있는 것처럼 보인다. */
+img.art--battler,
+img.art--portrait {
+  background: transparent;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px #00000080);
+}
 .art--scene {
   aspect-ratio: 16 / 9;
 }

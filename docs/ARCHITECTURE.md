@@ -171,6 +171,9 @@ store.mutate((state) => enterGate(state, 'gate_alley'));
 | 클래스 | `src/content/classes.ts` |
 | 상태이상 | `src/content/effects.ts` |
 
+추가한 콘텐츠에 `art` 키를 붙였다면 `npx tsx scripts/gen-art.ts` 로 그림을 채운다
+(생성기와 화풍은 `docs/ART.md`).
+
 추가 후 `npm test` 를 돌리면 `content.test.ts` 가 참조 무결성과 데이터 규약을
 검사한다. 없는 스킬 ID를 참조하거나, 선행 스킬 등급이 뒤집혀 있거나,
 어떤 층에서도 뽑히지 않는 조우 테이블이 있으면 바로 잡힌다.
@@ -190,3 +193,4 @@ npm run typecheck # 타입만
 - `save.test.ts` — 세이브 왕복, 마이그레이션, 에셋 레지스트리
 - `balance.test.ts` — 권장 레벨 클리어율 회귀 (`src/sim/policy.ts` 기준)
 - `korean.test.ts` — 조사 처리
+- `art.test.ts` — 아트 키 등록 / 에셋 경로 존재

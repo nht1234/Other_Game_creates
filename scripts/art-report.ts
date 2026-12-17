@@ -15,6 +15,12 @@ import { resolve } from 'node:path';
 import type { AssetManifest, ArtRefs, ArtSlot } from '../src/core/art.ts';
 import { registerContent } from '../src/content/index.ts';
 import { registry } from '../src/core/registry.ts';
+import {
+  CLASS_SUBJECT,
+  FAMILY_SUBJECT,
+  SLOT_SPEC,
+  promptFor,
+} from './art/prompt.ts';
 
 const MANIFEST_PATH = resolve(process.cwd(), 'public/assets/manifest.json');
 
@@ -98,59 +104,6 @@ function loadManifest(): AssetManifest {
   return JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as AssetManifest;
 }
 
-/**
- * 영어 프롬프트 재료.
- *
- * 이미지 생성기는 영어 프롬프트에서 훨씬 안정적이다. 한국어 설명은 그대로 두고,
- * 생성용 문장만 따로 조립한다.
- */
-const CLASS_SUBJECT: Record<string, string> = {
-  blade: 'male swordsman in a black tactical coat, mana-wreathed longsword',
-  mage: 'female elemental mage in a long technical coat, floating runic sigils',
-  guardian: 'heavily armored shield bearer, tower shield planted, stoic',
-  assassin: 'hooded knife fighter, low crouch, shadow clinging to the blade',
-  healer: 'serene support caster, warm light gathering in cupped hands',
-};
-
-const FAMILY_SUBJECT: Record<string, string> = {
-  humanoid: 'feral humanoid monster',
-  beast: 'predatory beast',
-  undead: 'undead creature',
-  demon: 'demonic creature',
-  elemental: 'elemental construct',
-  dragon: 'draconic monster',
-  insect: 'giant insectoid monster',
-  plant: 'carnivorous plant monster',
-  construct: 'stone-and-metal construct',
-};
-
-/** 모든 그림이 한 세계에서 나온 것처럼 보이게 하는 공통 지시문 */
-const STYLE = [
-  'semi-realistic painterly game art',
-  'modern urban fantasy, present-day Seoul gate-hunter setting',
-  'dark desaturated palette with one saturated accent light',
-  'dramatic rim lighting, cinematic contrast',
-  'clean readable silhouette, no text, no watermark, no signature',
-].join(', ');
-
-const SLOT_PROMPT: Record<ArtSlot, string> = {
-  portrait: 'bust portrait, chest up, facing camera three-quarter, plain dark background',
-  battler:
-    'full body, standing combat-ready pose, centered, transparent background, no ground shadow baked in',
-  icon: 'single flat icon, centered object, simple silhouette, solid dark background',
-  scene: 'wide environment establishing shot, no characters, atmospheric haze',
-  effect:
-    'VFX sprite on fully transparent background, radial burst shape, bright core and soft falloff',
-};
-
-const SLOT_SPEC: Record<ArtSlot, string> = {
-  portrait: '1:1 정사각, 512x512, 상반신',
-  battler: '3:4 세로, 512x683, 전신, 배경 투명',
-  icon: '1:1 정사각, 128x128, 단순한 실루엣',
-  scene: '16:9 가로, 1024x576, 배경 일러스트',
-  effect: '1:1 또는 애니메이션 GIF, 투명 배경',
-};
-
 function main(): void {
   const needed = collect();
   const manifest = loadManifest();
@@ -174,7 +127,7 @@ function main(): void {
       console.log(`## ${slot} — ${SLOT_SPEC[slot]}`);
       for (const n of list) {
         console.log(`\n[${n.key}]`);
-        console.log(`${n.subject ?? n.label}, ${SLOT_PROMPT[slot]}, ${STYLE}`);
+        console.log(promptFor(slot, n.subject ?? n.label));
       }
       console.log('');
     }
@@ -199,7 +152,7 @@ function main(): void {
     for (const n of missing) {
       manifest.entries[n.key] = {
         default: { kind: 'still', src: `${n.key}.png` },
-        prompt: `${n.subject ?? n.label}, ${SLOT_PROMPT[n.slot]}, ${STYLE}`,
+        prompt: promptFor(n.slot, n.subject ?? n.label),
       };
     }
     writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 683" width="512" height="683" role="img" aria-label="마법사">
+<title>마법사</title>
+<defs>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="hsl(26 23% 27%)"/><stop offset=".62" stop-color="hsl(20 26% 12%)"/><stop offset="1" stop-color="hsl(20 26% 12%)"/>
+</linearGradient>
+<radialGradient id="au" cx=".5" cy=".46" r=".5">
+<stop offset="0" stop-color="hsl(18 90% 56% / 0.2744)"/><stop offset="1" stop-color="hsl(18 87% 55%)" stop-opacity="0"/>
+</radialGradient>
+<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11.2"/></filter>
+</defs>
+<style>
+.bob{animation:breathe 3.6s ease-in-out infinite;transform-origin:256px 636px}
+.drift{animation:drift 5.2s ease-in-out infinite;transform-origin:256px 342px}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.halo{animation:halo 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-7px) scaleY(1.015)}}
+@keyframes drift{0%,100%{transform:translateY(-10px) rotate(-.6deg)}50%{transform:translateY(12px) rotate(.6deg)}}
+@keyframes pulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.bob,.drift,.pulse,.halo{animation:none}}
+</style>
+<ellipse class="halo" cx="256" cy="307" rx="236" ry="273" fill="url(#au)" style="transform-origin:256px 307px"/>
+<g class="bob">
+<g filter="url(#gl)" fill="hsl(18 87% 55%)" opacity="0.6"><path d="M236.1 182.9Q242 177.5 248 182.9Q242 188.3 236.1 182.9Z"/><path d="M268 180.3Q274 175 280 180.3Q274 185.7 268 180.3Z"/><path d="M390.7 33.8m-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z"/></g>
+<g fill="url(#bd)" stroke="hsl(34 49% 65%)" stroke-width="2" stroke-opacity="0.4" stroke-linejoin="round"><path d="M175.2 243.5C165 264.1 191.7 325.2 195.4 351C199 376.8 176.8 390.5 197 398.5C217.2 406.4 296.4 406.4 316.6 398.5C336.9 390.5 314.6 376.8 318.2 351C321.9 325.2 348.7 264.1 338.4 243.5C328.2 223 284 227.5 256.8 227.5C229.6 227.5 185.4 223 175.2 243.5Z"/><path d="M258.7 243.4Q262.4 229.9 266.1 216.3L241.9 206.8Q235.4 219.3 228.9 231.7Z"/><path d="M212.1 219.6C205.1 211.9 211.1 175.3 216.1 159.7C221.1 144 232.4 131.4 242 125.7C251.7 120.1 264.3 120.1 274 125.7C283.6 131.4 295 144 300 159.7C304.9 175.3 310.9 211.9 303.9 219.6C297 227.2 273.3 205.6 258 205.6C242.7 205.6 219.1 227.2 212.1 219.6Z"/><path d="M162.7 245.3Q149.1 284 135.6 322.6L163.1 334.5Q181.9 298.1 200.8 261.8Z"/><path d="M134.4 328.6Q136.8 362.5 139.3 396.4L160.1 396.3Q162.2 362.4 164.3 328.5Z"/><path d="M136.8 396.4a12.9 12.9 0 1 0 25.8 0a12.9 12.9 0 1 0 -25.8 0Z"/><path d="M312.2 260.3Q326.9 294.1 341.6 327.9L369.9 318.2Q360.7 282.5 351.5 246.8Z"/><path d="M358 337.9Q368.2 334 378.3 330L375.1 309.5Q364.2 308.9 353.4 308.3Z"/><path d="M363.8 319.8a12.9 12.9 0 1 0 25.8 0a12.9 12.9 0 1 0 -25.8 0Z"/><path d="M196.2 391.5Q202.9 451.3 209.5 511.1L246.2 509.7Q248.1 449.5 250 389.4Z"/><path d="M209.5 509.8Q211.1 572.7 212.7 635.6L234.7 636.4Q240.5 573.7 246.2 511Z"/><path d="M207.7 634L240.7 634L243.7 648L204.7 648Z"/><path d="M262.1 388.2Q261.4 448.6 260.7 508.9L297.3 511.9Q306.5 452.3 315.7 392.7Z"/><path d="M260.7 511.7Q269 574.3 277.3 636.8L299.2 635.2Q298.3 572.1 297.3 509Z"/><path d="M272.3 634L305.3 634L308.3 648L269.3 648Z"/><path d="M178.5 255.5L153.8 460L153.8 464.5L188.1 486L222.5 466.8L256.8 489.8L291.2 458.7L325.5 499.7L359.8 462.1L359.8 460L335.1 255.5Z"/><path d="M388.7 360Q392.7 206 396.7 52L384.7 51.6Q378.7 205.5 372.7 359.5Z"/></g>
+<g fill="none" stroke="hsl(34 49% 65%)" stroke-width="1.6" stroke-opacity="0.3" stroke-linecap="round"><path d="M256.8 267.5C255.9 296.3 252.4 411.2 251.5 440"/><path d="M207.8 261.5C215 269.2 243 294.3 250.8 307.5C258.6 320.8 254.1 335.4 254.8 341"/></g>
+<g class="pulse" fill="hsl(18 88% 80%)"><path d="M236.1 182.9Q242 177.5 248 182.9Q242 188.3 236.1 182.9Z"/><path d="M268 180.3Q274 175 280 180.3Q274 185.7 268 180.3Z"/><path d="M390.7 33.8m-20 0a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z"/></g>
+</g>
+</svg>

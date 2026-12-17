@@ -10,6 +10,7 @@ npm run dev        # 개발 서버
 npm test           # 테스트 (코드 변경 후 반드시)
 npm run typecheck  # 타입 검사
 npm run build      # 프로덕션 빌드 (typecheck 포함)
+npx tsx scripts/gen-art.ts      # 콘텐츠의 아트를 SVG로 생성 (콘텐츠 추가 후 필수)
 npx tsx scripts/art-report.ts   # 비어 있는 아트 키 목록
 npx tsx scripts/art-report.ts --prompts   # 붙여넣을 수 있는 생성 프롬프트
 npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이션
@@ -38,6 +39,9 @@ npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이�
 
 6. **아트는 없어도 돌아가야 한다.** 새 콘텐츠에 `art` 키를 붙이더라도
    `glyph` 를 함께 넣어 플레이스홀더가 비지 않게 한다.
+   콘텐츠를 추가했으면 `npx tsx scripts/gen-art.ts` 로 그림을 채운다.
+   생성기는 `credit` 이 자기 것인 항목만 덮어쓰므로, 사람이 넣은 그림은 안전하다.
+   자세한 건 `docs/ART.md`.
 
 7. **UI는 `core/game.ts` 의 함수만 호출한다.** 전투 엔진이나 레지스트리를
    화면에서 직접 조작하지 않는다. 상태 변경은 `store.mutate()` 로 감싼다.

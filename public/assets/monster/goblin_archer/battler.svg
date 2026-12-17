@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 683" width="512" height="683" role="img" aria-label="고블린 궁수">
+<title>고블린 궁수</title>
+<defs>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="hsl(26 23% 24%)"/><stop offset=".62" stop-color="hsl(20 26% 11%)"/><stop offset="1" stop-color="hsl(20 26% 11%)"/>
+</linearGradient>
+<radialGradient id="au" cx=".5" cy=".46" r=".5">
+<stop offset="0" stop-color="hsl(208 90% 56% / 0.2128)"/><stop offset="1" stop-color="hsl(208 82% 52%)" stop-opacity="0"/>
+</radialGradient>
+<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8.4"/></filter>
+</defs>
+<style>
+.bob{animation:breathe 3.6s ease-in-out infinite;transform-origin:256px 636px}
+.drift{animation:drift 5.2s ease-in-out infinite;transform-origin:256px 342px}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.halo{animation:halo 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-7px) scaleY(1.015)}}
+@keyframes drift{0%,100%{transform:translateY(-10px) rotate(-.6deg)}50%{transform:translateY(12px) rotate(.6deg)}}
+@keyframes pulse{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes halo{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.bob,.drift,.pulse,.halo{animation:none}}
+</style>
+<ellipse class="halo" cx="256" cy="307" rx="236" ry="273" fill="url(#au)" style="transform-origin:256px 307px"/>
+<g class="bob">
+<g filter="url(#gl)" fill="hsl(208 82% 52%)" opacity="0.4"><path d="M232.6 172.3Q237.6 167.8 242.6 172.3Q237.6 176.9 232.6 172.3Z"/><path d="M259.4 175.6Q264.5 171.1 269.5 175.6Q264.5 180.1 259.4 175.6Z"/></g>
+<g fill="url(#bd)" stroke="hsl(34 44% 61%)" stroke-width="2" stroke-opacity="0.4" stroke-linejoin="round"><path d="M178.5 232C169.1 255 195.2 327 197.9 354C200.6 381.1 175.3 387.6 194.5 394.3C213.8 401.1 294.2 401.1 313.5 394.3C332.8 387.6 307.4 381.1 310.1 354C312.8 327 338.9 255 329.6 232C320.2 208.9 279.2 216 254 216C228.8 216 187.8 208.9 178.5 232Z"/><path d="M256.5 230Q258.1 218.1 259.6 206.1L234.5 199.6Q230 210.7 225.5 221.9Z"/><path d="M284.2 172.6C284.4 180.2 282.1 190.6 277.5 196.1C272.9 201.7 263.7 204.9 256.6 205.9C249.5 207 241.4 205.8 234.8 202.4C228.2 199 219.5 192.7 217.1 185.7C214.7 178.8 217.7 168.5 220.3 160.8C223 153.1 226.9 143 233 139.5C239 135.9 249.4 137.6 256.6 139.5C263.7 141.3 271.2 145.1 275.8 150.6C280.4 156.2 283.9 165 284.2 172.6Z"/><path d="M168.4 236.7Q156.5 280.5 144.7 324.4L167.9 332Q184.3 289.6 200.6 247.2Z"/><path d="M144.2 330.1Q150.1 355.6 156 381.1L172.8 378.4Q170.6 352.4 168.3 326.3Z"/><path d="M153.9 379.8a10.5 10.5 0 1 0 21 0a10.5 10.5 0 1 0 -21 0Z"/><path d="M307.8 248.2Q323.4 281.2 339 314.2L361.8 305.2Q350.5 270.5 339.3 235.7Z"/><path d="M357.2 319.9Q363.2 313.6 369.2 307.4L359.7 293.3Q351.7 296.4 343.6 299.6Z"/><path d="M353.9 300.3a10.5 10.5 0 1 0 21 0a10.5 10.5 0 1 0 -21 0Z"/><path d="M201.4 387.9Q208.7 442.1 216 496.3L245.9 494.2Q245.6 439.5 245.2 384.8Z"/><path d="M216 494.5Q214.7 565 213.3 635.5L235.2 636.5Q240.6 566.2 245.9 495.9Z"/><path d="M208.3 634L241.3 634L244.3 648L205.3 648Z"/><path d="M266.9 383.6Q263.6 438.5 260.3 493.4L290 497.1Q300.3 443.1 310.5 389Z"/><path d="M260.2 496.6Q268.5 566.8 276.8 637L298.7 635Q294.4 564.5 290.1 493.9Z"/><path d="M271.7 634L304.7 634L307.7 648L268.7 648Z"/><path d="M181.5 244L144 523.8L144 530.4L180.7 553.8L217.3 527.5L254 544.5L290.7 531.3L327.4 556.4L364.1 529.2L364.1 523.8L326.6 244Z"/></g>
+<g fill="none" stroke="hsl(34 44% 61%)" stroke-width="1.6" stroke-opacity="0.3" stroke-linecap="round"><path d="M254 256C255.2 297.3 260.1 462.5 261.4 503.8"/><path d="M208.7 250C215.2 257.6 240.8 280.3 248 296C255.2 311.6 251.4 336 252 344"/></g>
+<g class="pulse" fill="hsl(208 88% 77%)"><path d="M232.6 172.3Q237.6 167.8 242.6 172.3Q237.6 176.9 232.6 172.3Z"/><path d="M259.4 175.6Q264.5 171.1 269.5 175.6Q264.5 180.1 259.4 175.6Z"/></g>
+</g>
+</svg>

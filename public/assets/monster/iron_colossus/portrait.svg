@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="강철 거신">
+<title>강철 거신</title>
+<defs>
+<radialGradient id="bg" cx=".5" cy=".38" r=".75">
+<stop offset="0" stop-color="hsl(32 90% 56% / 0.3052)"/><stop offset=".55" stop-color="hsl(220 18% 7%)"/><stop offset="1" stop-color="hsl(220 20% 4%)"/>
+</radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="hsl(34 23% 28%)"/><stop offset="1" stop-color="hsl(28 26% 13%)"/>
+</linearGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10.3"/></filter>
+<clipPath id="cp"><rect x="0" y="0" width="512" height="512" rx="18"/></clipPath>
+</defs>
+<style>
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.8}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+<rect width="512" height="512" rx="18" fill="url(#bg)"/>
+<g clip-path="url(#cp)"><g transform="translate(-409.6 -257.4) scale(2.6)">
+<g filter="url(#gl)" fill="hsl(32 90% 57%)" opacity="0.7"><path d="M256 311.3m-23.1 0a23.1 23.1 0 1 0 46.1 0a23.1 23.1 0 1 0 -46.1 0Z"/><path d="M250.5 331Q251 343.6 251.6 356.3L253.6 356.5Q256 344 258.5 331.6Z"/><path d="M251.9 291.4Q242.3 272.6 232.7 253.8L230.8 254.6Q237.7 274.5 244.5 294.5Z"/><path d="M236.8 318.1Q224.5 327.2 212.3 336.2L213.3 337.9Q227.1 331.5 240.9 325Z"/><path d="M236.3 185.7Q241.7 180.8 247.2 185.7Q241.7 190.6 236.3 185.7Z"/><path d="M264.8 185.7Q270.3 180.8 275.7 185.7Q270.3 190.6 264.8 185.7Z"/></g>
+<g fill="url(#bd)" stroke="hsl(42 52% 67%)" stroke-width="0.8" stroke-opacity="0.5" stroke-linejoin="round"><path d="M155.4 235.6L185.6 219.6L326.4 219.6L356.6 235.6L338.5 403L173.5 403Z"/><path d="M222 209.6L235.6 151.7L276.4 151.7L290 209.6Z"/><path d="M191.3 253.6C190.8 263 177.9 273.5 168.1 280.2C158.3 286.9 143.7 295.2 132.7 293.6C121.7 292 107.3 280.1 102.2 270.6C97.1 261.1 96.9 246 102 236.5C107.1 227.1 121.3 216.2 132.8 214.1C144.4 212 161.4 217.1 171.2 223.7C180.9 230.3 191.8 244.2 191.3 253.6Z"/><path d="M108.1 268Q92.9 353.1 97.5 440.5L141.2 445.6Q146 359.3 170.6 275.3Z"/><path d="M172.3 393.5Q172.2 514.2 172 634.8L228 637.2Q237.8 516.9 247.7 396.6Z"/><path d="M166 632L234 632L230 650L170 650Z"/><path d="M415.9 253.6C415.5 263.2 403.6 275.6 394.2 281.2C384.9 286.7 370.6 288.9 359.7 287C348.9 285.1 334 278.3 329 270C323.9 261.7 324.2 245.7 329.3 237.4C334.4 229.1 348.5 222.3 359.7 220C370.9 217.7 387 218.1 396.4 223.7C405.8 229.4 416.3 244.1 415.9 253.6Z"/><path d="M341.4 275.3Q366 359.3 370.8 445.6L414.5 440.5Q419.1 353.1 403.9 268Z"/><path d="M264.3 396.6Q274.2 516.9 284 637.2L340 634.8Q339.8 514.2 339.7 393.5Z"/><path d="M278 632L346 632L342 650L282 650Z"/></g>
+<g fill="none" stroke="hsl(42 52% 67%)" stroke-width="0.6" stroke-opacity="0.4" stroke-linecap="round"><path d="M175.5 279.6C199 277 292.9 266.3 316.4 263.6"/></g>
+<g class="pulse" fill="hsl(32 88% 82%)"><path d="M256 311.3m-23.1 0a23.1 23.1 0 1 0 46.1 0a23.1 23.1 0 1 0 -46.1 0Z"/><path d="M250.5 331Q251 343.6 251.6 356.3L253.6 356.5Q256 344 258.5 331.6Z"/><path d="M251.9 291.4Q242.3 272.6 232.7 253.8L230.8 254.6Q237.7 274.5 244.5 294.5Z"/><path d="M236.8 318.1Q224.5 327.2 212.3 336.2L213.3 337.9Q227.1 331.5 240.9 325Z"/><path d="M236.3 185.7Q241.7 180.8 247.2 185.7Q241.7 190.6 236.3 185.7Z"/><path d="M264.8 185.7Q270.3 180.8 275.7 185.7Q270.3 190.6 264.8 185.7Z"/></g>
+</g></g>
+<rect x="1" y="1" width="510" height="510" rx="18" fill="none" stroke="hsl(42 52% 67%)" stroke-opacity=".3"/>
+</svg>

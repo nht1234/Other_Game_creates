@@ -1,8 +1,42 @@
-# 아트 파이프라인 — AI로 만든 2D 이미지/GIF 붙이기
+# 아트 파이프라인 — 생성 SVG와 AI 이미지/GIF 붙이기
 
 이 게임은 **그림이 한 장도 없어도 돌아간다.** 아트가 없는 자리는 글리프 +
-등급 색상 플레이스홀더로 그려진다. 나중에 AI로 그림을 만들어 넣으면
-코드를 고치지 않고도 화면이 그대로 살아난다.
+등급 색상 플레이스홀더로 그려진다(규칙 6). 그 위에 두 층이 더 있다.
+
+| 층 | 무엇 | 언제 |
+| --- | --- | --- |
+| 글리프 | 이모지 + 등급 색상 | 아무것도 없을 때 |
+| **생성 SVG** | `scripts/gen-art.ts` 가 그린 벡터 아트 | **지금 들어가 있는 것** |
+| AI 이미지/GIF | 이미지 모델로 만든 PNG·GIF·WebP | 같은 키에 덮어쓰면 끝 |
+
+세 층 모두 같은 `artKey` 를 본다. 위층이 생기면 아래층은 그냥 안 쓰일 뿐,
+코드는 한 줄도 바뀌지 않는다.
+
+## 0. 생성 SVG — 지금 화면에 깔려 있는 것
+
+```bash
+npx tsx scripts/gen-art.ts            # 비어 있는 키만 채운다
+npx tsx scripts/gen-art.ts --force    # 생성본을 전부 다시 만든다
+npx tsx scripts/gen-art.ts --only monster/goblin
+npx tsx scripts/gen-art.ts --clean    # 생성본만 지운다
+```
+
+콘텐츠가 요구하는 아트 키를 전부 모아, 계열·등급·속성에 맞는 SVG를 그려
+`public/assets/<키>.svg` 로 떨어뜨리고 매니페스트에 등록한다.
+**콘텐츠를 추가했으면 이걸 돌린다.** 안 돌리면 `src/test/art.test.ts` 가 잡는다.
+
+- 시드가 키 이름이라 같은 콘텐츠는 **언제나 같은 그림**이 나온다.
+- SVG 안에 CSS 애니메이션이 들어 있어서 `<img>` 로 띄워도 숨 쉬고, 떠다니고,
+  눈이 깜빡인다. `prefers-reduced-motion` 을 켜면 멈춘다.
+- 그려지는 것: 계열별 실루엣(`scripts/art/creature.ts`),
+  게이트 배경(`scripts/art/scene.ts`), 색 팔레트(`scripts/art/palette.ts`).
+- **덮어쓰기 규칙**: 매니페스트 항목의 `credit` 이
+  `procedural svg · scripts/gen-art.ts` 인 것만 생성기가 건드린다.
+  사람이 넣은 그림이나 AI 이미지는 `--force` 를 줘도 `credit` 이 다르면 그대로 둔다.
+
+계열을 하나 추가했다면 `MonsterFamily` 와 `BUILDERS` 에 뼈대를 하나 더 넣고,
+게이트를 추가했다면 `scripts/art/scene.ts` 의 `GATE_SCENE` 에 풍경을 지정한다.
+지정하지 않아도 등급으로 기본값이 잡히지만, 어울리는 곳을 골라 주는 편이 낫다.
 
 ## 1. 무엇을 만들어야 하는지 뽑기
 
@@ -122,6 +156,8 @@ public/assets/
 
 여기에 `art-report.ts` 가 뽑아준 대상 설명을 이어 붙이면 된다.
 생성에 쓴 프롬프트는 매니페스트의 `prompt` 필드에 남겨 둘 것.
+생성 SVG도 자기 자리에 맞는 프롬프트를 `prompt` 에 미리 적어 둔다.
+그 자리를 이미지 모델로 바꿀 때 그대로 복사해 쓰면 된다.
 
 ## 8. 확인
 
@@ -131,6 +167,13 @@ npm run dev
 
 브라우저에서 바로 보인다. 플레이스홀더에는 `data-art-key` 속성이 붙어 있으므로
 개발자 도구에서 어떤 키가 비어 있는지 바로 알 수 있다.
+
+```bash
+npm test -- art        # 빠진 키 / 깨진 경로 점검
+```
+
+`src/test/art.test.ts` 가 (1) 콘텐츠의 모든 art 키가 매니페스트에 있는지,
+(2) 매니페스트가 가리키는 파일이 실제로 있는지를 본다.
 
 
 ## 프롬프트 뽑기
@@ -145,7 +188,8 @@ npx tsx scripts/art-report.ts --prompts battler   # 전투용 전신만
 
 출력된 프롬프트에는 **공통 스타일 문구**가 붙어 있다. 같은 문구를 쓰면
 서로 다른 세션에서 만든 그림도 한 세계처럼 보인다. 스타일을 바꾸고 싶으면
-`scripts/art-report.ts` 의 `STYLE` 상수 하나만 고치면 전부 따라온다.
+`scripts/art/prompt.ts` 의 `STYLE` 상수 하나만 고치면 전부 따라온다.
+`art-report.ts` 와 `gen-art.ts` 가 같은 파일을 본다.
 
 만든 파일은 출력에 적힌 키 그대로 `public/assets/<키>.png` 에 넣고,
 
