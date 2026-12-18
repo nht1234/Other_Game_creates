@@ -137,3 +137,70 @@ export function esc(s: string): string {
 export function P(d: string): string {
   return d ? `<path d="${d}"/>` : '';
 }
+
+/**
+ * 폴리라인을 따라 굵기가 변하는 매끈한 덩어리.
+ * 팔다리·목·꼬리처럼 "흐르는" 형태는 전부 이걸로 그린다.
+ * 사각형을 이어붙이면 로봇처럼 보이지만, 이건 손으로 그린 선처럼 보인다.
+ */
+export function tube(points: readonly Pt[], halfWidths: readonly number[]): string {
+  const len = points.length;
+  if (len < 2) return '';
+  const at = (i: number): Pt => points[Math.max(0, Math.min(len - 1, i))] as Pt;
+  const wAt = (i: number): number =>
+    halfWidths[Math.max(0, Math.min(halfWidths.length - 1, i))] as number;
+
+  const left: Pt[] = [];
+  const right: Pt[] = [];
+  for (let i = 0; i < len; i += 1) {
+    const prev = at(i - 1);
+    const next = at(i + 1);
+    const dx = next.x - prev.x;
+    const dy = next.y - prev.y;
+    const m = Math.hypot(dx, dy) || 1;
+    const nx = -dy / m;
+    const ny = dx / m;
+    const w = wAt(i);
+    left.push(pt(at(i).x + nx * w, at(i).y + ny * w));
+    right.push(pt(at(i).x - nx * w, at(i).y - ny * w));
+  }
+
+  const endW = wAt(len - 1);
+  const startW = wAt(0);
+  const l0 = left[0] as Pt;
+  const r0 = right[0] as Pt;
+  const rN = right[len - 1] as Pt;
+
+  let d = openCurve(left);
+  // 끝은 둥글게 — 손끝, 발끝, 꼬리 끝
+  d += `A${n(endW)} ${n(endW)} 0 0 1 ${n(rN.x)} ${n(rN.y)}`;
+  d += openCurve([...right].reverse()).replace(/^M[^C]*/, '');
+  d += `A${n(startW)} ${n(startW)} 0 0 1 ${n(l0.x)} ${n(l0.y)}`;
+  void r0;
+  return `${d}Z`;
+}
+
+/**
+ * 끝이 뾰족한 다발. 머리카락 한 가닥, 깃털, 불꽃 혀.
+ * 만화 머리카락은 이 모양을 여러 개 겹쳐서 만든다.
+ */
+export function lock(root: Pt, tip: Pt, width: number, bow = 0): string {
+  const dx = tip.x - root.x;
+  const dy = tip.y - root.y;
+  const m = Math.hypot(dx, dy) || 1;
+  const nx = -dy / m;
+  const ny = dx / m;
+  const mx = (root.x + tip.x) / 2 + nx * bow;
+  const my = (root.y + tip.y) / 2 + ny * bow;
+  return [
+    `M${n(root.x + nx * width)} ${n(root.y + ny * width)}`,
+    `Q${n(mx + nx * width * 0.9)} ${n(my + ny * width * 0.9)} ${n(tip.x)} ${n(tip.y)}`,
+    `Q${n(mx - nx * width * 0.5)} ${n(my - ny * width * 0.5)} ${n(root.x - nx * width)} ${n(root.y - ny * width)}`,
+    'Z',
+  ].join('');
+}
+
+/** 타원 하나. 눈동자, 하이라이트, 코어. */
+export function oval(cx: number, cy: number, rx: number, ry: number): string {
+  return `M${n(cx - rx)} ${n(cy)}a${n(rx)} ${n(ry)} 0 1 0 ${n(rx * 2)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-rx * 2)} 0Z`;
+}

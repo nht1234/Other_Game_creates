@@ -2,8 +2,11 @@
  * 게이트 배경 생성기.
  *
  * 16:9 한 장 안에 "여기가 어떤 곳인지"를 몇 겹의 실루엣으로 깐다.
- *   하늘 → 먼 능선 → 균열(빛) → 모티프 구조물 → 안개 → 전경 바닥
- * 균열이 숨 쉬듯 밝아지고 입자가 떠다녀서, 정지 화면이 아니라 '공간'처럼 보인다.
+ *   하늘 띠 → 구름 → 먼 능선 → 균열(빛) → 모티프 구조물 → 전경 바닥
+ *
+ * 화풍은 인물과 같다. **흐림 없이, 단을 끊어서, 색을 진하게.**
+ * 애니 배경 하늘은 그라데이션이 아니라 몇 개의 평면 띠다. 멀수록 하늘색에
+ * 가깝게 흐려지고(공기 원근), 가까울수록 진하고 윤곽선이 굵다.
  */
 
 import type { RngState } from '../../src/core/rng.ts';
@@ -40,9 +43,18 @@ const MOTIF_HUE: Record<Motif, number> = {
 const HORIZON = Math.round(SH * 0.64);
 
 interface Ink {
+  /** 먼 산 — 하늘빛에 가깝게 흐려진다 */
   far: string;
+  /** 모티프 구조물 */
   mid: string;
+  /** 모티프의 밝은 윗면 */
+  midLit: string;
+  /** 전경 바닥 */
   near: string;
+  /** 모든 윤곽선 */
+  line: string;
+  /** 하늘 세 띠 */
+  sky: [string, string, string];
   accent: string;
   hot: string;
   power: number;
@@ -52,14 +64,35 @@ function inkFor(spec: SceneSpec): Ink {
   const h = MOTIF_HUE[spec.motif];
   const eh = ELEMENT_HUE[spec.element];
   const power = RANK_POWER[spec.rank];
+  // 등급이 높을수록 하늘이 속성색으로 물든다
+  const sh = h + (((eh - h + 540) % 360) - 180) * (0.25 + power * 0.3);
   return {
-    far: hsl(h, 18, 16 + power * 4),
-    mid: hsl(h, 20, 10 + power * 3),
-    near: hsl(h - 4, 22, 5),
-    accent: hsl(eh, 84, 52 + power * 8),
-    hot: hsl(eh, 92, 76),
+    far: hsl(sh + 6, 30, 30 + power * 4),
+    mid: hsl(h - 4, 26, 20),
+    midLit: hsl(h - 2, 30, 28),
+    near: hsl(h - 8, 30, 12),
+    line: hsl(h, 40, 7),
+    sky: [hsl(sh - 14, 46, 20), hsl(sh, 50, 30), hsl(sh + 12, 56, 42)],
+    accent: hsl(eh, 86, 58 + power * 6),
+    hot: hsl(eh, 94, 80),
     power,
   };
+}
+
+/** 납작한 애니 구름 한 덩이 — 윗면만 밝다 */
+function cloud(rng: RngState, x: number, y: number, w: number, ink: Ink): string {
+  const lobes: string[] = [];
+  const count = int(rng, 3, 6);
+  for (let i = 0; i < count; i += 1) {
+    const t = count === 1 ? 0.5 : i / (count - 1);
+    const r = w * float(rng, 0.14, 0.26) * (1 - Math.abs(t - 0.5) * 0.7);
+    lobes.push(`<ellipse cx="${n(x - w / 2 + t * w)}" cy="${n(y - r * 0.5)}" rx="${n(r * 1.3)}" ry="${n(r)}"/>`);
+  }
+  lobes.push(`<rect x="${n(x - w / 2)}" y="${n(y - w * 0.05)}" width="${n(w)}" height="${n(w * 0.09)}" rx="${n(w * 0.045)}"/>`);
+  return (
+    `<g fill="${ink.sky[2]}" opacity=".55">${lobes.join('')}</g>` +
+    `<g fill="${hsl(0, 0, 100)}" opacity=".12" transform="translate(0 -5)">${lobes.join('')}</g>`
+  );
 }
 
 /** 울퉁불퉁한 능선 하나 */
@@ -238,80 +271,91 @@ const MOTIFS: Record<Motif, (rng: RngState, ink: Ink) => string> = {
 // ---------------------------------------------------------------------------
 
 export function sceneSvg(spec: SceneSpec): string {
-  const rng = createRng(`art:${spec.id}:scene`);
+  const rng = createRng(`art2:${spec.id}:scene`);
   const ink = inkFor(spec);
-  const h = MOTIF_HUE[spec.motif];
 
   const riftX = float(rng, SW * 0.3, SW * 0.7);
-  const riftTop = float(rng, 40, 130);
-  const riftBot = HORIZON + float(rng, -10, 40);
-  const riftW = float(rng, 22, 54) * (0.7 + ink.power * 0.7);
+  const riftTop = float(rng, 30, 110);
+  const riftBot = HORIZON + float(rng, -20, 30);
+  const riftMid = (riftTop + riftBot) / 2;
+  const riftW = float(rng, 20, 48) * (0.7 + ink.power * 0.7);
 
-  const fog: string[] = [];
-  for (let i = 0; i < 4; i += 1) {
-    const y = HORIZON - float(rng, -40, 150);
-    fog.push(
-      `<ellipse class="fog f${i}" cx="${n(float(rng, 100, SW - 100))}" cy="${n(y)}" rx="${n(float(rng, 220, 420))}" ry="${n(float(rng, 22, 54))}"/>`,
+  // 하늘 띠 — 그라데이션이 아니라 단을 끊는다
+  const bandA = float(rng, SH * 0.18, SH * 0.3);
+  const bandB = float(rng, SH * 0.4, SH * 0.52);
+
+  const clouds: string[] = [];
+  for (let i = 0; i < 3; i += 1) {
+    clouds.push(
+      cloud(rng, float(rng, 60, SW - 60), float(rng, 70, bandB), float(rng, 190, 360), ink),
     );
   }
 
   const motes: string[] = [];
-  for (let i = 0; i < 18; i += 1) {
-    const x = float(rng, 0, SW);
-    const y = float(rng, 60, SH - 30);
+  for (let i = 0; i < 16; i += 1) {
     motes.push(
-      `<circle class="mote m${i % 6}" cx="${n(x)}" cy="${n(y)}" r="${n(float(rng, 1.2, 3.2))}"/>`,
+      `<circle class="mote m${i % 6}" cx="${n(float(rng, 0, SW))}" cy="${n(float(rng, 60, SH - 30))}" r="${n(float(rng, 1.4, 3.4))}"/>`,
+    );
+  }
+
+  // 구조물은 두 번 그린다. 아래는 밝은 면, 위는 본색을 빛 반대쪽으로 밀어서
+  // 왼쪽 위에만 밝은 테가 남게 한다. 인물의 셀 음영과 같은 원리다.
+  const motifSeed = `art2:${spec.id}:motif`;
+
+  // 균열에서 뻗는 광선 — 흐림 대신 투명한 쐐기로 그린다
+  const rays: string[] = [];
+  for (let i = 0; i < 7; i += 1) {
+    const spread = float(rng, 26, 120);
+    const len = float(rng, 90, 260);
+    rays.push(
+      P(
+        poly([
+          pt(riftX, riftMid),
+          pt(riftX - spread, riftMid - len),
+          pt(riftX - spread + float(rng, 10, 40), riftMid - len),
+        ]),
+      ),
     );
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SW} ${SH}" width="${SW}" height="${SH}" role="img" aria-label="${esc(spec.name)}">
 <title>${esc(spec.name)}</title>
 <defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="${hsl(h - 10, 26, 6)}"/>
-<stop offset=".58" stop-color="${hsl(h, 22, 11)}"/>
-<stop offset="1" stop-color="${hsl(h + 6, 18, 5)}"/>
-</linearGradient>
 <radialGradient id="glowg" cx=".5" cy=".5" r=".5">
-<stop offset="0" stop-color="${ink.accent}" stop-opacity="${n(0.5 + ink.power * 0.35)}"/>
+<stop offset="0" stop-color="${ink.hot}" stop-opacity="${n(0.55 + ink.power * 0.3)}"/>
+<stop offset=".62" stop-color="${ink.accent}" stop-opacity=".34"/>
 <stop offset="1" stop-color="${ink.accent}" stop-opacity="0"/>
 </radialGradient>
-<linearGradient id="riftg" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="${ink.accent}" stop-opacity=".1"/>
-<stop offset=".5" stop-color="${ink.hot}" stop-opacity=".95"/>
-<stop offset="1" stop-color="${ink.accent}" stop-opacity=".15"/>
-</linearGradient>
-<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${n(16 + ink.power * 14)}"/></filter>
 </defs>
 <style>
-.rift{animation:rift 4.6s ease-in-out infinite;transform-origin:${n(riftX)}px ${n((riftTop + riftBot) / 2)}px}
-.fog{fill:${hsl(h, 14, 62)};opacity:.05;animation:slide 26s linear infinite}
-.f1{animation-duration:34s;animation-direction:reverse}
-.f2{animation-duration:42s}
-.f3{animation-duration:30s;animation-direction:reverse}
-.mote{fill:${ink.hot};opacity:.5;animation:rise 9s ease-in-out infinite}
+.rift{animation:rift 4.6s ease-in-out infinite;transform-origin:${n(riftX)}px ${n(riftMid)}px}
+.rays{animation:rays 7s ease-in-out infinite;transform-origin:${n(riftX)}px ${n(riftMid)}px}
+.mote{fill:${ink.hot};opacity:.6;animation:rise 9s ease-in-out infinite}
 .m1{animation-duration:12s;animation-delay:-2s}
 .m2{animation-duration:15s;animation-delay:-5s}
 .m3{animation-duration:11s;animation-delay:-7s}
 .m4{animation-duration:17s;animation-delay:-3s}
 .m5{animation-duration:13s;animation-delay:-9s}
-@keyframes rift{0%,100%{transform:scaleX(.9);opacity:.85}50%{transform:scaleX(1.12);opacity:1}}
-@keyframes slide{0%{transform:translateX(-80px)}100%{transform:translateX(80px)}}
-@keyframes rise{0%,100%{transform:translateY(8px);opacity:.25}50%{transform:translateY(-10px);opacity:.75}}
-@media (prefers-reduced-motion:reduce){.rift,.fog,.mote{animation:none}}
+@keyframes rift{0%,100%{transform:scaleX(.88);opacity:.9}50%{transform:scaleX(1.14);opacity:1}}
+@keyframes rays{0%,100%{opacity:.18}50%{opacity:.4}}
+@keyframes rise{0%,100%{transform:translateY(8px);opacity:.25}50%{transform:translateY(-10px);opacity:.8}}
+@media (prefers-reduced-motion:reduce){.rift,.rays,.mote{animation:none}}
 </style>
-<rect width="${SW}" height="${SH}" fill="url(#sky)"/>
-<ellipse cx="${n(riftX)}" cy="${n((riftTop + riftBot) / 2)}" rx="${n(260 + ink.power * 120)}" ry="${n(200 + ink.power * 90)}" fill="url(#glowg)"/>
-<g fill="${ink.far}" opacity=".85">${ridge(rng, HORIZON - float(rng, 40, 110), float(rng, 14, 40))}</g>
+<rect width="${SW}" height="${SH}" fill="${ink.sky[0]}"/>
+<rect y="${n(bandA)}" width="${SW}" height="${n(SH - bandA)}" fill="${ink.sky[1]}"/>
+<rect y="${n(bandB)}" width="${SW}" height="${n(SH - bandB)}" fill="${ink.sky[2]}"/>
+<g>${clouds.join('')}</g>
+<ellipse cx="${n(riftX)}" cy="${n(riftMid)}" rx="${n(250 + ink.power * 130)}" ry="${n(190 + ink.power * 100)}" fill="url(#glowg)"/>
+<g class="rays" fill="${ink.hot}" opacity=".26">${rays.join('')}</g>
+<g fill="${ink.far}" stroke="${ink.line}" stroke-width="3" stroke-linejoin="round">${ridge(rng, HORIZON - float(rng, 50, 120), float(rng, 16, 44))}</g>
 <g class="rift">
-<path d="M${n(riftX)} ${n(riftTop)}Q${n(riftX + riftW)} ${n((riftTop + riftBot) / 2)} ${n(riftX)} ${n(riftBot)}Q${n(riftX - riftW)} ${n((riftTop + riftBot) / 2)} ${n(riftX)} ${n(riftTop)}Z" fill="url(#riftg)" filter="url(#soft)"/>
-<path d="M${n(riftX)} ${n(riftTop)}Q${n(riftX + riftW * 0.45)} ${n((riftTop + riftBot) / 2)} ${n(riftX)} ${n(riftBot)}Q${n(riftX - riftW * 0.45)} ${n((riftTop + riftBot) / 2)} ${n(riftX)} ${n(riftTop)}Z" fill="url(#riftg)"/>
+<path d="M${n(riftX)} ${n(riftTop)}Q${n(riftX + riftW)} ${n(riftMid)} ${n(riftX)} ${n(riftBot)}Q${n(riftX - riftW)} ${n(riftMid)} ${n(riftX)} ${n(riftTop)}Z" fill="${ink.accent}" opacity=".7"/>
+<path d="M${n(riftX)} ${n(riftTop + 14)}Q${n(riftX + riftW * 0.42)} ${n(riftMid)} ${n(riftX)} ${n(riftBot - 14)}Q${n(riftX - riftW * 0.42)} ${n(riftMid)} ${n(riftX)} ${n(riftTop + 14)}Z" fill="${ink.hot}"/>
 </g>
-${MOTIFS[spec.motif](rng, ink)}
-<g>${fog.join('')}</g>
-<g fill="${ink.near}">${ridge(rng, HORIZON + float(rng, 20, 60), float(rng, 6, 18), 9)}</g>
+<g stroke="${ink.line}" stroke-width="3.4" stroke-linejoin="round">${MOTIFS[spec.motif](createRng(motifSeed), { ...ink, mid: ink.midLit })}</g>
+<g transform="translate(9 8)">${MOTIFS[spec.motif](createRng(motifSeed), ink)}</g>
+<g fill="${ink.near}" stroke="${ink.line}" stroke-width="4" stroke-linejoin="round">${ridge(rng, HORIZON + float(rng, 24, 64), float(rng, 6, 18), 9)}</g>
 <g>${motes.join('')}</g>
-<rect width="${SW}" height="${SH}" fill="none" stroke="${ink.accent}" stroke-opacity=".12"/>
 </svg>
 `;
 }

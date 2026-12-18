@@ -40,12 +40,12 @@ interface Job {
   prompt: string;
 }
 
-const CLASS_HEAD: Record<string, CreatureSpec['heads']> = {
-  blade: ['round'],
-  mage: ['hooded'],
-  guardian: ['horned'],
-  assassin: ['hooded'],
-  healer: ['round'],
+const CLASS_HAIR: Record<string, CreatureSpec['hair']> = {
+  blade: 'short',
+  mage: 'hood',
+  guardian: 'short',
+  assassin: 'hood',
+  healer: 'long',
 };
 
 const CLASS_PROP: Record<string, CreatureSpec['prop']> = {
@@ -110,7 +110,8 @@ function collect(): Job[] {
       rank: 'C',
       element: CLASS_ELEMENT[cls.id] ?? 'physical',
       prop: CLASS_PROP[cls.id] ?? 'sword',
-      heads: CLASS_HEAD[cls.id] ?? ['round'],
+      hair: CLASS_HAIR[cls.id] ?? 'short',
+      classId: cls.id,
     };
     add(
       cls.art,
