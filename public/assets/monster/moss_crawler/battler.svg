@@ -4,30 +4,43 @@
 
 <path id="b0" d="M187.1 391.5C178.4 404.1 148.2 426.5 134.6 467.1C120.9 507.7 110.2 607.2 105.3 635.2A4 4 0 0 1 113.1 636.8C118.9 609.3 132.8 510.8 147.8 471.9C162.9 433 194 414.9 203.3 403.5A10.1 10.1 0 0 1 187.1 391.5Z"/>
 <clipPath id="b0c"><use href="#b0"/></clipPath>
+<linearGradient id="b0g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(74 27% 36%)"/><stop offset=".55" stop-color="hsl(79 35% 26%)"/><stop offset="1" stop-color="hsl(79 35% 26%)"/></linearGradient>
 <path id="b1" d="M223.8 393.8C219.6 406.2 204.4 428 198.3 468.3C192.2 508.6 189.1 607.8 187.2 635.7A4 4 0 0 1 195.2 636.3C198 608.7 204.2 509.9 212.1 470.7C220 431.5 237.5 412.7 242.6 401.1A10.1 10.1 0 0 1 223.8 393.8Z"/>
 <clipPath id="b1c"><use href="#b1"/></clipPath>
+<linearGradient id="b1g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(74 27% 36%)"/><stop offset=".55" stop-color="hsl(79 35% 26%)"/><stop offset="1" stop-color="hsl(79 35% 26%)"/></linearGradient>
 <path id="b2" d="M267.1 397.2C267.3 409.3 266.8 429.7 268.2 469.6C269.5 509.4 274 608.3 275.2 636.1A4 4 0 0 1 283.2 635.9C283 608.2 281.6 509.1 282.3 469.4C282.9 429.7 286.4 409.7 287.3 397.8A10.1 10.1 0 0 1 267.1 397.2Z"/>
 <clipPath id="b2c"><use href="#b2"/></clipPath>
+<linearGradient id="b2g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(74 27% 36%)"/><stop offset=".55" stop-color="hsl(79 35% 26%)"/><stop offset="1" stop-color="hsl(79 35% 26%)"/></linearGradient>
 <path id="b3" d="M91.9 311.5C86.1 303.9 71.1 279.6 57.3 265.7C43.5 251.8 17.2 234.5 9.2 228.3A2 2 0 0 1 6.6 231.3C14.1 238 38.9 256.6 51.5 271.1C64 285.6 76.9 310.5 82 318.4A6 6 0 0 1 91.9 311.5Z"/>
 <clipPath id="b3c"><use href="#b3"/></clipPath>
+<linearGradient id="b3g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(48 33% 68%)"/><stop offset=".55" stop-color="hsl(53 41% 58%)"/><stop offset="1" stop-color="hsl(53 41% 58%)"/></linearGradient>
 <path id="b4" d="M91.9 311.5C86 303.7 70.4 272.2 56.4 264.9C42.4 257.7 15.9 267.3 7.8 267.8A2 2 0 0 1 7.9 271.8C15.3 271.8 40.1 264.1 52.4 271.9C64.8 279.6 77.1 310.6 82 318.4A6 6 0 0 1 91.9 311.5Z"/>
 <clipPath id="b4c"><use href="#b4"/></clipPath>
+<linearGradient id="b4g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(48 33% 68%)"/><stop offset=".55" stop-color="hsl(53 41% 58%)"/><stop offset="1" stop-color="hsl(53 41% 58%)"/></linearGradient>
 <path id="b5" d="M213.1 391.5C204.4 404.1 174.2 426.5 160.6 467.1C146.9 507.7 136.2 607.2 131.3 635.2A4 4 0 0 1 139.1 636.8C144.9 609.3 158.8 510.8 173.8 471.9C188.9 433 220 414.9 229.3 403.5A10.1 10.1 0 0 1 213.1 391.5Z"/>
 <clipPath id="b5c"><use href="#b5"/></clipPath>
+<linearGradient id="b5g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(76 37% 46%)"/><stop offset=".55" stop-color="hsl(81 45% 36%)"/><stop offset="1" stop-color="hsl(81 45% 36%)"/></linearGradient>
 <path id="b6" d="M249.8 393.8C245.6 406.2 230.4 428 224.3 468.3C218.2 508.6 215.1 607.8 213.2 635.7A4 4 0 0 1 221.2 636.3C224 608.7 230.2 509.9 238.1 470.7C246 431.5 263.5 412.7 268.6 401.1A10.1 10.1 0 0 1 249.8 393.8Z"/>
 <clipPath id="b6c"><use href="#b6"/></clipPath>
+<linearGradient id="b6g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(76 37% 46%)"/><stop offset=".55" stop-color="hsl(81 45% 36%)"/><stop offset="1" stop-color="hsl(81 45% 36%)"/></linearGradient>
 <path id="b7" d="M293.1 397.2C293.3 409.3 292.8 429.7 294.2 469.6C295.5 509.4 300 608.3 301.2 636.1A4 4 0 0 1 309.2 635.9C309 608.2 307.6 509.1 308.3 469.4C308.9 429.7 312.4 409.7 313.3 397.8A10.1 10.1 0 0 1 293.1 397.2Z"/>
 <clipPath id="b7c"><use href="#b7"/></clipPath>
+<linearGradient id="b7g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(76 37% 46%)"/><stop offset=".55" stop-color="hsl(81 45% 36%)"/><stop offset="1" stop-color="hsl(81 45% 36%)"/></linearGradient>
 <path id="b8" d="M225.2 409.5a110.8 81.8 0 1 0 221.6 0a110.8 81.8 0 1 0 -221.6 0Z"/>
 <clipPath id="b8c"><use href="#b8"/></clipPath>
+<linearGradient id="b8g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(76 37% 46%)"/><stop offset=".55" stop-color="hsl(81 45% 36%)"/><stop offset="1" stop-color="hsl(81 45% 36%)"/></linearGradient>
 <path id="b9" d="M142.8 373.5a58.4 50.4 0 1 0 116.8 0a58.4 50.4 0 1 0 -116.8 0Z"/>
 <clipPath id="b9c"><use href="#b9"/></clipPath>
+<linearGradient id="b9g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(74 27% 36%)"/><stop offset=".55" stop-color="hsl(79 35% 26%)"/><stop offset="1" stop-color="hsl(79 35% 26%)"/></linearGradient>
 <path id="b10" d="M49.7 347.5a46.5 40 0 1 0 93 0a46.5 40 0 1 0 -93 0Z"/>
 <clipPath id="b10c"><use href="#b10"/></clipPath>
+<linearGradient id="b10g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(74 27% 36%)"/><stop offset=".55" stop-color="hsl(79 35% 26%)"/><stop offset="1" stop-color="hsl(79 35% 26%)"/></linearGradient>
 <path id="b11" d="M73.1 331.1Q45.1 339.5 17.2 338.2Q44.9 350.7 72.9 347.1Z"/>
 <clipPath id="b11c"><use href="#b11"/></clipPath>
+<linearGradient id="b11g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(48 33% 68%)"/><stop offset=".55" stop-color="hsl(53 41% 58%)"/><stop offset="1" stop-color="hsl(53 41% 58%)"/></linearGradient>
 <path id="b12" d="M70.4 357.6Q40.1 360.6 17.2 384.7Q43.8 371.2 75.6 372.7Z"/>
 <clipPath id="b12c"><use href="#b12"/></clipPath>
+<linearGradient id="b12g" x1="0" y1="0" x2=".22" y2="1"><stop offset="0" stop-color="hsl(48 33% 68%)"/><stop offset=".55" stop-color="hsl(53 41% 58%)"/><stop offset="1" stop-color="hsl(53 41% 58%)"/></linearGradient>
 </defs>
 <style>
 .bob{animation:breathe 3.8s ease-in-out infinite;transform-origin:256px 640px}
@@ -39,35 +52,61 @@
 
 <g class="bob">
 <g transform="translate(256 636) scale(0.9) translate(-256 -636)">
-<use href="#b0" fill="hsl(89 47% 10%)" stroke="hsl(83 28% 10%)" stroke-width="3.4" stroke-linejoin="round"/>
-<g clip-path="url(#b0c)"><use href="#b0" fill="hsl(79 35% 26%)" transform="translate(-14 -12)"/></g>
-<use href="#b1" fill="hsl(89 47% 10%)" stroke="hsl(83 28% 10%)" stroke-width="3.4" stroke-linejoin="round"/>
-<g clip-path="url(#b1c)"><use href="#b1" fill="hsl(79 35% 26%)" transform="translate(-14 -12)"/></g>
-<use href="#b2" fill="hsl(89 47% 10%)" stroke="hsl(83 28% 10%)" stroke-width="3.4" stroke-linejoin="round"/>
-<g clip-path="url(#b2c)"><use href="#b2" fill="hsl(79 35% 26%)" transform="translate(-14 -12)"/></g>
-<use href="#b3" fill="hsl(63 53% 42%)" stroke="hsl(57 30% 17%)" stroke-width="2.8" stroke-linejoin="round"/>
-<g clip-path="url(#b3c)"><use href="#b3" fill="hsl(53 41% 58%)" transform="translate(-14 -12)"/></g>
-<use href="#b4" fill="hsl(63 53% 42%)" stroke="hsl(57 30% 17%)" stroke-width="2.8" stroke-linejoin="round"/>
-<g clip-path="url(#b4c)"><use href="#b4" fill="hsl(53 41% 58%)" transform="translate(-14 -12)"/></g>
-<use href="#b5" fill="hsl(91 57% 20%)" stroke="hsl(85 32% 12%)" stroke-width="3.4" stroke-linejoin="round"/>
-<g clip-path="url(#b5c)"><use href="#b5" fill="hsl(81 45% 36%)" transform="translate(-14 -12)"/></g>
-<use href="#b6" fill="hsl(91 57% 20%)" stroke="hsl(85 32% 12%)" stroke-width="3.4" stroke-linejoin="round"/>
-<g clip-path="url(#b6c)"><use href="#b6" fill="hsl(81 45% 36%)" transform="translate(-14 -12)"/></g>
-<use href="#b7" fill="hsl(91 57% 20%)" stroke="hsl(85 32% 12%)" stroke-width="3.4" stroke-linejoin="round"/>
-<g clip-path="url(#b7c)"><use href="#b7" fill="hsl(81 45% 36%)" transform="translate(-14 -12)"/></g>
-<use href="#b8" fill="hsl(91 57% 20%)" stroke="hsl(85 32% 12%)" stroke-width="4.6" stroke-linejoin="round"/>
-<g clip-path="url(#b8c)"><use href="#b8" fill="hsl(81 45% 36%)" transform="translate(-14 -12)"/></g>
-<use href="#b9" fill="hsl(89 47% 10%)" stroke="hsl(83 28% 10%)" stroke-width="4.4" stroke-linejoin="round"/>
-<g clip-path="url(#b9c)"><use href="#b9" fill="hsl(79 35% 26%)" transform="translate(-14 -12)"/></g>
-<use href="#b10" fill="hsl(89 47% 10%)" stroke="hsl(83 28% 10%)" stroke-width="4.4" stroke-linejoin="round"/>
-<g clip-path="url(#b10c)"><use href="#b10" fill="hsl(79 35% 26%)" transform="translate(-14 -12)"/></g>
+<use href="#b0" fill="hsl(65 35% 60%)" stroke="hsl(65 35% 60%)" stroke-width="4.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b0" fill="hsl(66 44% 5%)" stroke="hsl(83 28% 10%)" stroke-width="3.4" stroke-linejoin="round"/>
+<g clip-path="url(#b0c)"><use href="#b0" fill="hsl(72 40% 14%)" transform="translate(-5.9 -5)"/>
+<use href="#b0" fill="url(#b0g)" transform="translate(-14 -12)"/></g>
+<use href="#b1" fill="hsl(65 35% 60%)" stroke="hsl(65 35% 60%)" stroke-width="4.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b1" fill="hsl(66 44% 5%)" stroke="hsl(83 28% 10%)" stroke-width="3.4" stroke-linejoin="round"/>
+<g clip-path="url(#b1c)"><use href="#b1" fill="hsl(72 40% 14%)" transform="translate(-5.9 -5)"/>
+<use href="#b1" fill="url(#b1g)" transform="translate(-14 -12)"/></g>
+<use href="#b2" fill="hsl(65 35% 60%)" stroke="hsl(65 35% 60%)" stroke-width="4.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b2" fill="hsl(66 44% 5%)" stroke="hsl(83 28% 10%)" stroke-width="3.4" stroke-linejoin="round"/>
+<g clip-path="url(#b2c)"><use href="#b2" fill="hsl(72 40% 14%)" transform="translate(-5.9 -5)"/>
+<use href="#b2" fill="url(#b2g)" transform="translate(-14 -12)"/></g>
+<use href="#b3" fill="hsl(39 41% 92%)" stroke="hsl(39 41% 92%)" stroke-width="4.3" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b3" fill="hsl(40 50% 37%)" stroke="hsl(57 30% 17%)" stroke-width="2.8" stroke-linejoin="round"/>
+<g clip-path="url(#b3c)"><use href="#b3" fill="hsl(46 46% 46%)" transform="translate(-5.9 -5)"/>
+<use href="#b3" fill="url(#b3g)" transform="translate(-14 -12)"/></g>
+<use href="#b4" fill="hsl(39 41% 92%)" stroke="hsl(39 41% 92%)" stroke-width="4.3" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b4" fill="hsl(40 50% 37%)" stroke="hsl(57 30% 17%)" stroke-width="2.8" stroke-linejoin="round"/>
+<g clip-path="url(#b4c)"><use href="#b4" fill="hsl(46 46% 46%)" transform="translate(-5.9 -5)"/>
+<use href="#b4" fill="url(#b4g)" transform="translate(-14 -12)"/></g>
+<use href="#b5" fill="hsl(67 45% 70%)" stroke="hsl(67 45% 70%)" stroke-width="4.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b5" fill="hsl(68 54% 15%)" stroke="hsl(85 32% 12%)" stroke-width="3.4" stroke-linejoin="round"/>
+<g clip-path="url(#b5c)"><use href="#b5" fill="hsl(74 50% 24%)" transform="translate(-5.9 -5)"/>
+<use href="#b5" fill="url(#b5g)" transform="translate(-14 -12)"/></g>
+<use href="#b6" fill="hsl(67 45% 70%)" stroke="hsl(67 45% 70%)" stroke-width="4.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b6" fill="hsl(68 54% 15%)" stroke="hsl(85 32% 12%)" stroke-width="3.4" stroke-linejoin="round"/>
+<g clip-path="url(#b6c)"><use href="#b6" fill="hsl(74 50% 24%)" transform="translate(-5.9 -5)"/>
+<use href="#b6" fill="url(#b6g)" transform="translate(-14 -12)"/></g>
+<use href="#b7" fill="hsl(67 45% 70%)" stroke="hsl(67 45% 70%)" stroke-width="4.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b7" fill="hsl(68 54% 15%)" stroke="hsl(85 32% 12%)" stroke-width="3.4" stroke-linejoin="round"/>
+<g clip-path="url(#b7c)"><use href="#b7" fill="hsl(74 50% 24%)" transform="translate(-5.9 -5)"/>
+<use href="#b7" fill="url(#b7g)" transform="translate(-14 -12)"/></g>
+<use href="#b8" fill="hsl(67 45% 70%)" stroke="hsl(67 45% 70%)" stroke-width="6.1" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b8" fill="hsl(68 54% 15%)" stroke="hsl(85 32% 12%)" stroke-width="4.6" stroke-linejoin="round"/>
+<g clip-path="url(#b8c)"><use href="#b8" fill="hsl(74 50% 24%)" transform="translate(-5.9 -5)"/>
+<use href="#b8" fill="url(#b8g)" transform="translate(-14 -12)"/></g>
+<use href="#b9" fill="hsl(65 35% 60%)" stroke="hsl(65 35% 60%)" stroke-width="5.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b9" fill="hsl(66 44% 5%)" stroke="hsl(83 28% 10%)" stroke-width="4.4" stroke-linejoin="round"/>
+<g clip-path="url(#b9c)"><use href="#b9" fill="hsl(72 40% 14%)" transform="translate(-5.9 -5)"/>
+<use href="#b9" fill="url(#b9g)" transform="translate(-14 -12)"/></g>
+<use href="#b10" fill="hsl(65 35% 60%)" stroke="hsl(65 35% 60%)" stroke-width="5.9" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b10" fill="hsl(66 44% 5%)" stroke="hsl(83 28% 10%)" stroke-width="4.4" stroke-linejoin="round"/>
+<g clip-path="url(#b10c)"><use href="#b10" fill="hsl(72 40% 14%)" transform="translate(-5.9 -5)"/>
+<use href="#b10" fill="url(#b10g)" transform="translate(-14 -12)"/></g>
 <path d="M280.6 334.2C282.4 346.8 291.7 384.4 291.7 409.5C291.7 434.6 282.4 472.2 280.6 484.8" fill="none" stroke="hsl(85 32% 12%)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
 <path d="M336 334.2C337.8 346.8 347.1 384.4 347.1 409.5C347.1 434.6 337.8 472.2 336 484.8" fill="none" stroke="hsl(85 32% 12%)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
 <path d="M391.4 334.2C393.2 346.8 402.5 384.4 402.5 409.5C402.5 434.6 393.2 472.2 391.4 484.8" fill="none" stroke="hsl(85 32% 12%)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
-<use href="#b11" fill="hsl(63 53% 42%)" stroke="hsl(57 30% 17%)" stroke-width="3.2" stroke-linejoin="round"/>
-<g clip-path="url(#b11c)"><use href="#b11" fill="hsl(53 41% 58%)" transform="translate(-14 -12)"/></g>
-<use href="#b12" fill="hsl(63 53% 42%)" stroke="hsl(57 30% 17%)" stroke-width="3.2" stroke-linejoin="round"/>
-<g clip-path="url(#b12c)"><use href="#b12" fill="hsl(53 41% 58%)" transform="translate(-14 -12)"/></g>
+<use href="#b11" fill="hsl(39 41% 92%)" stroke="hsl(39 41% 92%)" stroke-width="4.7" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b11" fill="hsl(40 50% 37%)" stroke="hsl(57 30% 17%)" stroke-width="3.2" stroke-linejoin="round"/>
+<g clip-path="url(#b11c)"><use href="#b11" fill="hsl(46 46% 46%)" transform="translate(-5.9 -5)"/>
+<use href="#b11" fill="url(#b11g)" transform="translate(-14 -12)"/></g>
+<use href="#b12" fill="hsl(39 41% 92%)" stroke="hsl(39 41% 92%)" stroke-width="4.7" stroke-linejoin="round" opacity=".34" transform="translate(3 3)"/>
+<use href="#b12" fill="hsl(40 50% 37%)" stroke="hsl(57 30% 17%)" stroke-width="3.2" stroke-linejoin="round"/>
+<g clip-path="url(#b12c)"><use href="#b12" fill="hsl(46 46% 46%)" transform="translate(-5.9 -5)"/>
+<use href="#b12" fill="url(#b12g)" transform="translate(-14 -12)"/></g>
 <path d="M65.6 330.7a15.8 14 0 1 0 31.6 0a15.8 14 0 1 0 -31.6 0Z" fill="hsl(98 92% 67%)" stroke="hsl(94 30% 12%)" stroke-width="2.6" stroke-linejoin="round"/>
 <path d="M71.6 327a5.1 4.7 0 1 0 10.2 0a5.1 4.7 0 1 0 -10.2 0Z" fill="#ffffff" opacity="0.8"/>
 <path d="M65.6 364.2a15.8 14 0 1 0 31.6 0a15.8 14 0 1 0 -31.6 0Z" fill="hsl(98 92% 67%)" stroke="hsl(94 30% 12%)" stroke-width="2.6" stroke-linejoin="round"/>

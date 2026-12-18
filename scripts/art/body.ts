@@ -12,6 +12,9 @@ import type { Cel, Figure, Mark, Part, Stroke } from './ink.ts';
 import { emptyFigure } from './ink.ts';
 import { closedCurve, lock, n, openCurve, oval, poly, pt, tube } from './shapes.ts';
 
+/** 볼과 입술에 도는 붉은 기. 속성색을 쓰면 파란 볼이 나온다. */
+const BLUSH = 'hsl(2 78% 62%)';
+
 export const CX = 256;
 export const HEAD_CY = 98;
 export const HEAD_RX = 45;
@@ -32,6 +35,8 @@ export interface FigurePalette {
   trim: Cel;
   /** 눈동자 */
   eye: string;
+  /** 홍채를 여러 겹으로 칠하기 위한 눈 색 한 벌 */
+  eyeCel: Cel;
   /** 가장 밝은 빛 — 무기의 마력, 코어 */
   hot: string;
   accent: string;
@@ -58,6 +63,12 @@ export interface HumanOpts {
   armor?: boolean;
   /** 앞으로 굽음 */
   hunch?: number;
+  /**
+   * 무게중심 쏠림 -1~1.
+   * 정면 차렷은 인형처럼 보인다. 어깨를 기울이고 한쪽 다리에 체중을 실으면
+   * 같은 뼈대라도 '서 있는 사람'이 된다.
+   */
+  lean?: number;
   /** 머리 크기 배율. 1보다 크면 어려 보이고, 고블린처럼 읽힌다 */
   head?: number;
   /** 뾰족 귀 — 고블린·엘프·악마 */
@@ -81,7 +92,25 @@ export function headPath(cx: number, cy: number, rx: number, ry: number): string
   ].join('');
 }
 
-/** 눈 한 짝. 만화 눈은 속눈썹이 굵고, 홍채에 하이라이트가 두 개 있다. */
+/** 아몬드꼴 눈매 — 바깥(dir 쪽)이 올라가고 안쪽이 내려온다 */
+function almond(cx: number, cy: number, rx: number, ry: number, dir: number): string {
+  return [
+    `M${n(cx - dir * rx)} ${n(cy + ry * 0.14)}`,
+    `C${n(cx - dir * rx * 0.92)} ${n(cy - ry * 0.86)} ${n(cx + dir * rx * 0.46)} ${n(cy - ry * 1.12)} ${n(cx + dir * rx)} ${n(cy - ry * 0.34)}`,
+    `C${n(cx + dir * rx * 0.78)} ${n(cy + ry * 0.76)} ${n(cx - dir * rx * 0.4)} ${n(cy + ry * 1.02)} ${n(cx - dir * rx)} ${n(cy + ry * 0.14)}`,
+    'Z',
+  ].join('');
+}
+
+/**
+ * 눈 한 짝.
+ *
+ * 라이트노벨 삽화의 눈은 평면이 아니다. 위에서부터
+ *   흰자 → 흰자에 지는 그늘 → 홍채(위 어둡고 아래 밝은 그라데이션)
+ *   → 동공 → 홍채 아래 반사광 → 굵은 윗 속눈썹 → 하이라이트 둘
+ * 순으로 쌓는다. 이 중 하나라도 빠지면 스티커 눈이 된다.
+ * `dir` 은 바깥쪽 방향(-1 왼눈, +1 오른눈).
+ */
 function eye(
   ex: number,
   ey: number,
@@ -89,38 +118,113 @@ function eye(
   ry: number,
   pal: FigurePalette,
   marks: Mark[],
+  strokes: Stroke[],
+  dir: number,
 ): void {
-  marks.push({ d: oval(ex, ey, rx, ry), fill: '#f6f7fb' });
-  marks.push({ d: oval(ex, ey + ry * 0.08, rx * 0.74, ry * 0.84), fill: pal.eye });
-  marks.push({ d: oval(ex, ey + ry * 0.12, rx * 0.34, ry * 0.5), fill: pal.line });
-  // 위 속눈썹 — 이 굵은 초승달 하나가 만화 눈을 만든다
+  const ec = pal.eyeCel;
+  const shell = almond(ex, ey, rx, ry, dir);
+
+  // 1) 흰자
+  marks.push({ d: shell, fill: '#f8f9fd' });
+  // 2) 윗눈꺼풀이 흰자에 떨어뜨리는 그늘
   marks.push({
     d: [
-      `M${n(ex - rx * 1.08)} ${n(ey - ry * 0.4)}`,
-      `C${n(ex - rx * 0.72)} ${n(ey - ry * 1.42)} ${n(ex + rx * 0.72)} ${n(ey - ry * 1.42)} ${n(ex + rx * 1.06)} ${n(ey - ry * 0.46)}`,
-      `C${n(ex + rx * 0.72)} ${n(ey - ry * 0.98)} ${n(ex - rx * 0.72)} ${n(ey - ry * 0.98)} ${n(ex - rx * 1.08)} ${n(ey - ry * 0.4)}`,
+      `M${n(ex - dir * rx)} ${n(ey + ry * 0.14)}`,
+      `C${n(ex - dir * rx * 0.92)} ${n(ey - ry * 0.86)} ${n(ex + dir * rx * 0.46)} ${n(ey - ry * 1.12)} ${n(ex + dir * rx)} ${n(ey - ry * 0.34)}`,
+      `C${n(ex + dir * rx * 0.3)} ${n(ey - ry * 0.2)} ${n(ex - dir * rx * 0.5)} ${n(ey - ry * 0.16)} ${n(ex - dir * rx)} ${n(ey + ry * 0.14)}`,
+      'Z',
+    ].join(''),
+    fill: '#9aa3c4',
+    opacity: 0.55,
+  });
+
+  // 3) 홍채 — 위가 어둡고 아래가 밝다
+  const iry = ry * 0.92;
+  marks.push({
+    d: oval(ex, ey + ry * 0.04, rx * 0.72, iry),
+    fill: ec.base,
+    grad: { from: ec.deep, to: ec.lit },
+  });
+  // 4) 홍채 테
+  marks.push({
+    d: oval(ex, ey + ry * 0.04, rx * 0.72, iry),
+    fill: 'none',
+    line: ec.line,
+    w: rx * 0.14,
+  });
+  // 5) 아래쪽 반사광 — 눈이 '젖어' 보이게 하는 한 겹
+  marks.push({
+    d: [
+      `M${n(ex - rx * 0.56)} ${n(ey + ry * 0.26)}`,
+      `Q${n(ex)} ${n(ey + ry * 1.0)} ${n(ex + rx * 0.56)} ${n(ey + ry * 0.26)}`,
+      `Q${n(ex)} ${n(ey + ry * 0.66)} ${n(ex - rx * 0.56)} ${n(ey + ry * 0.26)}`,
+      'Z',
+    ].join(''),
+    fill: ec.rim,
+    opacity: 0.9,
+  });
+  // 6) 동공
+  marks.push({ d: oval(ex, ey + ry * 0.02, rx * 0.3, iry * 0.58), fill: '#140e1d' });
+
+  // 7) 윗 속눈썹 — 바깥쪽이 두껍고 끝이 뻗는다. 이 한 덩이가 눈매를 만든다.
+  marks.push({
+    d: [
+      `M${n(ex - dir * rx * 1.12)} ${n(ey - ry * 0.02)}`,
+      `C${n(ex - dir * rx * 0.96)} ${n(ey - ry * 1.08)} ${n(ex + dir * rx * 0.5)} ${n(ey - ry * 1.3)} ${n(ex + dir * rx * 1.26)} ${n(ey - ry * 0.52)}`,
+      `C${n(ex + dir * rx * 0.86)} ${n(ey - ry * 0.74)} ${n(ex + dir * rx * 0.2)} ${n(ey - ry * 0.82)} ${n(ex - dir * rx * 0.46)} ${n(ey - ry * 0.54)}`,
+      `C${n(ex - dir * rx * 0.8)} ${n(ey - ry * 0.38)} ${n(ex - dir * rx * 1.0)} ${n(ey - ry * 0.18)} ${n(ex - dir * rx * 1.12)} ${n(ey - ry * 0.02)}`,
       'Z',
     ].join(''),
     fill: pal.line,
   });
-  marks.push({ d: oval(ex - rx * 0.36, ey - ry * 0.34, rx * 0.26, ry * 0.22), fill: '#ffffff' });
-  marks.push({ d: oval(ex + rx * 0.3, ey + ry * 0.42, rx * 0.14, ry * 0.12), fill: '#ffffff', opacity: 0.75 });
+  // 8) 아랫 속눈썹 — 바깥쪽 3분의 1에만
+  strokes.push({
+    d: `M${n(ex + dir * rx * 0.3)} ${n(ey + ry * 0.92)}Q${n(ex + dir * rx * 0.9)} ${n(ey + ry * 0.84)} ${n(ex + dir * rx * 1.06)} ${n(ey + ry * 0.4)}`,
+    color: pal.line,
+    w: rx * 0.16,
+    opacity: 0.9,
+  });
+  // 9) 쌍꺼풀
+  strokes.push({
+    d: `M${n(ex - dir * rx * 0.86)} ${n(ey - ry * 0.74)}Q${n(ex)} ${n(ey - ry * 1.5)} ${n(ex + dir * rx * 1.0)} ${n(ey - ry * 0.86)}`,
+    color: pal.skin.shade,
+    w: rx * 0.1,
+    opacity: 0.5,
+  });
+
+  // 10) 하이라이트 — 큰 것 하나, 작은 것 하나. 빛 방향을 지킨다.
+  marks.push({ d: oval(ex - rx * 0.3, ey - ry * 0.42, rx * 0.3, ry * 0.26), fill: '#ffffff' });
+  marks.push({
+    d: oval(ex + rx * 0.34, ey + ry * 0.44, rx * 0.15, ry * 0.13),
+    fill: '#ffffff',
+    opacity: 0.8,
+  });
 }
 
-/** 짐승·악마의 눈 — 흰자 없이 빛나는 아몬드 */
+/** 짐승·악마의 눈 — 흰자 없이 빛나는 아몬드. 안쪽에 빛이 고여야 산 눈이다. */
 function feralEye(ex: number, ey: number, rx: number, ry: number, pal: FigurePalette, marks: Mark[]): void {
+  const shell = [
+    `M${n(ex - rx)} ${n(ey)}`,
+    `Q${n(ex)} ${n(ey - ry * 1.25)} ${n(ex + rx)} ${n(ey - ry * 0.2)}`,
+    `Q${n(ex)} ${n(ey + ry * 0.95)} ${n(ex - rx)} ${n(ey)}`,
+    'Z',
+  ].join('');
+  const ec = pal.eyeCel;
+  marks.push({ d: shell, fill: ec.base, grad: { from: ec.deep, to: pal.hot }, line: pal.line, w: 2.4 });
+  // 세로 동공
+  marks.push({ d: oval(ex + rx * 0.05, ey - ry * 0.1, rx * 0.2, ry * 0.62), fill: pal.line });
+  // 아래쪽에 고이는 빛
   marks.push({
     d: [
-      `M${n(ex - rx)} ${n(ey)}`,
-      `Q${n(ex)} ${n(ey - ry * 1.25)} ${n(ex + rx)} ${n(ey - ry * 0.2)}`,
-      `Q${n(ex)} ${n(ey + ry * 0.95)} ${n(ex - rx)} ${n(ey)}`,
+      `M${n(ex - rx * 0.6)} ${n(ey + ry * 0.2)}`,
+      `Q${n(ex)} ${n(ey + ry * 0.9)} ${n(ex + rx * 0.62)} ${n(ey + ry * 0.1)}`,
+      `Q${n(ex)} ${n(ey + ry * 0.56)} ${n(ex - rx * 0.6)} ${n(ey + ry * 0.2)}`,
       'Z',
     ].join(''),
-    fill: pal.hot,
-    line: pal.line,
-    w: 2.4,
+    fill: '#ffffff',
+    opacity: 0.4,
   });
-  marks.push({ d: oval(ex + rx * 0.05, ey - ry * 0.1, rx * 0.2, ry * 0.62), fill: pal.line });
+  marks.push({ d: oval(ex - rx * 0.4, ey - ry * 0.4, rx * 0.2, ry * 0.2), fill: '#ffffff', opacity: 0.9 });
 }
 
 export function faceMarks(
@@ -141,28 +245,52 @@ export function faceMarks(
   const ery = rx * 0.3;
 
   if (kind === 'human') {
-    eye(cx - dx, ey, erx, ery, pal, marks);
-    eye(cx + dx, ey, erx, ery, pal, marks);
+    // 볼 홍조 — 사선 빗금 세 줄. 라노벨 삽화의 상징이다.
+    for (const dir of [-1, 1]) {
+      for (let i = 0; i < 3; i += 1) {
+        strokes.push({
+          d: `M${n(cx + dir * (dx + erx * 0.72) - 4 + i * 5)} ${n(ey + ery * 1.62)}l3 -6`,
+          color: BLUSH,
+          w: 2.4,
+          opacity: 0.4,
+        });
+      }
+    }
+    eye(cx - dx, ey, erx, ery, pal, marks, strokes, -1);
+    eye(cx + dx, ey, erx, ery, pal, marks, strokes, 1);
+    // 눈썹 — 바깥으로 갈수록 가늘어진다
     for (const dir of [-1, 1]) {
       marks.push({
         d: lock(
-          pt(cx + dir * (dx + erx * 0.9), ey - ery * 1.75),
-          pt(cx + dir * (dx - erx * 0.8), ey - ery * 2.05),
-          3.2,
-          dir * 2,
+          pt(cx + dir * (dx - erx * 0.95), ey - ery * 2.0),
+          pt(cx + dir * (dx + erx * 1.15), ey - ery * 1.72),
+          4.2,
+          dir * -3,
         ),
         fill: pal.hair.shade,
       });
     }
+    // 코 — 선이 아니라 작은 그늘 하나
+    marks.push({
+      d: poly([
+        pt(cx + 2, cy + ry * 0.46),
+        pt(cx + 9, cy + ry * 0.62),
+        pt(cx + 1, cy + ry * 0.64),
+      ]),
+      fill: pal.skin.deep,
+      opacity: 0.6,
+    });
+    // 입
     strokes.push({
-      d: `M${n(cx + 4)} ${n(cy + ry * 0.58)}q-5 5 -9 5`,
-      color: pal.skin.shade,
-      w: 2.4,
+      d: `M${n(cx - 9)} ${n(cy + ry * 0.84)}q9 8 18 -1`,
+      color: pal.line,
+      w: 2.8,
     });
     strokes.push({
-      d: `M${n(cx - 8)} ${n(cy + ry * 0.84)}q8 7 16 0`,
-      color: pal.line,
-      w: 2.6,
+      d: `M${n(cx - 4)} ${n(cy + ry * 0.92)}q5 4 9 0`,
+      color: BLUSH,
+      w: 3.2,
+      opacity: 0.5,
     });
   } else if (kind === 'feral') {
     feralEye(cx - dx, ey, erx * 1.1, ery, pal, marks);
@@ -214,10 +342,17 @@ export function faceMarks(
       });
     }
   } else {
-    // 텅 빈 눈구멍에 빛만 남은 것
+    // 텅 빈 눈구멍에 빛만 남은 것 — 구멍 안쪽이 번져야 깊어 보인다
     for (const dir of [-1, 1]) {
       marks.push({ d: oval(cx + dir * dx, ey, erx, ery * 1.1), fill: pal.line });
-      marks.push({ d: oval(cx + dir * dx, ey, erx * 0.42, ery * 0.44), fill: pal.hot });
+      marks.push({
+        d: oval(cx + dir * dx, ey, erx * 0.74, ery * 0.78),
+        fill: pal.hot,
+        grad: { from: pal.eyeCel.deep, to: pal.hot },
+        opacity: 0.45,
+      });
+      marks.push({ d: oval(cx + dir * dx, ey, erx * 0.38, ery * 0.4), fill: pal.hot });
+      marks.push({ d: oval(cx + dir * dx - erx * 0.12, ey - ery * 0.12, erx * 0.16, ery * 0.16), fill: '#ffffff', opacity: 0.8 });
     }
   }
   return { marks, strokes };
@@ -251,11 +386,12 @@ function hairParts(
   rx: number,
   ry: number,
   pal: FigurePalette,
-): { back: Part[]; front: Part[]; strokes: Stroke[] } {
+): { back: Part[]; front: Part[]; strokes: Stroke[]; marks: Mark[] } {
   const back: Part[] = [];
   const front: Part[] = [];
   const strokes: Stroke[] = [];
-  if (style === 'none') return { back, front, strokes };
+  const marks: Mark[] = [];
+  if (style === 'none') return { back, front, strokes, marks };
 
   if (style === 'hood') {
     // 후드는 머리카락 대신 천이 두개골을 덮는다
@@ -287,7 +423,7 @@ function hairParts(
       cel: pal.cloth,
       w: 4.2,
     });
-    return { back, front, strokes };
+    return { back, front, strokes, marks };
   }
 
   // 1) 뒤 덩어리 — 긴머리는 어깨 아래까지
@@ -351,11 +487,74 @@ function hairParts(
     w: 2.4,
     opacity: 0.55,
   });
-  return { back, front, strokes };
+
+  // 5) 천사 고리 — 머리에 걸리는 광택 띠. 라노벨 머리카락은 이게 전부다.
+  //    한 줄로 긋지 않고 네 조각으로 끊어야 머리카락 결처럼 보인다.
+  for (let i = 0; i < 4; i += 1) {
+    const t = (i + 0.5) / 4;
+    const hx2 = cx + (t - 0.5) * rx * 1.9;
+    const hy2 = cy - ry * (0.86 - Math.abs(t - 0.5) * 0.5);
+    const w2 = rx * (0.3 - Math.abs(t - 0.5) * 0.24);
+    marks.push({
+      d: [
+        `M${n(hx2 - w2)} ${n(hy2)}`,
+        `Q${n(hx2)} ${n(hy2 - ry * 0.2)} ${n(hx2 + w2)} ${n(hy2 - ry * 0.02)}`,
+        `Q${n(hx2)} ${n(hy2 + ry * 0.14)} ${n(hx2 - w2)} ${n(hy2)}`,
+        'Z',
+      ].join(''),
+      fill: pal.hair.rim,
+      opacity: 0.55,
+    });
+  }
+  return { back, front, strokes, marks };
 }
 
-function hand(x: number, y: number, r: number): string {
-  return oval(x, y, r, r * 1.15);
+/** 가볍게 쥔 주먹 — 동그라미 하나로는 손으로 안 보인다 */
+function hand(x: number, y: number, r: number, dir: number): string {
+  return closedCurve([
+    pt(x - dir * r * 0.95, y - r * 0.55),
+    pt(x, y - r * 1.02),
+    pt(x + dir * r * 0.92, y - r * 0.4),
+    pt(x + dir * r * 1.02, y + r * 0.5),
+    pt(x + dir * r * 0.34, y + r * 1.18),
+    pt(x - dir * r * 0.6, y + r * 1.02),
+    pt(x - dir * r * 1.04, y + r * 0.28),
+  ]);
+}
+
+/** 손가락 마디와 엄지 */
+function handMarks(
+  x: number,
+  y: number,
+  r: number,
+  dir: number,
+  pal: FigurePalette,
+): { parts: Part[]; strokes: Stroke[] } {
+  return {
+    parts: [
+      {
+        d: lock(pt(x - dir * r * 0.5, y + r * 0.1), pt(x - dir * r * 1.05, y - r * 0.5), r * 0.3, dir * 6),
+        cel: pal.skin,
+        w: 2.6,
+        noRim: true,
+        lightScale: 0.5,
+      },
+    ],
+    strokes: [
+      {
+        d: `M${n(x - dir * r * 0.3)} ${n(y + r * 0.5)}q${n(dir * r * 0.7)} ${n(r * 0.2)} ${n(dir * r * 1.1)} ${n(-r * 0.1)}`,
+        color: pal.skin.deep,
+        w: 2,
+        opacity: 0.75,
+      },
+      {
+        d: `M${n(x - dir * r * 0.2)} ${n(y - r * 0.2)}q${n(dir * r * 0.6)} ${n(r * 0.18)} ${n(dir * r * 1.0)} ${n(-r * 0.02)}`,
+        color: pal.skin.deep,
+        w: 1.8,
+        opacity: 0.6,
+      },
+    ],
+  };
 }
 
 function shoe(x: number, y: number, dir: number, bulk: number): string {
@@ -459,7 +658,13 @@ export function humanFigure(o: HumanOpts): Figure {
   const hunch = o.hunch ?? 0;
   const fig = emptyFigure();
 
+  const lean = o.lean ?? 0.5;
   const sh = SHOULDER_Y + hunch * 0.5;
+  // 무기를 든 오른쪽 어깨가 올라가고 왼쪽이 내려간다
+  const shR = sh - 7 * lean;
+  const shL = sh + 5 * lean;
+  // 체중은 오른발에. 골반이 그쪽으로 밀린다.
+  const hipShift = 6 * lean;
   const sw = 86 * bulk;
   const hipY = HIP_Y * tall;
   const kneeY = KNEE_Y * tall;
@@ -473,18 +678,31 @@ export function humanFigure(o: HumanOpts): Figure {
 
   // 다리
   for (const dir of [-1, 1]) {
+    // dir>0 이 체중을 받는 다리. 반대쪽은 무릎이 안으로 접힌다.
+    const free = dir < 0 ? 1 : 0;
     fig.parts.push({
       d: tube(
         [
-          pt(CX + dir * sw * 0.42, hipY - 10),
-          pt(CX + dir * sw * 0.46, (hipY + kneeY) / 2),
-          pt(CX + dir * sw * 0.5, kneeY),
-          pt(CX + dir * sw * 0.52, ankleY),
+          pt(CX + dir * sw * 0.42 + hipShift, hipY - 10),
+          pt(CX + dir * sw * 0.46 + hipShift - free * 6 * lean, (hipY + kneeY) / 2),
+          pt(CX + dir * sw * 0.5 + free * 8 * lean, kneeY),
+          pt(CX + dir * sw * 0.52 + free * 3 * lean, ankleY),
         ],
         [29 * bulk, 23 * bulk, 18 * bulk, 12 * bulk],
       ),
       cel: pal.cloth,
       w: 4,
+    });
+    // 무릎 주름
+    fig.strokes.push({
+      d: openCurve([
+        pt(CX + dir * sw * 0.5 - 12 * bulk + free * 8 * lean, kneeY - 6),
+        pt(CX + dir * sw * 0.5 + free * 8 * lean, kneeY + 4),
+        pt(CX + dir * sw * 0.5 + 12 * bulk + free * 8 * lean, kneeY - 8),
+      ]),
+      color: pal.cloth.deep,
+      w: 2.6,
+      opacity: 0.7,
     });
     fig.parts.push({ d: shoe(CX + dir * sw * 0.52, FOOT_Y - 8, dir, bulk), cel: pal.cloth, w: 4 });
     fig.marks.push({
@@ -503,16 +721,16 @@ export function humanFigure(o: HumanOpts): Figure {
   // 몸통
   fig.parts.push({
     d: closedCurve([
-      pt(CX - sw, sh + 4),
+      pt(CX - sw, shL + 4),
       pt(CX - sw * 0.96, CHEST_Y),
-      pt(CX - sw * 0.6, WAIST_Y),
-      pt(CX - sw * 0.82, hipY),
-      pt(CX - sw * 0.64, hipY + 26),
-      pt(CX + sw * 0.64, hipY + 26),
-      pt(CX + sw * 0.82, hipY),
-      pt(CX + sw * 0.6, WAIST_Y),
+      pt(CX - sw * 0.6 + hipShift, WAIST_Y),
+      pt(CX - sw * 0.82 + hipShift, hipY),
+      pt(CX - sw * 0.64 + hipShift, hipY + 26),
+      pt(CX + sw * 0.64 + hipShift, hipY + 26),
+      pt(CX + sw * 0.82 + hipShift, hipY),
+      pt(CX + sw * 0.6 + hipShift, WAIST_Y),
       pt(CX + sw * 0.96, CHEST_Y),
-      pt(CX + sw, sh + 4),
+      pt(CX + sw, shR + 4),
       pt(CX, sh - 16),
     ]),
     cel: pal.cloth,
@@ -529,24 +747,44 @@ export function humanFigure(o: HumanOpts): Figure {
     ]),
     cel: pal.skin,
     w: 3.6,
+    lightScale: 0.5,
   });
 
   // 팔 — 왼팔은 내리고 오른팔은 무기를 든다
-  const leftHand = pt(CX - sw - 34, WAIST_Y + 76);
+  const leftHand = pt(CX - sw - 30 + 10 * lean, WAIST_Y + 74);
+  const leftElbow = pt(CX - sw - 30, CHEST_Y + 48);
   fig.parts.push({
     d: tube(
-      [pt(CX - sw * 0.9, sh + 10), pt(CX - sw - 26, CHEST_Y + 46), pt(leftHand.x, leftHand.y - 14)],
+      [pt(CX - sw * 0.9, shL + 10), leftElbow, pt(leftHand.x, leftHand.y - 14)],
       [22 * bulk, 17 * bulk, 12 * bulk],
     ),
     cel: pal.cloth,
     w: 4,
   });
-  fig.parts.push({ d: hand(leftHand.x, leftHand.y, 13 * bulk), cel: pal.skin, w: 3.4 });
+  // 팔꿈치 주름 — 짧은 선 둘
+  for (let i = 0; i < 2; i += 1) {
+    fig.strokes.push({
+      d: openCurve([
+        pt(leftElbow.x - 13 * bulk, leftElbow.y - 6 + i * 11),
+        pt(leftElbow.x - 2 * bulk, leftElbow.y + 1 + i * 11),
+        pt(leftElbow.x + 7 * bulk, leftElbow.y - 5 + i * 11),
+      ]),
+      color: pal.cloth.deep,
+      w: 2.2,
+      opacity: 0.55,
+    });
+  }
+  fig.parts.push({ d: hand(leftHand.x, leftHand.y, 13 * bulk, -1), cel: pal.skin, w: 3.4, lightScale: 0.55 });
+  {
+    const hm = handMarks(leftHand.x, leftHand.y, 13 * bulk, -1, pal);
+    fig.parts.push(...hm.parts);
+    fig.strokes.push(...hm.strokes);
+  }
 
-  const rightHand = pt(CX + sw + 34, WAIST_Y + 52);
+  const rightHand = pt(CX + sw + 34, WAIST_Y + 52 - 16 * lean);
   fig.parts.push({
     d: tube(
-      [pt(CX + sw * 0.9, sh + 10), pt(CX + sw + 30, CHEST_Y + 40), pt(rightHand.x, rightHand.y - 12)],
+      [pt(CX + sw * 0.9, shR + 10), pt(CX + sw + 30, CHEST_Y + 34), pt(rightHand.x, rightHand.y - 12)],
       [22 * bulk, 17 * bulk, 12 * bulk],
     ),
     cel: pal.cloth,
@@ -644,23 +882,79 @@ export function humanFigure(o: HumanOpts): Figure {
     });
   }
 
+  // 가슴을 가로지르는 멜빵 — 옷에 구조가 생긴다
+  fig.front.push({
+    d: poly([
+      pt(CX - sw * 0.72, shL + 26),
+      pt(CX - sw * 0.52, shL + 16),
+      pt(CX + sw * 0.5, WAIST_Y + 6),
+      pt(CX + sw * 0.3, WAIST_Y + 16),
+    ]),
+    cel: pal.trim,
+    w: 3,
+    noRim: true,
+  });
+  fig.marks.push({
+    d: poly([
+      pt(CX - sw * 0.1, CHEST_Y + 6),
+      pt(CX + sw * 0.06, CHEST_Y - 2),
+      pt(CX + sw * 0.16, CHEST_Y + 14),
+      pt(CX, CHEST_Y + 22),
+    ]),
+    fill: pal.accent,
+    line: pal.line,
+    w: 2,
+  });
+
+  // 소매 끝단
+  for (const [hx2, hy2] of [
+    [leftHand.x, leftHand.y - 22],
+    [rightHand.x, rightHand.y - 20],
+  ] as const) {
+    fig.front.push({
+      d: poly([
+        pt(hx2 - 15 * bulk, hy2 - 7),
+        pt(hx2 + 15 * bulk, hy2 - 7),
+        pt(hx2 + 14 * bulk, hy2 + 9),
+        pt(hx2 - 14 * bulk, hy2 + 9),
+      ]),
+      cel: pal.trim,
+      w: 2.8,
+      noRim: true,
+    });
+  }
+
+  // 겨드랑이에서 허리로 떨어지는 옷 주름
+  for (const dir of [-1, 1]) {
+    fig.strokes.push({
+      d: openCurve([
+        pt(CX + dir * sw * 0.74, CHEST_Y - 10),
+        pt(CX + dir * sw * 0.48, CHEST_Y + 34),
+        pt(CX + dir * sw * 0.52, WAIST_Y - 4),
+      ]),
+      color: pal.cloth.deep,
+      w: 2.4,
+      opacity: 0.6,
+    });
+  }
+
   // 허리띠
   fig.parts.push({
     d: poly([
-      pt(CX - sw * 0.68, WAIST_Y + 6),
-      pt(CX + sw * 0.68, WAIST_Y + 6),
-      pt(CX + sw * 0.72, WAIST_Y + 26),
-      pt(CX - sw * 0.72, WAIST_Y + 26),
+      pt(CX - sw * 0.68 + hipShift, WAIST_Y + 6),
+      pt(CX + sw * 0.68 + hipShift, WAIST_Y + 6),
+      pt(CX + sw * 0.72 + hipShift, WAIST_Y + 26),
+      pt(CX - sw * 0.72 + hipShift, WAIST_Y + 26),
     ]),
     cel: pal.trim,
     w: 3.4,
   });
   fig.marks.push({
     d: poly([
-      pt(CX - 11, WAIST_Y + 7),
-      pt(CX + 11, WAIST_Y + 7),
-      pt(CX + 11, WAIST_Y + 25),
-      pt(CX - 11, WAIST_Y + 25),
+      pt(CX - 11 + hipShift, WAIST_Y + 7),
+      pt(CX + 11 + hipShift, WAIST_Y + 7),
+      pt(CX + 11 + hipShift, WAIST_Y + 25),
+      pt(CX - 11 + hipShift, WAIST_Y + 25),
     ]),
     fill: pal.accent,
     line: pal.line,
@@ -668,7 +962,7 @@ export function humanFigure(o: HumanOpts): Figure {
   });
 
   // 머리
-  fig.parts.push({ d: headPath(headCx, headCy, hrx, hry), cel: pal.skin, w: 4.2 });
+  fig.parts.push({ d: headPath(headCx, headCy, hrx, hry), cel: pal.skin, w: 4.2, lightScale: 0.5 });
   for (const dir of [-1, 1]) {
     if (o.ears === 'long') {
       // 뾰족 귀는 뒤로 길게 뻗는다
@@ -709,6 +1003,7 @@ export function humanFigure(o: HumanOpts): Figure {
   fig.back.push(...h.back);
   fig.front.push(...h.front);
   fig.strokes.push(...h.strokes);
+  fig.marks.push(...h.marks);
 
   const f = faceMarks(headCx, headCy, hrx, hry, pal, o.face ?? 'human');
   fig.marks.push(...f.marks);
@@ -716,7 +1011,12 @@ export function humanFigure(o: HumanOpts): Figure {
 
   const prop = propParts(o.prop ?? 'none', rightHand.x, rightHand.y, pal);
   fig.front.push(...prop.parts);
-  fig.front.push({ d: hand(rightHand.x, rightHand.y, 13 * bulk), cel: pal.skin, w: 3.4 });
+  fig.front.push({ d: hand(rightHand.x, rightHand.y, 13 * bulk, 1), cel: pal.skin, w: 3.4, lightScale: 0.55 });
+  {
+    const hm = handMarks(rightHand.x, rightHand.y, 13 * bulk, 1, pal);
+    fig.front.push(...hm.parts);
+    fig.strokes.push(...hm.strokes);
+  }
   fig.marks.push(...prop.marks);
 
   return fig;

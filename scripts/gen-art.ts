@@ -2,7 +2,7 @@
  * 아트 생성기.
  *
  *   npx tsx scripts/gen-art.ts            # 비어 있는 키만 채운다
- *   npx tsx scripts/gen-art.ts --force    # 생성본을 전부 다시 만든다
+ *   npx tsx scripts/gen-art.ts --force    # 생성본을 전부 다시 만든다 (사람 그림은 건드리지 않음)
  *   npx tsx scripts/gen-art.ts --only monster/goblin
  *   npx tsx scripts/gen-art.ts --clean    # 생성본을 지운다
  *
@@ -201,7 +201,10 @@ function main(): void {
   let bytes = 0;
   for (const job of jobs) {
     const registered = job.key in manifest.entries;
-    if (registered && !isGenerated(manifest, job.key) && !force) {
+    // 사람이 넣은 그림은 --force 로도 덮지 않는다.
+    // 생성기가 지울 수 있는 건 자기가 만든 것뿐이다. 이 보장이 깨지면
+    // 아트 작업을 하루 날린다.
+    if (registered && !isGenerated(manifest, job.key)) {
       kept += 1;
       continue;
     }

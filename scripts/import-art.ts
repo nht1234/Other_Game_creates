@@ -1,0 +1,160 @@
+/**
+ * AI로 만든 이미지를 게임에 꽂는다.
+ *
+ *   npx tsx scripts/import-art.ts              # art-in/ 을 읽어 설치
+ *   npx tsx scripts/import-art.ts --dir ~/Downloads/gate
+ *   npx tsx scripts/import-art.ts --dry        # 무엇이 어디로 갈지만 보여준다
+ *
+ * 쓰는 법
+ *   1. `npx tsx scripts/art-report.ts --pack` 으로 docs/ART-PROMPTS.md 를 뽑는다.
+ *      키마다 프롬프트와 **저장할 파일 이름**이 적혀 있다.
+ *   2. 이미지 모델에서 그림을 만들어 그 이름 그대로 art-in/ 에 넣는다.
+ *      폴더를 그대로 살려도 되고(art-in/monster/goblin/battler.png),
+ *      납작하게 넣어도 된다(art-in/monster__goblin__battler.png).
+ *   3. 이 스크립트를 돌린다.
+ *
+ * 설치된 그림은 `credit` 이 사람 것이므로 gen-art.ts --force 로도 덮이지 않는다.
+ * 지우고 SVG로 되돌리려면 그 파일을 지우고 gen-art 를 다시 돌리면 된다.
+ */
+
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, extname, join, relative, resolve } from 'node:path';
+import type { AssetManifest } from '../src/core/art.ts';
+import { registerContent } from '../src/content/index.ts';
+import { registry } from '../src/core/registry.ts';
+
+const ROOT = process.cwd();
+const ASSETS = resolve(ROOT, 'public/assets');
+const MANIFEST_PATH = join(ASSETS, 'manifest.json');
+
+/** 이 확장자만 받는다 */
+const KIND_OF: Record<string, 'still' | 'animated'> = {
+  '.png': 'still',
+  '.jpg': 'still',
+  '.jpeg': 'still',
+  '.webp': 'still',
+  '.svg': 'still',
+  '.gif': 'animated',
+  '.webm': 'animated',
+  '.mp4': 'animated',
+};
+
+/** 사람이 넣은 그림임을 표시한다. 생성기는 이 값을 건드리지 않는다. */
+const CREDIT = 'ai image · 사람이 넣음';
+
+function argOf(flag: string): string | undefined {
+  const i = process.argv.indexOf(flag);
+  return i >= 0 ? process.argv[i + 1] : undefined;
+}
+
+/** 콘텐츠가 요구하는 모든 아트 키 */
+function artKeys(): Set<string> {
+  registerContent({ force: true });
+  const keys = new Set<string>();
+  const add = (refs: Record<string, string | undefined> | undefined): void => {
+    for (const key of Object.values(refs ?? {})) if (key) keys.add(key);
+  };
+  for (const c of registry.classes.all()) add(c.art as never);
+  for (const m of registry.monsters.all()) add(m.art as never);
+  for (const g of registry.gates.all()) add(g.art as never);
+  for (const i of registry.items.all()) add(i.art as never);
+  for (const s of registry.skills.all()) add(s.art as never);
+  return keys;
+}
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+/**
+ * 파일 경로에서 아트 키를 알아낸다.
+ * `monster/goblin/battler.png` 도, `monster__goblin__battler.png` 도,
+ * `monster-goblin-battler.png` 도 같은 키로 본다.
+ */
+function keyOf(rel: string, keys: Set<string>): string | undefined {
+  const noExt = rel.slice(0, rel.length - extname(rel).length);
+  const candidates = [
+    noExt,
+    noExt.replaceAll('__', '/'),
+    noExt.replaceAll('\\', '/'),
+    noExt.replaceAll('-', '/'),
+  ];
+  for (const c of candidates) if (keys.has(c)) return c;
+  // 마지막 수단: 파일 이름만 보고 끝이 일치하는 키를 찾는다
+  const tail = noExt.split(/[\\/]/).slice(-3).join('/');
+  for (const k of keys) if (k.endsWith(tail)) return k;
+  return undefined;
+}
+
+function main(): void {
+  const dir = resolve(ROOT, argOf('--dir') ?? 'art-in');
+  const dry = process.argv.includes('--dry');
+
+  if (!existsSync(dir)) {
+    console.log(`폴더가 없습니다: ${dir}`);
+    console.log('만들고 그 안에 그림을 넣은 뒤 다시 실행하세요.');
+    console.log('  mkdir -p art-in');
+    console.log('  npx tsx scripts/art-report.ts --pack   # 파일 이름 목록이 나옵니다');
+    return;
+  }
+
+  const keys = artKeys();
+  const manifest: AssetManifest = existsSync(MANIFEST_PATH)
+    ? (JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as AssetManifest)
+    : { version: 1, basePath: 'assets/', entries: {} };
+
+  let installed = 0;
+  const skipped: string[] = [];
+
+  for (const file of walk(dir)) {
+    const ext = extname(file).toLowerCase();
+    const kind = KIND_OF[ext];
+    if (!kind) {
+      skipped.push(`${relative(dir, file)} — 지원하지 않는 확장자`);
+      continue;
+    }
+    const rel = relative(dir, file).replaceAll('\\', '/');
+    const key = keyOf(rel, keys);
+    if (!key) {
+      skipped.push(`${rel} — 어떤 아트 키인지 알 수 없음`);
+      continue;
+    }
+
+    const src = `${key}${ext}`;
+    const dest = join(ASSETS, src);
+    if (!dry) {
+      mkdirSync(dirname(dest), { recursive: true });
+      copyFileSync(file, dest);
+      const prev = manifest.entries[key];
+      manifest.entries[key] = {
+        ...prev,
+        default: { kind, src },
+        credit: CREDIT,
+      };
+    }
+    console.log(`  ${rel}  →  ${key}  (${kind})`);
+    installed += 1;
+  }
+
+  if (!dry && installed > 0) {
+    writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
+  }
+
+  console.log('');
+  console.log(`${installed}개 설치${dry ? ' 예정 (--dry)' : ''}, ${skipped.length}개 건너뜀`);
+  for (const s of skipped) console.log(`  건너뜀: ${s}`);
+
+  const filled = [...keys].filter((k) => manifest.entries[k]?.credit === CREDIT).length;
+  console.log(`\n아트 키 ${keys.size}개 중 ${filled}개가 사람이 넣은 그림입니다.`);
+  if (filled < keys.size) {
+    console.log('나머지는 생성 SVG가 채우고 있습니다 — npx tsx scripts/art-report.ts --pack');
+  }
+  console.log('\n확인: npm run dev  /  npm test -- art');
+}
+
+main();

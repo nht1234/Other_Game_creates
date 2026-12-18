@@ -151,10 +151,16 @@ function muzzleHead(
       'Z',
     ].join(''),
     fill: pal.hot,
+    grad: { from: pal.eyeCel.deep, to: pal.hot },
     line: pal.line,
     w: 2.6,
   });
   fig.marks.push({ d: oval(ex, ey - r * 0.04, r * 0.06, r * 0.15), fill: pal.line });
+  fig.marks.push({
+    d: oval(ex - faceDir * r * 0.1, ey - r * 0.12, r * 0.06, r * 0.05),
+    fill: '#ffffff',
+    opacity: 0.9,
+  });
   fig.strokes.push({
     d: openCurve([pt(ex - r * 0.34, ey - r * 0.36), pt(ex + r * 0.1, ey - r * 0.46)]),
     color: pal.line,

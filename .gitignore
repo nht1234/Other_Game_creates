@@ -4,3 +4,6 @@ dist/
 *.local
 .DS_Store
 coverage/
+
+# AI 아트 작업 폴더 — 원본은 커밋하지 않는다
+art-in/

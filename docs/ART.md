@@ -49,6 +49,31 @@ npx tsx scripts/gen-art.ts --clean    # 생성본만 지운다
 게이트를 추가했다면 `scripts/art/scene.ts` 의 `GATE_SCENE` 에 풍경을 지정한다.
 지정하지 않아도 등급으로 기본값이 잡히지만, 어울리는 곳을 골라 주는 편이 낫다.
 
+## 0-A. AI 이미지로 갈아끼우기 (목표 화풍: 애니메이션)
+
+생성 SVG는 **게임이 돌아가게 하는 임시물**이다. 벡터 도형으로는 TV 애니메이션
+작화에 닿지 않는다. 목표는 이미지 모델로 만든 애니 그림으로 자리를 채우는 것이고,
+파이프라인은 그걸 전제로 짜여 있다.
+
+```bash
+npx tsx scripts/art-report.ts --pack   # docs/ART-PROMPTS.md 에 프롬프트 140개
+mkdir -p art-in                        # 만든 그림을 여기에 넣는다
+npx tsx scripts/import-art.ts          # 게임에 설치
+npx tsx scripts/import-art.ts --dry    # 어디로 갈지만 확인
+```
+
+- 프롬프트집에는 키마다 **저장할 파일 이름**이 적혀 있다. 그 이름 그대로
+  `art-in/` 에 넣으면 된다. 폴더를 살려도 되고(`art-in/monster/goblin/battler.png`),
+  납작하게 넣어도 된다(`art-in/monster__goblin__battler.png`).
+- **한 번에 다 만들 필요 없다.** 한 장만 넣어도 그 자리만 바뀌고, 나머지는
+  생성 SVG가 계속 채운다. 애니 그림과 SVG가 섞여 있어도 게임은 돌아간다.
+- PNG·JPG·WebP·SVG는 `still`, GIF·WebM·MP4는 `animated` 로 자동 등록된다.
+  **움직이는 그림을 넣고 싶으면 같은 자리에 GIF를 넣으면 끝이다.** 코드 수정은 없다.
+- 설치된 그림은 `credit` 이 `ai image · 사람이 넣음` 이 된다.
+  **`gen-art.ts --force` 로도 덮이지 않는다.** 생성기가 지울 수 있는 건 자기가
+  만든 것뿐이다. 되돌리려면 그 파일을 지우고 매니페스트 항목을 지운 뒤 gen-art 를 돌린다.
+- 입상(battler)은 배경이 **투명**이어야 한다. 배경이 남으면 전투 화면에 네모가 보인다.
+
 ## 1. 무엇을 만들어야 하는지 뽑기
 
 ```bash

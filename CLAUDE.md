@@ -12,7 +12,8 @@ npm run typecheck  # 타입 검사
 npm run build      # 프로덕션 빌드 (typecheck 포함)
 npx tsx scripts/gen-art.ts      # 콘텐츠의 아트를 SVG로 생성 (콘텐츠 추가 후 필수)
 npx tsx scripts/art-report.ts   # 비어 있는 아트 키 목록
-npx tsx scripts/art-report.ts --prompts   # 붙여넣을 수 있는 생성 프롬프트
+npx tsx scripts/art-report.ts --pack      # docs/ART-PROMPTS.md 에 프롬프트집 생성
+npx tsx scripts/import-art.ts   # art-in/ 의 AI 이미지를 게임에 설치
 npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이션
 ```
 
