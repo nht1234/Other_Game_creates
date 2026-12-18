@@ -4,6 +4,9 @@
  *   npx tsx scripts/import-art.ts              # art-in/ 을 읽어 설치
  *   npx tsx scripts/import-art.ts --dir ~/Downloads/gate
  *   npx tsx scripts/import-art.ts --dry        # 무엇이 어디로 갈지만 보여준다
+ *   npx tsx scripts/import-art.ts --file ~/Downloads/a.png --key class/blade/portrait
+ *                                              # 한 장만. 이름을 안 바꿔도 된다
+ *   npx tsx scripts/import-art.ts --keys       # 쓸 수 있는 아트 키 전부
  *
  * 쓰는 법
  *   1. `npx tsx scripts/art-report.ts --pack` 으로 docs/ART-PROMPTS.md 를 뽑는다.
@@ -76,7 +79,7 @@ function walk(dir: string, out: string[] = []): string[] {
  * `monster/goblin/battler.png` 도, `monster__goblin__battler.png` 도,
  * `monster-goblin-battler.png` 도 같은 키로 본다.
  */
-function keyOf(rel: string, keys: Set<string>): string | undefined {
+export function keyOf(rel: string, keys: Set<string>): string | undefined {
   const noExt = rel.slice(0, rel.length - extname(rel).length);
   const candidates = [
     noExt,
@@ -85,25 +88,70 @@ function keyOf(rel: string, keys: Set<string>): string | undefined {
     noExt.replaceAll('-', '/'),
   ];
   for (const c of candidates) if (keys.has(c)) return c;
-  // 마지막 수단: 파일 이름만 보고 끝이 일치하는 키를 찾는다
+  // 마지막 수단: 파일 이름 끝이 일치하는 키를 찾는다.
+  // 단 **하나로 좁혀질 때만** 쓴다. portrait.png 처럼 흔한 이름을 아무 키에나
+  // 꽂아버리면 엉뚱한 자리에 그림이 들어가고, 그걸 눈치채는 건 한참 뒤다.
   const tail = noExt.split(/[\\/]/).slice(-3).join('/');
-  for (const k of keys) if (k.endsWith(tail)) return k;
-  return undefined;
+  const hits = [...keys].filter((k) => k === tail || k.endsWith(`/${tail}`));
+  return hits.length === 1 ? hits[0] : undefined;
+}
+
+/** 설치할 거리 하나 */
+interface Source {
+  /** 원본 파일의 실제 경로 */
+  path: string;
+  /** 사람에게 보여줄 이름 */
+  label: string;
+  /** --key 로 직접 지정했다면 그 키 */
+  forced?: string;
 }
 
 function main(): void {
-  const dir = resolve(ROOT, argOf('--dir') ?? 'art-in');
   const dry = process.argv.includes('--dry');
+  const keys = artKeys();
 
-  if (!existsSync(dir)) {
-    console.log(`폴더가 없습니다: ${dir}`);
-    console.log('만들고 그 안에 그림을 넣은 뒤 다시 실행하세요.');
-    console.log('  mkdir -p art-in');
-    console.log('  npx tsx scripts/art-report.ts --pack   # 파일 이름 목록이 나옵니다');
+  if (process.argv.includes('--keys')) {
+    for (const k of [...keys].sort()) console.log(k);
+    console.log(`\n아트 키 ${keys.size}개. --key 에 그대로 넣으면 된다.`);
     return;
   }
 
-  const keys = artKeys();
+  const one = argOf('--file');
+  const forced = argOf('--key');
+  const sources: Source[] = [];
+
+  if (forced && !keys.has(forced)) {
+    console.log(`그런 아트 키가 없습니다: ${forced}`);
+    console.log('npx tsx scripts/import-art.ts --keys   # 쓸 수 있는 키 목록');
+    process.exitCode = 1;
+    return;
+  }
+
+  if (one) {
+    const path = resolve(ROOT, one);
+    if (!existsSync(path)) {
+      console.log(`파일이 없습니다: ${path}`);
+      process.exitCode = 1;
+      return;
+    }
+    sources.push({ path, label: one, ...(forced ? { forced } : {}) });
+  } else {
+    const dir = resolve(ROOT, argOf('--dir') ?? 'art-in');
+    if (!existsSync(dir)) {
+      console.log(`폴더가 없습니다: ${dir}`);
+      console.log('만들고 그 안에 그림을 넣은 뒤 다시 실행하세요.');
+      console.log('  mkdir -p art-in');
+      console.log('  npx tsx scripts/art-report.ts --pack   # 파일 이름 목록이 나옵니다');
+      console.log('');
+      console.log('한 장만 넣어보려면 이름을 안 바꿔도 된다:');
+      console.log('  npx tsx scripts/import-art.ts --file <그림> --key class/blade/portrait');
+      return;
+    }
+    for (const path of walk(dir)) {
+      sources.push({ path, label: relative(dir, path).replaceAll('\\', '/'), ...(forced ? { forced } : {}) });
+    }
+  }
+
   const manifest: AssetManifest = existsSync(MANIFEST_PATH)
     ? (JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as AssetManifest)
     : { version: 1, basePath: 'assets/', entries: {} };
@@ -111,17 +159,17 @@ function main(): void {
   let installed = 0;
   const skipped: string[] = [];
 
-  for (const file of walk(dir)) {
-    const ext = extname(file).toLowerCase();
+  for (const source of sources) {
+    const ext = extname(source.path).toLowerCase();
     const kind = KIND_OF[ext];
     if (!kind) {
-      skipped.push(`${relative(dir, file)} — 지원하지 않는 확장자`);
+      skipped.push(`${source.label} — 지원하지 않는 확장자`);
       continue;
     }
-    const rel = relative(dir, file).replaceAll('\\', '/');
-    const key = keyOf(rel, keys);
+    const rel = source.label;
+    const key = source.forced ?? keyOf(rel, keys);
     if (!key) {
-      skipped.push(`${rel} — 어떤 아트 키인지 알 수 없음`);
+      skipped.push(`${rel} — 어떤 아트 키인지 알 수 없음 (--key 로 지정할 수 있다)`);
       continue;
     }
 
@@ -129,7 +177,7 @@ function main(): void {
     const dest = join(ASSETS, src);
     if (!dry) {
       mkdirSync(dirname(dest), { recursive: true });
-      copyFileSync(file, dest);
+      copyFileSync(source.path, dest);
       const prev = manifest.entries[key];
       manifest.entries[key] = {
         ...prev,
@@ -157,4 +205,5 @@ function main(): void {
   console.log('\n확인: npm run dev  /  npm test -- art');
 }
 
-main();
+/** 테스트에서 import 할 때는 돌지 않아야 한다. */
+if (process.argv[1]?.endsWith('import-art.ts')) main();

@@ -60,6 +60,21 @@ npx tsx scripts/art-report.ts --pack   # docs/ART-PROMPTS.md 에 프롬프트 14
 mkdir -p art-in                        # 만든 그림을 여기에 넣는다
 npx tsx scripts/import-art.ts          # 게임에 설치
 npx tsx scripts/import-art.ts --dry    # 어디로 갈지만 확인
+npx tsx scripts/import-art.ts --keys   # 쓸 수 있는 아트 키 140개
+```
+
+**한 장만 시험해 볼 때**는 이름을 바꿀 필요도, 폴더를 만들 필요도 없다.
+받은 파일을 그대로 가리키고 자리를 지정하면 된다.
+
+```bash
+npx tsx scripts/import-art.ts --file ~/Downloads/blade.png --key class/blade/portrait
+```
+
+되돌리는 것도 두 줄이다.
+
+```bash
+rm public/assets/class/blade/portrait.png
+npx tsx scripts/gen-art.ts
 ```
 
 - 프롬프트집에는 키마다 **저장할 파일 이름**이 적혀 있다. 그 이름 그대로

@@ -14,6 +14,7 @@ import { resolve } from 'node:path';
 import type { ArtRefs, AssetManifest } from '../core/art.ts';
 import { registerContent } from '../content/index.ts';
 import { registry } from '../core/registry.ts';
+import { keyOf } from '../../scripts/import-art.ts';
 
 const ASSET_DIR = resolve(process.cwd(), 'public/assets');
 const manifest = JSON.parse(
@@ -56,5 +57,45 @@ describe('아트 매니페스트', () => {
 
   it('클래스·몬스터·게이트에 쓸 아트가 한 장이라도 있다', () => {
     expect(Object.keys(manifest.entries).length).toBeGreaterThan(100);
+  });
+});
+
+/**
+ * AI 그림을 넣을 때 파일 이름에서 아트 키를 알아내는 부분.
+ *
+ * 여기가 틀리면 그림이 **엉뚱한 자리**에 조용히 들어간다. 게임은 멀쩡히
+ * 돌아가고 에러도 없어서, 한참 뒤 화면을 보다가 알게 된다.
+ */
+describe('import-art: 파일 이름 → 아트 키', () => {
+  const keys = new Set([
+    'class/blade/portrait',
+    'class/assassin/portrait',
+    'monster/goblin/battler',
+    'monster/goblin_archer/battler',
+    'gate/mill/scene',
+  ]);
+
+  it('폴더를 살린 이름을 받는다', () => {
+    expect(keyOf('monster/goblin/battler.png', keys)).toBe('monster/goblin/battler');
+  });
+
+  it('__ 로 납작하게 만든 이름을 받는다', () => {
+    expect(keyOf('monster__goblin_archer__battler.png', keys)).toBe(
+      'monster/goblin_archer/battler',
+    );
+  });
+
+  it('하나로 좁혀지면 꼬리만 보고도 찾는다', () => {
+    expect(keyOf('mill/scene.webp', keys)).toBe('gate/mill/scene');
+  });
+
+  it('여러 키에 걸리는 이름은 찍지 않고 포기한다', () => {
+    // portrait 로 끝나는 키가 둘이다. 아무거나 고르면 암살자 자리에
+    // 검사 그림이 들어간다. 모르면 모른다고 해야 한다.
+    expect(keyOf('portrait.png', keys)).toBeUndefined();
+  });
+
+  it('없는 대상은 포기한다', () => {
+    expect(keyOf('monster/dragon/battler.png', keys)).toBeUndefined();
   });
 });
