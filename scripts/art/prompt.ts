@@ -20,15 +20,38 @@ import type { Element, Rank } from '../../src/core/types.ts';
 /** 어떤 종류의 그림인가. 붙일 스타일 지시문이 달라진다. */
 export type SubjectKind = 'character' | 'creature' | 'scene' | 'object' | 'effect';
 
-/** 모든 그림에 공통으로 붙는 지시문 */
+/**
+ * 모든 그림에 공통으로 붙는 지시문.
+ *
+ * 'cel shading' 과 'clean line art' 는 뺐다. 채택된 첫 그림이 선화 없는
+ * 회화풍이었는데 여기에 셀 지시문이 남아 있으면 프롬프트가 자기들끼리
+ * 싸운다. 모델은 그럴 때 둘 다 어설프게 섞은 것을 내놓는다.
+ */
 export const STYLE_BASE = [
   'anime key visual, modern Japanese TV anime production quality',
-  'light novel adaptation art style, 2020s digital cel animation',
-  'crisp clean line art with varying line weight',
-  'two-tone cel shading with sharp shadow edges',
+  'light novel adaptation art style',
   'strong rim light, cinematic contrast',
   'modern urban fantasy, present-day South Korea gate-hunter setting',
   'highly detailed, official artwork, masterpiece',
+].join(', ');
+
+/**
+ * 받아들인 첫 AI 그림(검사 초상)에서 뽑아낸 '우리 화풍'.
+ *
+ * 다섯 장이 한 화면에 나란히 서므로, 톤이 어긋나면 한 작품으로 안 보인다.
+ * 색상은 계열마다 달라야 하니 여기서 고정하지 않는다. 고정하는 것은
+ * **밝기와 마감**이다. 실제로 측정한 값: 주요 색이 전부 206~213° 의
+ * 푸른 계열, 채도 0.4 안팎, 평균 명도 0.28. 즉 어둡고 차분하다.
+ *
+ * 한 가지 더. 프롬프트는 'cel shading, clean line art' 를 요구했는데
+ * 돌아온 그림은 선화 없는 회화풍이었고, 그쪽이 채택됐다. 말과 결과가
+ * 다르면 결과를 따른다.
+ */
+export const SET_LOOK = [
+  'painterly digital illustration, soft airbrushed rendering with sharp accent shadows',
+  'dark low-key palette, deep shadows, average value kept low',
+  'cool night key light with warm city glow as the only accent',
+  'high contrast between the lit rim and the dark mass',
 ].join(', ');
 
 /** 사람(헌터)에게만 붙는 지시문 */
@@ -37,6 +60,7 @@ export const STYLE_CHARACTER = [
   'large expressive anime eyes with layered iris and specular highlights',
   'glossy hair with angel-ring highlight',
   'detailed costume with straps, buckles and fabric folds',
+  SET_LOOK,
 ].join(', ');
 
 /** 몬스터에게 붙는 지시문. 사람 눈·머리카락 지시문은 빼야 한다 — 슬라임에 눈동자 작화를 요구하면 사람 얼굴이 박힌다. */
@@ -44,6 +68,7 @@ export const STYLE_CREATURE = [
   'anime monster design, intimidating silhouette readable at a glance',
   'glowing eyes, detailed hide, scales or armour plating',
   'wet specular highlights on claws and teeth',
+  SET_LOOK,
 ].join(', ');
 
 /** 배경에 붙는 지시문 */
@@ -137,13 +162,13 @@ export const SLOT_SPEC: Record<ArtSlot, string> = {
 export const CLASS_SUBJECT: Record<string, string> = {
   blade:
     'young male hunter swordsman, short black hair, black tactical coat over a high collar, mana-wreathed longsword held low',
-  mage: 'young female elemental mage, long violet hair, hooded technical coat, floating runic sigils around her staff',
+  mage: 'young female elemental mage, long violet hair, hooded technical coat, floating runic sigils around her staff, violet mana glow as the accent light',
   guardian:
-    'broad-shouldered shield bearer in heavy plate, tower shield planted on the ground, calm determined face',
+    'broad-shouldered shield bearer in heavy plate, tower shield planted on the ground, calm determined face, pale steel and amber lamplight as the accent',
   assassin:
-    'lean hooded knife fighter, dark purple bodysuit, low crouch, shadow clinging to twin daggers',
+    'lean hooded knife fighter, dark purple bodysuit, low crouch, shadow clinging to twin daggers, cold magenta edge light as the accent',
   healer:
-    'gentle female support caster, long golden hair, white and gold robe, warm light gathering in cupped hands',
+    'gentle female support caster, long golden hair, white and gold robe, warm light gathering in cupped hands, warm gold glow as the accent against the dark',
 };
 
 /** 계열 기본값. MONSTER_SUBJECT 에 없는 몬스터가 생겨도 멈추지 않게. */
