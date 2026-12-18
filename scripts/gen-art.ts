@@ -23,7 +23,13 @@ import type { Element, Rank } from '../src/core/types.ts';
 import type { CreatureSpec, MonsterFamily } from './art/creature.ts';
 import { battlerSvg, portraitSvg } from './art/creature.ts';
 import { CLASS_ELEMENT } from './art/palette.ts';
-import { CLASS_SUBJECT, FAMILY_SUBJECT, promptFor } from './art/prompt.ts';
+import {
+  classSubject,
+  gateSubject,
+  monsterSubject,
+  promptFor,
+  type SubjectKind,
+} from './art/prompt.ts';
 import type { Motif } from './art/scene.ts';
 import { GATE_SCENE, sceneSvg } from './art/scene.ts';
 
@@ -84,6 +90,7 @@ function collect(): Job[] {
     refs: ArtRefs | undefined,
     make: (slot: ArtSlot) => string | null,
     subject: string,
+    kind: SubjectKind,
   ): void => {
     for (const [slot, key] of Object.entries(refs ?? {})) {
       if (!key) continue;
@@ -97,7 +104,7 @@ function collect(): Job[] {
           if (out === null) throw new Error(`${key}: ${s} 슬롯을 그릴 방법이 없습니다`);
           return out;
         },
-        prompt: promptFor(s, subject),
+        prompt: promptFor(s, subject, kind),
       });
     }
   };
@@ -116,7 +123,8 @@ function collect(): Job[] {
     add(
       cls.art,
       (slot) => (slot === 'battler' ? battlerSvg(spec) : slot === 'portrait' ? portraitSvg(spec) : null),
-      `${CLASS_SUBJECT[cls.id] ?? 'awakened hunter'}, modern-day South Korean gate hunter`,
+      classSubject(cls.id),
+      'character',
     );
   }
 
@@ -131,7 +139,8 @@ function collect(): Job[] {
     add(
       m.art,
       (slot) => (slot === 'battler' ? battlerSvg(spec) : slot === 'portrait' ? portraitSvg(spec) : null),
-      `${FAMILY_SUBJECT[m.family] ?? m.family} called "${m.name}", rank ${m.rank} dungeon monster`,
+      monsterSubject(m),
+      'creature',
     );
   }
 
@@ -143,7 +152,8 @@ function collect(): Job[] {
         slot === 'scene'
           ? sceneSvg({ id: g.id, name: g.name, rank: g.rank, motif: theme.motif, element: theme.element })
           : null,
-      `interior of a rank-${g.rank} dungeon called "${g.name}"`,
+      gateSubject({ id: g.id, rank: g.rank, motif: theme.motif, element: theme.element }),
+      'scene',
     );
   }
 

@@ -7,23 +7,82 @@
  * 지금 자리를 채우고 있는 SVG는 그때까지 게임이 돌아가게 하는 임시물이다.
  * 이미지 모델로 같은 자리를 채울 때 **화풍이 튀지 않도록** 프롬프트 문장을
  * 여기 한 군데서만 만든다. art-report 와 gen-art 가 같은 걸 쓴다.
+ *
+ * 주의: 스타일 지시문을 슬롯 구분 없이 전부 이어 붙이면 안 된다.
+ * 배경 그림에 "커다란 눈동자", "옷 주름" 을 붙이면 모델이 '사람 없는 배경'
+ * 이라는 지시를 무시하고 인물을 집어넣는다. 그래서 공통(BASE)과
+ * 인물/괴물/배경을 나눠 둔다.
  */
 
 import type { ArtSlot } from '../../src/core/art.ts';
+import type { Element, Rank } from '../../src/core/types.ts';
 
-/** 모든 그림이 한 작품에서 나온 것처럼 보이게 하는 공통 지시문 */
-export const STYLE = [
+/** 어떤 종류의 그림인가. 붙일 스타일 지시문이 달라진다. */
+export type SubjectKind = 'character' | 'creature' | 'scene' | 'object' | 'effect';
+
+/** 모든 그림에 공통으로 붙는 지시문 */
+export const STYLE_BASE = [
   'anime key visual, modern Japanese TV anime production quality',
   'light novel adaptation art style, 2020s digital cel animation',
   'crisp clean line art with varying line weight',
-  'two-tone cel shading with sharp shadow edges, soft gradient on skin',
-  'large expressive anime eyes with layered iris and highlights',
-  'glossy hair with angel-ring highlight',
-  'strong rim light from behind, cinematic contrast',
-  'detailed costume with straps, buckles and fabric folds',
-  'modern urban fantasy, present-day Seoul gate-hunter setting',
+  'two-tone cel shading with sharp shadow edges',
+  'strong rim light, cinematic contrast',
+  'modern urban fantasy, present-day South Korea gate-hunter setting',
   'highly detailed, official artwork, masterpiece',
 ].join(', ');
+
+/** 사람(헌터)에게만 붙는 지시문 */
+export const STYLE_CHARACTER = [
+  'soft gradient on skin',
+  'large expressive anime eyes with layered iris and specular highlights',
+  'glossy hair with angel-ring highlight',
+  'detailed costume with straps, buckles and fabric folds',
+].join(', ');
+
+/** 몬스터에게 붙는 지시문. 사람 눈·머리카락 지시문은 빼야 한다 — 슬라임에 눈동자 작화를 요구하면 사람 얼굴이 박힌다. */
+export const STYLE_CREATURE = [
+  'anime monster design, intimidating silhouette readable at a glance',
+  'glowing eyes, detailed hide, scales or armour plating',
+  'wet specular highlights on claws and teeth',
+].join(', ');
+
+/** 배경에 붙는 지시문 */
+export const STYLE_SCENE = [
+  'detailed anime background art, matte painting',
+  'deep perspective with distinct foreground, midground and far layers',
+  'volumetric god rays, atmospheric haze, airborne dust and particles',
+  'environmental storytelling through props, debris and wear',
+].join(', ');
+
+/** 아이템 아이콘 */
+export const STYLE_OBJECT = [
+  'anime game item icon, single object centered',
+  'clean readable silhouette, soft inner glow',
+].join(', ');
+
+/** 스킬 이펙트 */
+export const STYLE_EFFECT = [
+  'hand-drawn anime VFX frame, sakuga effect animation',
+  'bright core with sharp falloff, debris and spark particles',
+].join(', ');
+
+const STYLE_OF: Record<SubjectKind, string> = {
+  character: `${STYLE_CHARACTER}, ${STYLE_BASE}`,
+  creature: `${STYLE_CREATURE}, ${STYLE_BASE}`,
+  scene: `${STYLE_SCENE}, ${STYLE_BASE}`,
+  object: `${STYLE_OBJECT}, ${STYLE_BASE}`,
+  effect: `${STYLE_EFFECT}, ${STYLE_BASE}`,
+};
+
+/** 프롬프트집 머리말에 그대로 싣는다. */
+export const STYLE_BLOCKS: { kind: SubjectKind; label: string; text: string }[] = [
+  { kind: 'character', label: '인물(헌터) — portrait · battler', text: STYLE_OF.character },
+  { kind: 'creature', label: '몬스터 — portrait · battler', text: STYLE_OF.creature },
+  { kind: 'scene', label: '배경 — scene', text: STYLE_OF.scene },
+];
+
+/** 하위 호환: 예전에 STYLE 하나만 쓰던 자리 */
+export const STYLE = STYLE_BASE;
 
 /** 이미지 모델에 같이 넣는 금지어 */
 export const NEGATIVE = [
@@ -34,6 +93,7 @@ export const NEGATIVE = [
   'rough sketch',
   'flat vector',
   'text',
+  'letters',
   'watermark',
   'signature',
   'extra limbs',
@@ -43,6 +103,17 @@ export const NEGATIVE = [
   'lowres',
 ].join(', ');
 
+/** 배경에는 사람이 들어가면 안 된다. 금지어를 더 건다. */
+export const NEGATIVE_SCENE = [
+  NEGATIVE,
+  'person',
+  'people',
+  'character',
+  'human figure',
+  'silhouette of a person',
+  'portrait',
+].join(', ');
+
 export const SLOT_PROMPT: Record<ArtSlot, string> = {
   portrait:
     'bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background',
@@ -50,9 +121,9 @@ export const SLOT_PROMPT: Record<ArtSlot, string> = {
     'full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow',
   icon: 'single game item icon, centered object, clean silhouette, plain dark background',
   scene:
-    'wide anime background painting, no characters, layered depth, atmospheric light shafts, painted sky',
+    'wide establishing shot of the location, empty of people, eye-level camera',
   effect:
-    'anime VFX sprite on fully transparent background, hand-drawn effect animation frame, bright core with sharp falloff',
+    'single VFX sprite on fully transparent background, no background elements',
 };
 
 export const SLOT_SPEC: Record<ArtSlot, string> = {
@@ -75,17 +146,175 @@ export const CLASS_SUBJECT: Record<string, string> = {
     'gentle female support caster, long golden hair, white and gold robe, warm light gathering in cupped hands',
 };
 
+/** 계열 기본값. MONSTER_SUBJECT 에 없는 몬스터가 생겨도 멈추지 않게. */
 export const FAMILY_SUBJECT: Record<string, string> = {
-  humanoid: 'feral humanoid monster with pointed ears',
+  humanoid: 'feral humanoid monster with pointed ears and crude weapons',
   beast: 'four-legged predatory beast with glowing eyes',
-  undead: 'undead revenant wrapped in tattered cloth',
-  demon: 'horned winged demon',
+  undead: 'undead revenant wrapped in tattered grave cloth',
+  demon: 'horned winged demon with burning eyes',
   golem: 'towering stone-and-metal construct with a glowing core',
   insect: 'giant chitinous insectoid monster',
-  spirit: 'floating formless mana spirit, translucent',
+  spirit: 'floating translucent mana spirit',
   dragon: 'scaled draconic monster with membrane wings',
 };
 
-export function promptFor(slot: ArtSlot, subject: string): string {
-  return `${subject}, ${SLOT_PROMPT[slot]}, ${STYLE}`;
+/**
+ * 몬스터별 소재.
+ *
+ * 계열 문장만 쓰면 고블린 · 고블린 궁수 · 고블린 두목이 **똑같은 프롬프트**가
+ * 되어 같은 그림 세 장이 나온다. 그래서 52마리를 따로 적는다.
+ */
+export const MONSTER_SUBJECT: Record<string, string> = {
+  // F
+  slime_blob: 'translucent gelatinous slime blob, jiggling dome body, swallowed debris floating inside, two simple glowing eye dots',
+  stray_hound: 'mangy feral stray dog, matted grey fur, ribs showing, bared yellow teeth, faint mana glow in its eyes',
+  moss_crawler: 'fat moss-covered grub the size of a dog, damp green carapace, mandibles, segmented body',
+  dust_wisp: 'small floating dust spirit, swirling grey motes around a dim core, trailing wisps',
+  scrap_puppet: 'crude puppet assembled from scrap metal and junk, mismatched limbs, single flickering lamp eye',
+  alley_king: 'oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king',
+  sludge_mother: 'bloated dark sludge creature, dripping viscous body, smaller slimes budding off its mass',
+  // E
+  goblin: 'small green goblin, pointed ears, loincloth and scavenged leather, rusty cleaver, cunning sneer',
+  goblin_archer: 'lean green goblin archer, crude shortbow drawn, quiver of bone-tipped arrows, squinting aim',
+  cave_rat: 'enormous cave rat, wet grey fur, long naked tail, chisel incisors, red eyes',
+  goblin_chief: 'hulking goblin chieftain, scarred green skin, bone trophies and stolen pauldron, massive cleaver, roaring',
+  kobold: 'small reptilian kobold, russet scales, snout and horns, mining pick, hunched posture',
+  grave_moth: 'giant graveyard moth, dusty grey wings with eyespot markings, feathered antennae, fur-covered thorax',
+  bog_hand: 'drowned undead arm and torso rising out of black swamp water, waterlogged grey flesh, grasping hand',
+  kobold_shaman: 'kobold shaman in bone fetishes and hide robe, raised totem staff, sickly green mana flame',
+  tunnel_horror: 'eyeless subway tunnel predator, pale stretched hide, oversized jaws, long clawed forelimbs',
+  // D
+  ghoul: 'gaunt undead ghoul, grey rotting flesh, distended jaw, elongated grasping fingers, hunched sprint',
+  sewer_slime: 'acidic sewer slime, dark green corrosive body, bubbling surface, dissolving metal scraps inside',
+  dire_wolf: 'enormous dire wolf, thick black fur with frost on its ruff, lowered head, glowing pale eyes, snarling',
+  cave_spider: 'giant cave spider, eight segmented legs, dark chitin with pale markings, cluster of black eyes, dripping fangs',
+  bone_priest: 'skeletal undead priest in rotted vestments, exposed skull, floating censer, cold blue soul flame',
+  rot_knight: 'decayed undead knight in rusted pitted plate, visor half torn away, notched greatsword, rot seeping from the joints',
+  lizardman: 'muscular lizardman warrior, emerald scales, crested head, bone-and-hide armour, spear and buckler',
+  harpy: 'harpy with a woman\u2019s torso and great feathered wings for arms, taloned feet, wind-torn plumage, shrieking',
+  spider_matron: 'bloated spider matron, massive egg-swollen abdomen, pale banded legs, silk sacs hanging behind her',
+  mill_devourer: 'animated mill machinery turned devourer, grinding millstone maw, belts and gears, flour dust pouring out',
+  // C
+  imp: 'small red demon imp, bat wings, barbed tail, wicked grin, flicking a cinder between its claws',
+  stone_golem: 'statue golem of weathered temple stone, moss in its seams, blunt fists, glowing rune in its chest',
+  hex_witch: 'hexing witch in black layered robes, wide brimmed hat, hovering cursed dolls, violet sigils around her hands',
+  abyss_hound: 'abyssal hound, void-black hide, two heads of shadow, purple fire bleeding from its jaws and eyes',
+  rift_warden: 'rift warden demon, armoured insectile limbs, floating fracture-glass shards, a vertical tear of light behind it',
+  gargoyle: 'stone gargoyle, folded granite wings, hooked beak and horns, perched and mid-wake, cracks leaking light',
+  frost_revenant: 'frost revenant, ice-crusted corpse in frozen armour, pale blue mist pouring off it, icicle claws',
+  ash_sovereign: 'ash sovereign demon, charcoal skin cracked with molten orange, drifting ash, crown of burnt horns',
+  choir_abomination: 'choir abomination, a mass of fused corpses in cathedral robes, too many singing mouths, no eyes',
+  // B
+  drake: 'young drake, broad scaled body, short horns, folded membrane wings, smoke curling from its nostrils',
+  flame_tyrant: 'flame tyrant dragon, magma glowing between black scales, flame roiling in its open jaws, wings spread',
+  wyvern: 'wyvern, two legs and vast membrane wings, whip tail with a venom barb, hooked wing claws, diving posture',
+  iron_colossus: 'colossal iron construct, riveted plate body, furnace-glow core, piston limbs, one arm a siege hammer',
+  storm_wyrm: 'serpentine storm dragon, long coiling body, lightning arcing along its spines, storm clouds in its wake',
+  abyss_gatekeeper: 'abyss gatekeeper demon, towering armoured figure with a sealed faceplate, chained greatsword, void seeping from its back',
+  // A
+  void_stalker: 'void stalker demon, elongated black figure, no face, arms too long, reality smearing around its edges',
+  seraph_husk: 'hollow seraph husk, empty gilded armour held together by light, six ragged wings of feathers and glass, halo cracked',
+  titan_shard: 'fragment of a fallen titan, enormous broken stone limb reassembled by glowing mana, runes along the fracture lines',
+  blood_knight: 'blood knight, crimson-stained plate armour, blood flowing like liquid along the blade, red mist at its feet',
+  fallen_king: 'fallen undead king on his feet, tattered royal mantle over mummified armour, cracked crown, cold authority',
+  void_warden: 'void warden, immense sentinel of layered dark plate, many burning eyes in the gaps, gravity bending around it',
+  // S
+  calamity_wraith: 'calamity wraith, colossal spectral shroud, hollow screaming face, storm of torn cloth and spirits',
+  dread_archon: 'dread archon, supreme demon general in baroque black armour, enormous spread wings, halo of burning sigils',
+  elder_drake: 'elder dragon, ancient scarred scales, broken horn, vast wings, eyes like furnaces, mountain-scale presence',
+  gate_sovereign: 'gate sovereign, the master of the gates, regal demonic figure, a tear in the world as a throne behind it',
+  world_ender: 'world ender, incomprehensible rift entity, folding geometry, light bleeding from the seams of reality',
+};
+
+/** 배경 모티프 기본값 */
+export const MOTIF_SCENE: Record<string, string> = {
+  city: 'back-alley urban canyon, concrete and signage, tangled wiring',
+  forest: 'dense overgrown woodland, tall trunks, shafts of light through the canopy',
+  water: 'flooded channel, standing water, dripping concrete',
+  industrial: 'abandoned industrial interior, gantries, rusted machinery',
+  ruin: 'collapsed stone architecture, broken columns, scattered rubble',
+  ice: 'frozen cavern, blue ice walls, frost haze',
+  cave: 'natural rock cavern, stalactites, narrow passages',
+  void: 'impossible void space, floating fragments, no horizon',
+};
+
+/** 속성이 배경의 색·공기를 정한다. */
+export const ELEMENT_MOOD: Record<Element, string> = {
+  physical: 'neutral daylight, dust in the air',
+  fire: 'ember light, heat shimmer, drifting cinders',
+  ice: 'cold blue light, frost and freezing mist',
+  lightning: 'storm light, arcing electricity, charged air',
+  earth: 'warm green and ochre light, moss and soil',
+  shadow: 'deep violet darkness, creeping shadow, low key lighting',
+  holy: 'pale gold light, drifting motes, cathedral radiance',
+  poison: 'sickly green haze, dripping corrosion, miasma',
+};
+
+/** 게이트별 장소 묘사. 같은 모티프여도 장소가 달라야 배너가 구분된다. */
+export const GATE_SUBJECT: Record<string, string> = {
+  gate_alley: 'a narrow commercial back alley behind shuttered shops, air-conditioner units and stacked crates, a small shimmering rift between the walls',
+  gate_park: 'a neighbourhood playground at dusk, swings and a sandpit split open by a glowing crack in the ground, apartment blocks behind the treeline',
+  gate_depot: 'the interior of a condemned materials warehouse, stacked pallets and dead machinery, a rift glowing between the shelving',
+  gate_canal: 'the lower level of a storm drain canal, standing water and slime on the concrete, pale light from a grate overhead',
+  gate_schoolyard: 'the dirt field of an abandoned elementary school, rusted goalposts and a faded running track, a rift above the centre circle',
+  gate_training: 'a managed low-risk training gate in light woodland, association marker posts and tape between the trees, a calm stable rift',
+  gate_quarry: 'an abandoned stone quarry, terraced rock faces and spoil heaps, crude tunnel mouths dug into the walls',
+  gate_shrine: 'a collapsed mountain shrine, toppled stone lanterns and a rotted wooden gate, moths in the lantern light',
+  gate_marsh: 'a fog-blind marsh, black water between reed banks, dead trees, visibility only a few metres',
+  gate_tunnel: 'a decommissioned subway tunnel, dead rails and hanging cables, the tunnel mouth swallowed by darkness',
+  gate_sewer: 'the old city sewer mains, vaulted brick tunnels, acidic green sludge on the channel floor',
+  gate_forest: 'a sealed forest basin, enormous old-growth trunks and warded rope, territory markers torn down',
+  gate_catacomb: 'an underground ossuary exposed by excavation, stacked bone niches, the whole ceiling sheeted in webbing',
+  gate_cliff: 'a sea cliff gate, wind-torn rock face above crashing surf, updrafts and wheeling feathers',
+  gate_mill: 'a flour mill abandoned for thirty years, every belt and millstone running with no power, flour dust in the light',
+  gate_rift: 'a sealed third-district industrial estate, cracked tarmac between dead factories, a large unstable rift overhead',
+  gate_foundry: 'a decommissioned blast furnace hall, molten glow from the crucible, heat warping the gantries',
+  gate_cathedral: 'the nave of a derelict cathedral at night, broken rose window, candles still burning, choir stalls',
+  gate_glacier: 'a frozen rift interior at minus sixty, blue ice walls and frozen figures still standing where they died',
+  gate_nest: 'a deep dragon nest cavern, enormous claw-scored stone, cracked eggshells, magma veins in the floor',
+  gate_citadel: 'the wreck of a flying fortress three hundred metres up, broken stone battlements adrift in open sky, clouds below',
+  gate_abyssgate: 'the mouth of the abyss, an immense doorway of black stone, the measured readings still climbing, nothing visible beyond',
+  gate_throne: 'the throne hall of a dead kingdom inside the gate, vast ruined court, a crowned figure still seated at the far end',
+  gate_void: 'a corridor of the void, floating fragments of architecture, no floor and no horizon, time reading differently at each step',
+  gate_apex: 'the apex gate, a colossal rift standing over a two-kilometre exclusion zone, unapproved and untouched',
+  gate_calamity: 'a calamity rift that will not close, the tear visibly widening, the landscape pulling into it',
+};
+
+/** 헌터 직업 소재 */
+export function classSubject(id: string): string {
+  const base = CLASS_SUBJECT[id] ?? 'awakened hunter';
+  return `${base}, modern-day South Korean gate hunter`;
+}
+
+/**
+ * 몬스터 소재.
+ *
+ * 한국어 이름은 프롬프트에 넣지 않는다. 금지어에 `text` 가 들어가 있는데
+ * 프롬프트로 한글 이름을 주면 모델이 간판·글자를 그려 넣으려 든다.
+ * 이름은 프롬프트집의 '대상' 줄에만 남긴다.
+ */
+export function monsterSubject(m: { id: string; family: string; rank: Rank }): string {
+  const base = MONSTER_SUBJECT[m.id] ?? FAMILY_SUBJECT[m.family] ?? m.family;
+  return `${base}, rank-${m.rank} dungeon monster`;
+}
+
+/** 게이트 배경 소재 */
+export function gateSubject(g: {
+  id: string;
+  rank: Rank;
+  motif?: string;
+  element?: Element;
+}): string {
+  const place = GATE_SUBJECT[g.id] ?? MOTIF_SCENE[g.motif ?? 'cave'] ?? 'a dungeon interior';
+  const mood = ELEMENT_MOOD[g.element ?? 'physical'];
+  return `${place}, rank-${g.rank} gate interior, ${mood}`;
+}
+
+export function promptFor(slot: ArtSlot, subject: string, kind: SubjectKind = 'character'): string {
+  return `${subject}, ${SLOT_PROMPT[slot]}, ${STYLE_OF[kind]}`;
+}
+
+/** 슬롯에 맞는 금지어 */
+export function negativeFor(kind: SubjectKind): string {
+  return kind === 'scene' ? NEGATIVE_SCENE : NEGATIVE;
 }

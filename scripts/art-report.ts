@@ -17,13 +17,18 @@ import type { AssetManifest, ArtRefs, ArtSlot } from '../src/core/art.ts';
 import { registerContent } from '../src/content/index.ts';
 import { registry } from '../src/core/registry.ts';
 import {
-  CLASS_SUBJECT,
-  FAMILY_SUBJECT,
   NEGATIVE,
+  NEGATIVE_SCENE,
   SLOT_SPEC,
-  STYLE,
+  STYLE_BASE,
+  STYLE_BLOCKS,
+  classSubject,
+  gateSubject,
+  monsterSubject,
   promptFor,
+  type SubjectKind,
 } from './art/prompt.ts';
+import { GATE_SCENE } from './art/scene.ts';
 
 const MANIFEST_PATH = resolve(process.cwd(), 'public/assets/manifest.json');
 
@@ -36,6 +41,8 @@ interface Needed {
   hint: string;
   /** 영어 프롬프트용 소재 */
   subject?: string;
+  /** 인물이냐 괴물이냐 배경이냐 — 붙는 스타일 지시문이 다르다 */
+  kind: SubjectKind;
 }
 
 function collect(): Needed[] {
@@ -47,10 +54,11 @@ function collect(): Needed[] {
     owner: string,
     label: string,
     hint: string,
+    kind: SubjectKind,
     subject?: string,
   ) => {
     for (const [slot, key] of Object.entries(refs ?? {})) {
-      if (key) out.push({ key, slot: slot as ArtSlot, owner, label, hint, subject });
+      if (key) out.push({ key, slot: slot as ArtSlot, owner, label, hint, kind, subject });
     }
   };
 
@@ -60,7 +68,8 @@ function collect(): Needed[] {
       `class:${cls.id}`,
       cls.name,
       `${cls.name} — ${cls.tagline}`,
-      `${CLASS_SUBJECT[cls.id] ?? 'awakened hunter'}, modern-day South Korean gate hunter`,
+      'character',
+      classSubject(cls.id),
     );
   }
   for (const m of registry.monsters.all()) {
@@ -69,7 +78,8 @@ function collect(): Needed[] {
       `monster:${m.id}`,
       m.name,
       `${m.rank}급 ${m.family} "${m.name}" — ${m.description}`,
-      `${FAMILY_SUBJECT[m.family] ?? m.family} called "${m.name}", rank ${m.rank} dungeon monster`,
+      'creature',
+      monsterSubject(m),
     );
   }
   for (const g of registry.gates.all()) {
@@ -78,7 +88,8 @@ function collect(): Needed[] {
       `gate:${g.id}`,
       g.name,
       `${g.rank}급 게이트 "${g.name}" — ${g.description}`,
-      `interior of a rank-${g.rank} dungeon called "${g.name}"`,
+      'scene',
+      gateSubject({ id: g.id, rank: g.rank, ...GATE_SCENE[g.id] }),
     );
   }
   for (const item of registry.items.all()) {
@@ -87,6 +98,7 @@ function collect(): Needed[] {
       `item:${item.id}`,
       item.name,
       `${item.name} — ${item.description}`,
+      'object',
       `game inventory item: ${item.name}`,
     );
   }
@@ -96,7 +108,8 @@ function collect(): Needed[] {
       `skill:${skill.id}`,
       skill.name,
       `${skill.name} — ${skill.description}`,
-      `${skill.element} element combat effect: ${skill.name}`,
+      'effect',
+      `${skill.element} element combat effect`,
     );
   }
   return out;
@@ -135,14 +148,38 @@ function writePack(needed: Needed[]): void {
   lines.push('');
   lines.push('## 공통 스타일 (모든 프롬프트에 이미 붙어 있다)');
   lines.push('');
+  lines.push('아래 프롬프트에는 **이미 붙어 있다.** 따로 넣을 필요 없다.');
+  lines.push('화풍을 손보고 싶으면 `scripts/art/prompt.ts` 한 군데만 고치고');
+  lines.push('`npx tsx scripts/art-report.ts --pack` 을 다시 돌리면 140개가 같이 바뀐다.');
+  lines.push('');
+  lines.push('모든 그림의 바탕:');
+  lines.push('');
   lines.push('```');
-  lines.push(STYLE);
+  lines.push(STYLE_BASE);
   lines.push('```');
   lines.push('');
+  lines.push('여기에 종류별로 더 붙는다:');
+  lines.push('');
+  for (const b of STYLE_BLOCKS) {
+    lines.push(`**${b.label}**`);
+    lines.push('');
+    lines.push('```');
+    lines.push(b.text);
+    lines.push('```');
+    lines.push('');
+  }
   lines.push('## 네거티브 프롬프트 (모델이 받는다면 같이 넣을 것)');
+  lines.push('');
+  lines.push('인물 · 몬스터 · 아이템 · 이펙트:');
   lines.push('');
   lines.push('```');
   lines.push(NEGATIVE);
+  lines.push('```');
+  lines.push('');
+  lines.push('배경(scene)은 사람이 들어가면 못 쓴다. 금지어를 더 건다:');
+  lines.push('');
+  lines.push('```');
+  lines.push(NEGATIVE_SCENE);
   lines.push('```');
   lines.push('');
   lines.push('## 화풍을 맞추는 요령');
@@ -153,6 +190,9 @@ function writePack(needed: Needed[]): void {
   lines.push('- 입상(battler)은 **배경을 투명**으로 뽑아야 한다. 투명이 안 되면');
   lines.push('  단색 배경으로 뽑고 지운다. 배경이 남으면 전투 화면에 네모가 보인다.');
   lines.push('- 배경(scene)에는 **사람을 넣지 않는다.** 게이트 카드 배너로 쓰인다.');
+  lines.push('- 프롬프트에 한국어 이름은 일부러 빼 두었다. 금지어에 `text` 가');
+  lines.push('  들어가 있는데 한글 이름을 같이 주면 모델이 간판·글자를 그려 넣으려 든다.');
+  lines.push('  이름은 각 항목의 \'대상\' 줄에만 적어 두었으니 사람이 보고 고르면 된다.');
   lines.push('- 움직이는 그림을 원하면 같은 자리에 GIF를 넣으면 된다. 코드 수정은');
   lines.push('  필요 없다 — 매니페스트가 알아서 `animated` 로 잡는다.');
   lines.push('');
@@ -166,6 +206,11 @@ function writePack(needed: Needed[]): void {
   for (const [slot, list] of bySlot) {
     lines.push(`## ${slot} — ${SLOT_SPEC[slot]} (${list.length}장)`);
     lines.push('');
+    if (slot === 'scene') {
+      lines.push('> 이 절은 **배경 전용 네거티브**를 쓴다. 사람이 한 명이라도');
+      lines.push('> 들어가면 게이트 카드 배너로 못 쓴다.');
+      lines.push('');
+    }
     for (const n of list) {
       lines.push(`### ${n.label}`);
       lines.push('');
@@ -173,7 +218,7 @@ function writePack(needed: Needed[]): void {
       lines.push(`- 대상: ${n.hint}`);
       lines.push('');
       lines.push('```');
-      lines.push(promptFor(slot, n.subject ?? n.label));
+      lines.push(promptFor(slot, n.subject ?? n.label, n.kind));
       lines.push('```');
       lines.push('');
     }
@@ -211,7 +256,7 @@ function main(): void {
       console.log(`## ${slot} — ${SLOT_SPEC[slot]}`);
       for (const n of list) {
         console.log(`\n[${n.key}]`);
-        console.log(promptFor(slot, n.subject ?? n.label));
+        console.log(promptFor(slot, n.subject ?? n.label, n.kind));
       }
       console.log('');
     }
@@ -236,7 +281,7 @@ function main(): void {
     for (const n of missing) {
       manifest.entries[n.key] = {
         default: { kind: 'still', src: `${n.key}.png` },
-        prompt: promptFor(n.slot, n.subject ?? n.label),
+        prompt: promptFor(n.slot, n.subject ?? n.label, n.kind),
       };
     }
     writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
