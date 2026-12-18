@@ -1109,10 +1109,10 @@
     "class/blade/portrait": {
       "default": {
         "kind": "still",
-        "src": "class/blade/portrait.svg"
+        "src": "class/blade/portrait.png"
       },
       "prompt": "young male hunter swordsman, short black hair, black tactical coat over a high collar, mana-wreathed longsword held low, modern-day South Korean gate hunter, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, 2020s digital cel animation, crisp clean line art with varying line weight, two-tone cel shading with sharp shadow edges, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/goblin/battler": {
       "default": {
