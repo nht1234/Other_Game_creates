@@ -7,6 +7,7 @@
  *   npx tsx scripts/art-report.ts --stub       # 비어 있는 키를 매니페스트에 틀만 추가
  *   npx tsx scripts/art-report.ts --pack       # docs/ART-PROMPTS.md 에 전체 프롬프트집 생성
  *   npx tsx scripts/art-report.ts --gpt        # docs/ART-PROMPTS-GPT.md (GPT 에 붙여넣는 문장형)
+ *   npx tsx scripts/art-report.ts --gemini     # docs/ART-PROMPTS-GEMINI.md (제미나이용 서술형)
  *   npx tsx scripts/art-report.ts --gpt --only goblin,stray_hound --out docs/X.md
  *                                              # 몇 개만 따로 — 한 묶음씩 뽑을 때
  *
@@ -31,6 +32,7 @@ import {
   gptPromptFor,
   monsterSubject,
   buildOf,
+  geminiPromptFor,
   promptFor,
   type SubjectKind,
 } from './art/prompt.ts';
@@ -292,6 +294,63 @@ function writeGptPack(needed: Needed[], out = 'docs/ART-PROMPTS-GPT.md'): void {
 }
 
 /**
+ * 제미나이용 팩.
+ *
+ * GPT 팩과 안내문이 다르다. 투명 배경을 받을 수 없어서 순검정 단색을
+ * 달라고 하므로, 받은 뒤 배경을 벗겨야 한다는 걸 파일 머리에 적어 둔다.
+ */
+function writeGeminiPack(needed: Needed[], out = 'docs/ART-PROMPTS-GEMINI.md'): void {
+  const path = resolve(process.cwd(), out);
+  const lines: string[] = [];
+  lines.push('# 아트 프롬프트집 — 제미나이용');
+  lines.push('');
+  lines.push(`\`${['npx tsx scripts/art-report.ts', ...process.argv.slice(2)].join(' ')}\` 이 만든 파일이다. 직접 고치지 말 것.`);
+  lines.push('');
+  lines.push('`ART-PROMPTS-GPT.md` 와 대상은 같고, **제미나이(Nano Banana)에 맞게** 다시 썼다.');
+  lines.push('구글 문서가 권하는 방식이 GPT 와 세 가지 다르다.');
+  lines.push('');
+  lines.push('- 태그 나열 대신 **서술형 문단**. 흩어진 단어보다 이어 쓴 쪽이 낫다고 못박아 두었다.');
+  lines.push('- 금지어 목록 대신 **원하는 것**을 적는다. "글자 금지"가 아니라 "화면에 든 건 그림뿐"으로 쓴다.');
+  lines.push('- 화면비를 말로 받는다. 첫 문장에 들어 있다.');
+  lines.push('');
+  lines.push('**투명 배경은 요구하지 않았다.** 알파를 직접 내주는 건 API 의 `background: TRANSPARENT` 뿐이고,');
+  lines.push('채팅창에는 그 값을 넣을 자리가 없다. 그래서 입상은 **순검정 단색** 배경을 달라고 한다.');
+  lines.push('받은 뒤 `rembg` 로 벗겨 내면 된다 — 단색이 체커무늬보다 훨씬 깨끗하게 떨어진다.');
+  lines.push('자세한 건 `docs/ART.md` 의 "입상(battler)은 배경이 없어야 한다" 절에 있다.');
+  lines.push('');
+  lines.push('받은 그림은 이름을 바꿀 필요 없다. 자리만 지정하면 된다.');
+  lines.push('');
+  lines.push('```bash');
+  lines.push('npx tsx scripts/import-art.ts --file <받은 그림> --key <아트 키>');
+  lines.push('```');
+  lines.push('');
+
+  const bySlot = new Map<ArtSlot, Needed[]>();
+  for (const n of needed) {
+    const list = bySlot.get(n.slot) ?? [];
+    list.push(n);
+    bySlot.set(n.slot, list);
+  }
+  for (const [slot, list] of bySlot) {
+    lines.push(`## ${slot} — ${SLOT_SPEC[slot]} (${list.length}장)`);
+    lines.push('');
+    for (const n of list) {
+      lines.push(`### ${n.label}`);
+      lines.push('');
+      lines.push(`- 아트 키: \`${n.key}\``);
+      lines.push(`- 대상: ${n.hint}`);
+      lines.push('');
+      lines.push('```');
+      lines.push(geminiPromptFor(slot, n.subject ?? n.label, n.kind, n.build));
+      lines.push('```');
+      lines.push('');
+    }
+  }
+  writeFileSync(path, `${lines.join('\n')}\n`);
+  console.log(`제미나이용 프롬프트 ${needed.length}개를 ${path} 에 적었습니다.`);
+}
+
+/**
  * `--only a,b,c` — 아트 키에 들어 있는 id 로 걸러낸다.
  * 한 번에 140장을 뽑을 일은 없다. 보통 "초반 몬스터 열 마리"처럼
  * 묶음으로 작업하므로, 그 묶음만 따로 뽑을 수 있어야 한다.
@@ -337,6 +396,11 @@ function main(): void {
 
   if (process.argv.includes('--gpt')) {
     writeGptPack(needed, outPath('docs/ART-PROMPTS-GPT.md'));
+    return;
+  }
+
+  if (process.argv.includes('--gemini')) {
+    writeGeminiPack(needed, outPath('docs/ART-PROMPTS-GEMINI.md'));
     return;
   }
 

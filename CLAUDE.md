@@ -14,6 +14,7 @@ npx tsx scripts/gen-art.ts      # 콘텐츠의 아트를 SVG로 생성 (콘텐�
 npx tsx scripts/art-report.ts   # 비어 있는 아트 키 목록
 npx tsx scripts/art-report.ts --pack      # docs/ART-PROMPTS.md 에 프롬프트집 생성
 npx tsx scripts/art-report.ts --gpt       # docs/ART-PROMPTS-GPT.md (GPT용 문장형)
+npx tsx scripts/art-report.ts --gemini    # docs/ART-PROMPTS-GEMINI.md (제미나이용 서술형)
 npx tsx scripts/art-report.ts --gpt --only goblin,stray_hound --out docs/X.md   # 묶음만
 npx tsx scripts/import-art.ts   # art-in/ 의 AI 이미지를 게임에 설치
 npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이션

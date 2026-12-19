@@ -292,7 +292,7 @@ export const MONSTER_SUBJECT: Record<string, string> = {
   bone_priest: 'skeletal undead priest in rotted vestments, exposed skull, floating censer, cold blue soul flame',
   rot_knight: 'decayed undead knight in rusted pitted plate, visor half torn away, notched greatsword, rot seeping from the joints',
   lizardman: 'muscular lizardman warrior, emerald scales, crested head, bone-and-hide armour, spear and buckler',
-  harpy: 'harpy with a woman\u2019s torso and great feathered wings for arms, taloned feet, wind-torn plumage, shrieking',
+  harpy: 'harpy with a woman’s torso and great feathered wings for arms, taloned feet, wind-torn plumage, shrieking',
   spider_matron: 'bloated spider matron, massive egg-swollen abdomen, pale banded legs, silk sacs hanging behind her',
   mill_devourer: 'animated mill machinery turned devourer, grinding millstone maw, belts and gears, flour dust pouring out',
   // C
@@ -553,4 +553,176 @@ export function gptPromptFor(
     '',
     kind === 'scene' ? GPT_AVOID_SCENE : GPT_AVOID,
   ].join('\n');
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// 제미나이(Gemini / Nano Banana)용 프롬프트
+//
+// 구글 문서가 권하는 방식이 GPT 와 다르다. 세 가지다.
+//
+//  1. 태그 나열이 아니라 **서술형 문단**. 흩어진 단어 목록보다 이야기처럼
+//     이어 쓴 쪽이 거의 항상 낫다고 문서가 못박아 두었다.
+//  2. 금지어 목록 대신 **원하는 것을 적는다**(semantic negative prompt).
+//     "차 없음" 이 아니라 "차 한 대 없이 텅 빈 거리" 로 쓰라고 한다.
+//     그래서 GPT_AVOID 같은 금지 목록을 그대로 옮기지 않고 다시 썼다.
+//  3. 구도는 사진·영화 용어를 알아듣는다. 화면비도 말로 받는다.
+//
+// 투명 배경은 모델을 탄다. 알파를 직접 내주는 건 API 의
+// background: TRANSPARENT 이고, 그건 Nano Banana 3 에서만 되며
+// 채팅창에서는 그 값을 넣을 자리가 없다. 그래서 입상은 투명 대신
+// **순검정 단색 배경**을 달라고 한다. 어차피 rembg 로 벗겨 낼 것이고,
+// 지난번 GPT 가 체커무늬를 픽셀로 그려 보내 잘라내느라 고생한 것도
+// 이걸로 막는다. 단색이 체커보다 벗기기 훨씬 쉽다.
+// ─────────────────────────────────────────────────────────────────────────
+
+/**
+ * 소재 문장을 서술형으로 푼다.
+ *
+ * 소재는 태그를 쉼표로 늘어놓은 꼴로 저장돼 있다. SD 와 GPT 는 그걸로 되지만
+ * 제미나이는 '흩어진 단어 목록보다 이어 쓴 문단' 을 달라고 한다. 140개를
+ * 손으로 다시 쓸 일은 아니므로, 맨 앞 덩어리를 주어로 세우고 나머지를
+ * 줄표 뒤에 붙여 문장 꼴로 만든다. 'rank-F dungeon monster' 같은 꼬리와
+ * 'no ~' 로 시작하는 조건은 각각 떼어 따로 문장을 만든다.
+ */
+function narrate(subject: string): string {
+  const rank: string[] = [];
+  const nots: string[] = [];
+  const traits: string[] = [];
+  for (const c of subject.split(', ').map((x) => x.trim()).filter(Boolean)) {
+    if (/^rank-[A-Z] /.test(c)) rank.push(c);
+    else if (c.startsWith('no ')) nots.push(c);
+    else traits.push(c);
+  }
+  const head = traits.shift() ?? subject;
+  const article = /^(a |an |the |one |some )/i.test(head)
+    ? ''
+    : /^[aeiou]/i.test(head)
+      ? 'an '
+      : 'a ';
+
+  let text = traits.length > 0 ? `${article}${head} — ${traits.join(', ')}.` : `${article}${head}.`;
+  if (rank.length > 0) text += ` It is a ${rank.join(', ')}.`;
+  if (nots.length > 0) text += ` It has ${nots.join(' and ')}.`;
+  return text;
+}
+
+/** 첫 문장 — 몇 장, 어떤 화면비인지 */
+const GEMINI_OPEN: Record<ArtSlot, string> = {
+  battler: 'Draw one single illustration in a 3:4 vertical aspect ratio.',
+  portrait: 'Draw one single illustration in a 1:1 square aspect ratio.',
+  scene: 'Draw one single illustration in a 16:9 widescreen aspect ratio.',
+  icon: 'Draw one single illustration in a 1:1 square aspect ratio, simple enough to read at the size of a thumbnail.',
+  effect: 'Draw one single illustration in a 1:1 square aspect ratio.',
+};
+
+/** 서술형 자세 — 체형마다 다르다 */
+const GEMINI_POSE: Record<Build, string> = {
+  biped:
+    'It stands ready to fight, its weight settled onto one leg, the body turned a little off-axis toward the viewer.',
+  quadruped:
+    'It moves on all fours, seen from a three-quarter side angle, head lowered and gathering itself to lunge. All four feet stay on the ground.',
+  crawler:
+    'It stays low to the ground on its many legs, seen three-quarter from slightly above. Its limbs are an invertebrate’s throughout, jointed like a shell rather than like an arm.',
+  amorphous:
+    'Its whole body is one boneless mass that hovers or sits settled in place, seen three-quarter. It travels by flowing, so the silhouette reads as a liquid or a cloud all the way down.',
+  construct:
+    'It stands heavy and planted, both feet flat on the ground, the body turned a little off-axis toward the viewer.',
+  winged:
+    'Its wings are spread wide, seen three-quarter from slightly below so that it looms over the viewer.',
+  rooted:
+    'Only its upper body and arms have broken the surface. It rises out of a shallow pool of black water and the figure ends at the waterline, half-buried still. Three-quarter view, one hand reaching toward the viewer.',
+};
+
+/**
+ * 얼굴 지시 — '사람 얼굴 금지' 를 긍정문으로 다시 썼다.
+ * 구글 문서가 권하는 방식이기도 하고, 금지문을 쓰면 모델이
+ * 얼굴 자리를 뭉개는 건 GPT 에서 이미 겪었다.
+ */
+const GEMINI_FACE: Record<Build, string> = {
+  biped:
+    'Its outline is humanoid, but the face stays a monster’s — a creature wearing a person’s shape, read as such at a glance.',
+  quadruped: 'Its head and face are an animal’s throughout.',
+  crawler: 'Its head is an insect’s, built of plates and mandibles.',
+  amorphous:
+    'Whatever features it has — eyes, a mouth, a core — form out of the mass itself, the way a shape surfaces in water.',
+  construct:
+    'It is carved or forged all the way through: stone, iron and rivets where skin would be, and a face that belongs to an object.',
+  winged: 'Its head and face are a beast’s throughout.',
+  rooted:
+    'It is a drowned corpse: waterlogged, rotted flesh, and a face long past anything human.',
+};
+
+/** 종류별 화풍 — 서술형 */
+const GEMINI_STYLE: Record<SubjectKind, string> = {
+  character:
+    'Render it as a painterly anime key visual, at the quality of a modern Japanese TV anime or a light novel illustration. The shading is soft and airbrushed, broken by a few sharp accent shadows, and the drawing reads through that shading rather than through a heavy black outline. Give it large expressive anime eyes with a layered iris and a specular highlight, glossy hair, and a costume with visible straps, buckles and fabric folds.',
+  creature:
+    'Render it as painterly anime monster design, at the quality of a modern Japanese TV anime. The shading is soft and airbrushed, broken by a few sharp accent shadows, and the drawing reads through that shading rather than through a heavy black outline. The silhouette reads at a glance. Give it glowing eyes and a detailed surface — hide, scales, chitin, armour plating or wet membrane, whichever its body is actually made of — with slick highlights wherever that surface catches the light.',
+  scene:
+    'Render it as painterly anime background art, at the quality of a modern Japanese TV anime. Separate the foreground, the midground and the far distance clearly. Add volumetric shafts of light, atmospheric haze and airborne dust. Tell the story of the place through its props, its debris and its wear.',
+  object:
+    'Render it as a painterly anime game-item icon, with a clean readable silhouette and a soft inner glow.',
+  effect:
+    'Render it as a hand-drawn anime VFX frame in the sakuga tradition, with a bright core, a sharp falloff, and sparks and debris thrown clear of it.',
+};
+
+/** 톤 — 세트 전체를 묶는 조건이라 문장으로 못박는다 */
+const GEMINI_TONE =
+  'Keep the whole image dark and low-key. Every bit of brightness comes from the subject itself and the light it gives off, with a strong rim light along one contour so that the lit edge reads bright against a dark mass. Everything around it holds a value close to black.';
+
+/** 배경 그림용 톤 — 빛을 내는 '주인공' 이 없으므로 광원을 장면 안에 둔다 */
+const GEMINI_TONE_SCENE =
+  'Keep the whole image dark and low-key. What light there is has a source inside the scene — the rift itself, a failing lamp, a crack of daylight through a collapse — and everything away from those sources holds a value close to black, so the picture reads as a dark place with a few bright wounds in it.';
+
+/** 배경 — 슬롯마다 다르다. 입상만 잘라 쓸 것이므로 단색을 달라고 한다. */
+const GEMINI_PLATE: Partial<Record<ArtSlot, string>> = {
+  battler:
+    'Place it alone against a perfectly flat, even field of pure black (#000000) — one unbroken colour across the entire background, with the figure as the only thing in frame and the ground left out so that nothing casts a shadow onto it. This figure gets cut out and composited over a battle screen, and a single solid colour is what makes a clean cut possible, so keep the backdrop one flat tone rather than a checkerboard pattern, a gradient or a room. Save the result as a PNG.',
+  portrait:
+    'Set it against a plain, even backdrop that holds close to black, with the subject alone in frame and no scenery behind it.',
+  icon:
+    'Place it alone against a perfectly flat, even field of pure black (#000000), one unbroken colour across the entire background, so that the shape can be cut out cleanly. Save the result as a PNG.',
+  effect:
+    'Place the effect alone against a perfectly flat, even field of pure black (#000000), one unbroken colour across the entire background, so that it can be cut out and composited. Save the result as a PNG.',
+};
+
+/** 마감 — 금지 목록을 긍정문으로 바꿔 적는다 */
+const GEMINI_CLEAN =
+  'Finish it as a hand-painted anime illustration with believable anatomy — the limb count its own body plan calls for, each limb finished, and no duplicated or stray parts. The frame carries artwork alone: every surface in it is part of the picture, with no caption, label, watermark or signature anywhere.';
+
+/**
+ * 배경용 마감. GEMINI_CLEAN 을 물려받지 않는다.
+ * '팔다리 개수' 는 아무도 없는 풍경에 쓸 말이 아니다.
+ */
+const GEMINI_CLEAN_SCENE =
+  'Finish it as hand-painted anime background art. The frame carries artwork alone: every surface in it is part of the picture, with no caption, label, watermark or signature anywhere. The place stands deserted — its story is told entirely by the architecture, the debris and the light, and the only things in frame are those.';
+
+/** 제미나이에 그대로 붙여 넣을 프롬프트 */
+export function geminiPromptFor(
+  slot: ArtSlot,
+  subject: string,
+  kind: SubjectKind = 'character',
+  build?: Build,
+): string {
+  const shape: string[] = [`${GEMINI_OPEN[slot]} The subject is ${narrate(subject)}`];
+  if (slot === 'battler' && build) shape.push(GEMINI_POSE[build]);
+  if (slot === 'portrait' && kind === 'creature') {
+    shape.push(
+      build === 'amorphous'
+        ? 'Frame it close, on the upper half of its mass and on whatever core, eyes or mouth surface there, turned three-quarter toward the viewer. The mass is all there is of it, so the crop sits where the body is thickest.'
+        : build === 'rooted'
+          ? 'Frame it close, on the head, the shoulders and the reaching hand, turned three-quarter toward the viewer.'
+          : 'Frame it close, on the head and the front of the body, turned three-quarter toward the viewer.',
+    );
+  }
+  if (build && kind === 'creature') shape.push(GEMINI_FACE[build]);
+
+  const paragraphs = [
+    shape.join(' '),
+    `${GEMINI_STYLE[kind]} ${kind === 'scene' ? GEMINI_TONE_SCENE : GEMINI_TONE}`,
+    GEMINI_PLATE[slot],
+    kind === 'scene' ? GEMINI_CLEAN_SCENE : GEMINI_CLEAN,
+  ].filter((p): p is string => p !== undefined && p.length > 0);
+
+  return paragraphs.join('\n\n');
 }
