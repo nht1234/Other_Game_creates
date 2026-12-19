@@ -61,10 +61,10 @@
     "class/healer/portrait": {
       "default": {
         "kind": "still",
-        "src": "class/healer/portrait.svg"
+        "src": "class/healer/portrait.png"
       },
       "prompt": "gentle female support caster, long golden hair, white and gold robe, warm light gathering in cupped hands, modern-day South Korean gate hunter, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, 2020s digital cel animation, crisp clean line art with varying line weight, two-tone cel shading with sharp shadow edges, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "class/healer/battler": {
       "default": {
