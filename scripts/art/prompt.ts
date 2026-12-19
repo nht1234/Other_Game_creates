@@ -158,7 +158,14 @@ export const SLOT_PROMPT: Record<ArtSlot, string> = {
  * 무게를 실으라고 하면 모델은 없는 다리를 만들어 낸다. 실제로 그렇게 나온다.
  * 그래서 계열에서 체형을 뽑아 자세 문장을 갈아 끼운다.
  */
-export type Build = 'biped' | 'quadruped' | 'crawler' | 'amorphous' | 'construct' | 'winged';
+export type Build =
+  | 'biped'
+  | 'quadruped'
+  | 'crawler'
+  | 'amorphous'
+  | 'construct'
+  | 'winged'
+  | 'rooted';
 
 export const BUILD_OF: Record<string, Build> = {
   humanoid: 'biped',
@@ -171,6 +178,30 @@ export const BUILD_OF: Record<string, Build> = {
   dragon: 'winged',
 };
 
+/**
+ * 계열은 너무 거칠다. 같은 계열 안에서 몸꼴이 아주 다른 녀석들이 있다.
+ *
+ * 하피는 beast 라서 '네 발로 엎드려'가 나왔고, 묘지 나방은 insect 라서
+ * '여러 다리로 땅에 붙어'가 나왔다. 둘 다 날개로 나는 것들이다.
+ * 늪의 손은 undead 라서 '한쪽 다리에 무게를 싣고'가 나왔는데
+ * 애초에 다리가 없는 팔뚝이다. 이런 것만 여기서 덮어쓴다.
+ */
+export const BUILD_OVERRIDE: Record<string, Build> = {
+  grave_moth: 'winged', // 나방이다. 날개로 난다
+  harpy: 'winged', // 팔이 날개다
+  gargoyle: 'winged', // 석상이지만 날개를 편다
+  seraph_husk: 'winged', // 여섯 날개
+  imp: 'winged', // 박쥐 날개로 떠 있다
+  dread_archon: 'winged', // 거대한 날개
+  bog_hand: 'rooted', // 늪 바닥에서 솟은 팔. 다리가 없다
+};
+
+/** 체형을 정하는 단 하나의 자리. id 가 먼저, 없으면 계열. */
+export function buildOf(id?: string, family?: string): Build | undefined {
+  if (id !== undefined && BUILD_OVERRIDE[id] !== undefined) return BUILD_OVERRIDE[id];
+  return family !== undefined ? BUILD_OF[family] : undefined;
+}
+
 /** 태그형(SD) 자세 문장 */
 export const BATTLER_POSE: Record<Build, string> = {
   biped: 'full body, standing battle-ready pose with weight on one leg, slight three-quarter turn',
@@ -179,6 +210,19 @@ export const BATTLER_POSE: Record<Build, string> = {
   amorphous: 'full body, no legs, hovering or settled in place, three-quarter view',
   construct: 'full body, standing heavy and planted with both feet down, slight three-quarter turn',
   winged: 'full body with wings spread, three-quarter view from slightly below',
+  rooted:
+    'upper body only, rising out of a shallow pool of black water, no legs and no lower body, three-quarter view, one hand reaching forward',
+};
+
+/**
+ * 초상 구도도 체형을 탄다.
+ * 머리가 없는 것에게 '머리를 클로즈업'이라고 하면 모델이 머리를 만들어 낸다.
+ */
+export const PORTRAIT_FOCUS: Partial<Record<Build, string>> = {
+  amorphous:
+    'close up on the upper mass and its glowing core, no head, three-quarter view, simple dark gradient background',
+  rooted:
+    'close up on the head, shoulders and the grasping hand, three-quarter view, simple dark gradient background',
 };
 
 export const SLOT_SPEC: Record<ArtSlot, string> = {
@@ -371,14 +415,14 @@ export function promptFor(
   slot: ArtSlot,
   subject: string,
   kind: SubjectKind = 'character',
-  family?: string,
+  build?: Build,
 ): string {
-  const build = family ? BUILD_OF[family] : undefined;
   let framing = SLOT_PROMPT[slot];
   if (slot === 'battler' && build) {
     framing = `${BATTLER_POSE[build]}, full transparent background, no ground shadow`;
   } else if (slot === 'portrait' && kind === 'creature') {
     framing =
+      (build && PORTRAIT_FOCUS[build]) ??
       'close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background';
   }
   return `${subject}, ${framing}, ${STYLE_OF[kind]}`;
@@ -425,6 +469,16 @@ const GPT_POSE: Record<Build, string> = {
     'Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter.',
   winged:
     'Full body with the wings spread, seen three-quarter from slightly below so it looms over the viewer.',
+  rooted:
+    'Only the upper body and arms are above ground — it rises out of a shallow pool of black water, so do not draw legs or a lower body. Three-quarter view, one hand reaching toward the viewer. The shallow pool it rises from counts as part of the figure; include nothing else around it.',
+};
+
+/** GPT용 초상 구도 — 머리가 없는 체형은 따로 적는다 */
+const GPT_PORTRAIT_FOCUS: Partial<Record<Build, string>> = {
+  amorphous:
+    "A single square (1:1) image. Close up on the upper half of its mass and whatever core, eyes or mouth it has — it has no head, so do not give it one. Three-quarter view, facing the viewer. Plain dark background, no scenery.",
+  rooted:
+    "A single square (1:1) image. Close up on its head, shoulders and the grasping hand, three-quarter view, facing the viewer. Plain dark background, no scenery.",
 };
 
 /** 종류별 화풍 지시 */
@@ -469,21 +523,22 @@ const GPT_FACE: Partial<Record<Build, string>> = {
   amorphous: 'Do not give it a human face.',
   construct: 'It is a machine or a statue, not a person — no human skin and no human face.',
   winged: 'Do not give it a human face.',
+  rooted: 'It is a drowned corpse, not a living person — keep the flesh rotted and the face inhuman.',
 };
 
 export function gptPromptFor(
   slot: ArtSlot,
   subject: string,
   kind: SubjectKind = 'character',
-  family?: string,
+  build?: Build,
 ): string {
-  const build = family ? BUILD_OF[family] : undefined;
   let framing = GPT_FRAMING[slot];
   if (slot === 'battler' && build) {
     framing = `A single tall image, 3:4 portrait orientation. ${GPT_POSE[build]} The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.`;
   } else if (slot === 'portrait' && kind === 'creature') {
     // '가슴 위'는 사람에게나 쓰는 말이다. 네발짐승과 슬라임에는 안 맞는다.
     framing =
+      (build && GPT_PORTRAIT_FOCUS[build]) ??
       "A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.";
   }
   const style = build && GPT_FACE[build] ? `${GPT_STYLE[kind]} ${GPT_FACE[build]}` : GPT_STYLE[kind];

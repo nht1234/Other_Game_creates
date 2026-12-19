@@ -17,6 +17,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { ArtRefs, ArtSlot, AssetManifest } from '../src/core/art.ts';
+import type { Build } from './art/prompt.ts';
 import { registerContent } from '../src/content/index.ts';
 import { registry } from '../src/core/registry.ts';
 import type { Element, Rank } from '../src/core/types.ts';
@@ -27,6 +28,7 @@ import {
   classSubject,
   gateSubject,
   monsterSubject,
+  buildOf,
   promptFor,
   type SubjectKind,
 } from './art/prompt.ts';
@@ -91,7 +93,7 @@ function collect(): Job[] {
     make: (slot: ArtSlot) => string | null,
     subject: string,
     kind: SubjectKind,
-    family?: string,
+    build?: Build,
   ): void => {
     for (const [slot, key] of Object.entries(refs ?? {})) {
       if (!key) continue;
@@ -105,7 +107,7 @@ function collect(): Job[] {
           if (out === null) throw new Error(`${key}: ${s} 슬롯을 그릴 방법이 없습니다`);
           return out;
         },
-        prompt: promptFor(s, subject, kind, family),
+        prompt: promptFor(s, subject, kind, build),
       });
     }
   };
@@ -142,7 +144,7 @@ function collect(): Job[] {
       (slot) => (slot === 'battler' ? battlerSvg(spec) : slot === 'portrait' ? portraitSvg(spec) : null),
       monsterSubject(m),
       'creature',
-      m.family,
+      buildOf(m.id, m.family),
     );
   }
 

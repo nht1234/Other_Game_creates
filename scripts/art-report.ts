@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { AssetManifest, ArtRefs, ArtSlot } from '../src/core/art.ts';
+import type { Build } from './art/prompt.ts';
 import { registerContent } from '../src/content/index.ts';
 import { registry } from '../src/core/registry.ts';
 import {
@@ -29,6 +30,7 @@ import {
   gateSubject,
   gptPromptFor,
   monsterSubject,
+  buildOf,
   promptFor,
   type SubjectKind,
 } from './art/prompt.ts';
@@ -49,6 +51,8 @@ interface Needed {
   kind: SubjectKind;
   /** 몬스터 계열. 입상 자세를 체형에 맞게 고르는 데 쓴다 */
   family?: string;
+  /** 입상 자세와 초상 구도를 정하는 몸꼴. id 우선, 없으면 계열. */
+  build?: Build;
 }
 
 function collect(): Needed[] {
@@ -63,9 +67,10 @@ function collect(): Needed[] {
     kind: SubjectKind,
     subject?: string,
     family?: string,
+    build?: Build,
   ) => {
     for (const [slot, key] of Object.entries(refs ?? {})) {
-      if (key) out.push({ key, slot: slot as ArtSlot, owner, label, hint, kind, subject, family });
+      if (key) out.push({ key, slot: slot as ArtSlot, owner, label, hint, kind, subject, family, build });
     }
   };
 
@@ -88,6 +93,7 @@ function collect(): Needed[] {
       'creature',
       monsterSubject(m),
       m.family,
+      buildOf(m.id, m.family),
     );
   }
   for (const g of registry.gates.all()) {
@@ -226,7 +232,7 @@ function writePack(needed: Needed[]): void {
       lines.push(`- 대상: ${n.hint}`);
       lines.push('');
       lines.push('```');
-      lines.push(promptFor(slot, n.subject ?? n.label, n.kind, n.family));
+      lines.push(promptFor(slot, n.subject ?? n.label, n.kind, n.build));
       lines.push('```');
       lines.push('');
     }
@@ -276,7 +282,7 @@ function writeGptPack(needed: Needed[], out = 'docs/ART-PROMPTS-GPT.md'): void {
       lines.push(`- 대상: ${n.hint}`);
       lines.push('');
       lines.push('```');
-      lines.push(gptPromptFor(slot, n.subject ?? n.label, n.kind, n.family));
+      lines.push(gptPromptFor(slot, n.subject ?? n.label, n.kind, n.build));
       lines.push('```');
       lines.push('');
     }
@@ -349,7 +355,7 @@ function main(): void {
       console.log(`## ${slot} — ${SLOT_SPEC[slot]}`);
       for (const n of list) {
         console.log(`\n[${n.key}]`);
-        console.log(promptFor(slot, n.subject ?? n.label, n.kind, n.family));
+        console.log(promptFor(slot, n.subject ?? n.label, n.kind, n.build));
       }
       console.log('');
     }
@@ -374,7 +380,7 @@ function main(): void {
     for (const n of missing) {
       manifest.entries[n.key] = {
         default: { kind: 'still', src: `${n.key}.png` },
-        prompt: promptFor(n.slot, n.subject ?? n.label, n.kind, n.family),
+        prompt: promptFor(n.slot, n.subject ?? n.label, n.kind, n.build),
       };
     }
     writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
