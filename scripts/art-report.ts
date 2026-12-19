@@ -7,6 +7,8 @@
  *   npx tsx scripts/art-report.ts --stub       # 비어 있는 키를 매니페스트에 틀만 추가
  *   npx tsx scripts/art-report.ts --pack       # docs/ART-PROMPTS.md 에 전체 프롬프트집 생성
  *   npx tsx scripts/art-report.ts --gpt        # docs/ART-PROMPTS-GPT.md (GPT 에 붙여넣는 문장형)
+ *   npx tsx scripts/art-report.ts --gpt --only goblin,stray_hound --out docs/X.md
+ *                                              # 몇 개만 따로 — 한 묶음씩 뽑을 때
  *
  * 콘텐츠가 요구하는 art 키를 전부 모아 public/assets/manifest.json 과 비교한다.
  * AI로 그림을 만들 때 "무엇을 몇 장 만들어야 하는지" 목록을 뽑는 용도다.
@@ -45,6 +47,8 @@ interface Needed {
   subject?: string;
   /** 인물이냐 괴물이냐 배경이냐 — 붙는 스타일 지시문이 다르다 */
   kind: SubjectKind;
+  /** 몬스터 계열. 입상 자세를 체형에 맞게 고르는 데 쓴다 */
+  family?: string;
 }
 
 function collect(): Needed[] {
@@ -58,9 +62,10 @@ function collect(): Needed[] {
     hint: string,
     kind: SubjectKind,
     subject?: string,
+    family?: string,
   ) => {
     for (const [slot, key] of Object.entries(refs ?? {})) {
-      if (key) out.push({ key, slot: slot as ArtSlot, owner, label, hint, kind, subject });
+      if (key) out.push({ key, slot: slot as ArtSlot, owner, label, hint, kind, subject, family });
     }
   };
 
@@ -82,6 +87,7 @@ function collect(): Needed[] {
       `${m.rank}급 ${m.family} "${m.name}" — ${m.description}`,
       'creature',
       monsterSubject(m),
+      m.family,
     );
   }
   for (const g of registry.gates.all()) {
@@ -220,7 +226,7 @@ function writePack(needed: Needed[]): void {
       lines.push(`- 대상: ${n.hint}`);
       lines.push('');
       lines.push('```');
-      lines.push(promptFor(slot, n.subject ?? n.label, n.kind));
+      lines.push(promptFor(slot, n.subject ?? n.label, n.kind, n.family));
       lines.push('```');
       lines.push('');
     }
@@ -236,12 +242,12 @@ function writePack(needed: Needed[]): void {
  * GPT 는 네거티브 칸이 따로 없고 태그 나열보다 문장을 잘 따른다.
  * 소재 문장은 --pack 과 같은 걸 쓰므로 둘이 갈라지지 않는다.
  */
-function writeGptPack(needed: Needed[]): void {
-  const path = resolve(process.cwd(), 'docs/ART-PROMPTS-GPT.md');
+function writeGptPack(needed: Needed[], out = 'docs/ART-PROMPTS-GPT.md'): void {
+  const path = resolve(process.cwd(), out);
   const lines: string[] = [];
   lines.push('# 아트 프롬프트집 — GPT용');
   lines.push('');
-  lines.push('`npx tsx scripts/art-report.ts --gpt` 이 만든 파일이다. 직접 고치지 말 것.');
+  lines.push(`\`${['npx tsx scripts/art-report.ts', ...process.argv.slice(2)].join(' ')}\` 이 만든 파일이다. 직접 고치지 말 것.`);
   lines.push('');
   lines.push('태그를 쉼표로 늘어놓은 `ART-PROMPTS.md` 와 내용은 같고, **문장으로** 다시 썼다.');
   lines.push('GPT 는 네거티브 프롬프트 칸이 따로 없어서 금지 사항도 문장 안에 넣었다.');
@@ -270,7 +276,7 @@ function writeGptPack(needed: Needed[]): void {
       lines.push(`- 대상: ${n.hint}`);
       lines.push('');
       lines.push('```');
-      lines.push(gptPromptFor(slot, n.subject ?? n.label, n.kind));
+      lines.push(gptPromptFor(slot, n.subject ?? n.label, n.kind, n.family));
       lines.push('```');
       lines.push('');
     }
@@ -279,8 +285,39 @@ function writeGptPack(needed: Needed[]): void {
   console.log(`GPT용 프롬프트 ${needed.length}개를 ${path} 에 적었습니다.`);
 }
 
+/**
+ * `--only a,b,c` — 아트 키에 들어 있는 id 로 걸러낸다.
+ * 한 번에 140장을 뽑을 일은 없다. 보통 "초반 몬스터 열 마리"처럼
+ * 묶음으로 작업하므로, 그 묶음만 따로 뽑을 수 있어야 한다.
+ */
+function applyOnly(needed: Needed[]): Needed[] {
+  const at = process.argv.indexOf('--only');
+  if (at < 0) return needed;
+  const ids = (process.argv[at + 1] ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (ids.length === 0) {
+    console.error('--only 뒤에 id 를 쉼표로 적어야 합니다. 예: --only goblin,stray_hound');
+    process.exit(1);
+  }
+  const picked = needed.filter((n) => ids.some((id) => n.owner.endsWith(`:${id}`)));
+  const found = new Set(picked.map((n) => n.owner.split(':')[1]));
+  const unknown = ids.filter((id) => !found.has(id));
+  if (unknown.length > 0) {
+    console.error(`그런 id 가 없습니다: ${unknown.join(', ')}`);
+    process.exit(1);
+  }
+  return picked;
+}
+
+function outPath(fallback: string): string {
+  const at = process.argv.indexOf('--out');
+  return at >= 0 ? (process.argv[at + 1] ?? fallback) : fallback;
+}
+
 function main(): void {
-  const needed = collect();
+  const needed = applyOnly(collect());
   const manifest = loadManifest();
   const missing = needed.filter((n) => !(n.key in manifest.entries));
   const present = needed.length - missing.length;
@@ -293,7 +330,7 @@ function main(): void {
   }
 
   if (process.argv.includes('--gpt')) {
-    writeGptPack(needed);
+    writeGptPack(needed, outPath('docs/ART-PROMPTS-GPT.md'));
     return;
   }
 
@@ -312,7 +349,7 @@ function main(): void {
       console.log(`## ${slot} — ${SLOT_SPEC[slot]}`);
       for (const n of list) {
         console.log(`\n[${n.key}]`);
-        console.log(promptFor(slot, n.subject ?? n.label, n.kind));
+        console.log(promptFor(slot, n.subject ?? n.label, n.kind, n.family));
       }
       console.log('');
     }
@@ -337,7 +374,7 @@ function main(): void {
     for (const n of missing) {
       manifest.entries[n.key] = {
         default: { kind: 'still', src: `${n.key}.png` },
-        prompt: promptFor(n.slot, n.subject ?? n.label, n.kind),
+        prompt: promptFor(n.slot, n.subject ?? n.label, n.kind, n.family),
       };
     }
     writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);

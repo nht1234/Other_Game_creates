@@ -105,7 +105,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 spirit "점액 덩어리" — 게이트 입구에 흔히 고여 있는 마력 점액. 느리고 약하다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: translucent gelatinous slime blob, jiggling dome body, swallowed debris floating inside, two simple glowing eye dots, rank-F dungeon monster.
 
@@ -122,7 +122,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 beast "들개" — 게이트 마력에 닿아 사나워진 길거리 개. 빠르지만 약하다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: mangy feral stray dog, matted grey fur, ribs showing, bared yellow teeth, faint mana glow in its eyes, rank-F dungeon monster.
 
@@ -139,7 +139,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 insect "이끼 벌레" — 습한 곳에 붙어 사는 벌레. 물리면 따갑다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: fat moss-covered grub the size of a dog, damp green carapace, mandibles, segmented body, rank-F dungeon monster.
 
@@ -156,7 +156,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 spirit "먼지 정령" — 마력이 먼지에 엉겨 생긴 작은 정령. 성가신 마법을 쓴다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: small floating dust spirit, swirling grey motes around a dim core, trailing wisps, rank-F dungeon monster.
 
@@ -173,11 +173,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 golem "고철 인형" — 버려진 기계에 마력이 깃든 것. 단단하지만 굼뜨다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: crude puppet assembled from scrap metal and junk, mismatched limbs, single flickering lamp eye, rank-F dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -190,7 +190,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 beast "뒷골목의 왕" — 소형 게이트를 제 영역으로 삼은 비대한 들개. 첫 보스다운 크기다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king, rank-F dungeon monster.
 
@@ -207,7 +207,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 spirit "점액 모체" — 작은 점액들이 전부 여기서 갈라져 나왔다. 느리지만 끈질기다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: bloated dark sludge creature, dripping viscous body, smaller slimes budding off its mass, rank-F dungeon monster.
 
@@ -224,11 +224,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "고블린" — 가장 흔한 저급 마수. 혼자서는 약하지만 떼로 몰려다닌다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: small green goblin, pointed ears, loincloth and scavenged leather, rusty cleaver, cunning sneer, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -241,11 +241,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "고블린 궁수" — 조잡한 활을 쓰는 고블린. 뒤에서 성가시게 군다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: lean green goblin archer, crude shortbow drawn, quiver of bone-tipped arrows, squinting aim, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -258,7 +258,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 beast "동굴 쥐" — 마력에 오염되어 비대해진 쥐. 출혈을 일으킨다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: enormous cave rat, wet grey fur, long naked tail, chisel incisors, red eyes, rank-E dungeon monster.
 
@@ -275,11 +275,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "고블린 두목" — 무리를 이끄는 덩치 큰 고블린. 부하를 부추겨 몰아붙인다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: hulking goblin chieftain, scarred green skin, bone trophies and stolen pauldron, massive cleaver, roaring, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -292,11 +292,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "코볼트" — 고블린보다 영리한 소형 마수. 함정을 파 놓고 기다린다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: small reptilian kobold, russet scales, snout and horns, mining pick, hunched posture, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -309,7 +309,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 insect "묘지 나방" — 비늘가루가 눈에 들어가면 한동안 앞이 보이지 않는다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: giant graveyard moth, dusty grey wings with eyespot markings, feathered antennae, fur-covered thorax, rank-E dungeon monster.
 
@@ -326,11 +326,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 undead "늪의 손" — 습지 바닥에서 솟아오르는 썩은 팔. 발목을 잡는다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: drowned undead arm and torso rising out of black swamp water, waterlogged grey flesh, grasping hand, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -343,11 +343,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "코볼트 주술사" — 무리를 이끄는 주술사. 동료를 일으켜 세운다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: kobold shaman in bone fetishes and hide robe, raised totem staff, sickly green mana flame, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -360,7 +360,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 beast "터널의 공포" — 폐지하철 깊은 곳에서 자란 것. 어둠 속에서만 움직인다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: eyeless subway tunnel predator, pale stretched hide, oversized jaws, long clawed forelimbs, rank-E dungeon monster.
 
@@ -377,11 +377,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 undead "구울" — 게이트 안에서 죽은 자가 일어선 것. 썩은 손톱이 위험하다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: gaunt undead ghoul, grey rotting flesh, distended jaw, elongated grasping fingers, hunched sprint, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -394,7 +394,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 spirit "하수 슬라임" — 산성 점액 덩어리. 장비를 녹인다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: acidic sewer slime, dark green corrosive body, bubbling surface, dissolving metal scraps inside, rank-D dungeon monster.
 
@@ -411,7 +411,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 beast "마랑" — 마력에 물든 늑대. 무리 사냥에 능하다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: enormous dire wolf, thick black fur with frost on its ruff, lowered head, glowing pale eyes, snarling, rank-D dungeon monster.
 
@@ -428,7 +428,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 insect "동굴 거미" — 거미줄로 발을 묶고 독니로 마무리한다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: giant cave spider, eight segmented legs, dark chitin with pale markings, cluster of black eyes, dripping fangs, rank-D dungeon monster.
 
@@ -445,11 +445,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 undead "해골 사제" — 죽은 뒤에도 기도를 멈추지 않는 언데드. 동료를 치유한다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: skeletal undead priest in rotted vestments, exposed skull, floating censer, cold blue soul flame, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -462,11 +462,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 undead "부패 기사" — 썩어가는 갑옷 속에서 아직도 명령을 기다리는 기사.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: decayed undead knight in rusted pitted plate, visor half torn away, notched greatsword, rot seeping from the joints, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -479,11 +479,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 humanoid "리자드맨" — 창을 쓰는 아인종. 무리 전술에 능하다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: muscular lizardman warrior, emerald scales, crested head, bone-and-hide armour, spear and buckler, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -496,7 +496,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 beast "하피" — 절벽 위에서 급강하해 낚아채 간다. 매우 빠르다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: harpy with a woman’s torso and great feathered wings for arms, taloned feet, wind-torn plumage, shrieking, rank-D dungeon monster.
 
@@ -513,7 +513,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 insect "거미 모체" — 납골당 천장을 통째로 거미줄로 덮은 어미.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: bloated spider matron, massive egg-swollen abdomen, pale banded legs, silk sacs hanging behind her, rank-D dungeon monster.
 
@@ -530,11 +530,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 golem "제분기의 포식자" — 멈춘 제분기 안에서 자란 것. 톱니와 살이 섞여 있다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: animated mill machinery turned devourer, grinding millstone maw, belts and gears, flour dust pouring out, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -547,11 +547,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 demon "임프" — 하급 악마. 암흑 마법을 난사한다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: small red demon imp, bat wings, barbed tail, wicked grin, flicking a cinder between its claws, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -564,11 +564,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 golem "석상 골렘" — 균열에서 깨어난 수호 구조물. 물리 공격이 거의 통하지 않는다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: statue golem of weathered temple stone, moss in its seams, blunt fists, glowing rune in its chest, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -581,11 +581,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 humanoid "주술 마녀" — 저주를 걸어 상대를 약하게 만든 뒤 천천히 죽인다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: hexing witch in black layered robes, wide brimmed hat, hovering cursed dolls, violet sigils around her hands, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -598,7 +598,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 beast "심연 사냥개" — 그림자를 밟고 달려드는 사냥개. 한 번 물리면 피가 멎지 않는다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: abyssal hound, void-black hide, two heads of shadow, purple fire bleeding from its jaws and eyes, rank-C dungeon monster.
 
@@ -615,11 +615,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 demon "균열의 감시자" — 균열을 지키는 상위 악마. 전장 전체를 뒤흔든다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: rift warden demon, armoured insectile limbs, floating fracture-glass shards, a vertical tear of light behind it, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -632,11 +632,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 golem "가고일" — 폐성당 처마에 붙어 있다가 떨어져 내린다. 돌 같지만 날아다닌다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: stone gargoyle, folded granite wings, hooked beak and horns, perched and mid-wake, cracks leaking light, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -649,11 +649,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 undead "서리 망령" — 빙결 균열에서 얼어붙은 채 떠도는 망령. 닿으면 체온을 빼앗긴다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: frost revenant, ice-crusted corpse in frozen armour, pale blue mist pouring off it, icicle claws, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -666,11 +666,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 demon "잿빛 군주" — 용광로 폐구역의 주인. 식지 않은 쇳물을 그대로 두르고 있다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: ash sovereign demon, charcoal skin cracked with molten orange, drifting ash, crown of burnt horns, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -683,11 +683,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 undead "성가대의 괴물" — 폐성당의 성가대가 하나로 엉겨 붙은 것. 아직도 노래한다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: choir abomination, a mass of fused corpses in cathedral robes, too many singing mouths, no eyes, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -700,7 +700,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "드레이크" — 아직 다 자라지 않은 비룡. 그래도 숨결 한 번이면 소대가 날아간다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: young drake, broad scaled body, short horns, folded membrane wings, smoke curling from its nostrils, rank-B dungeon monster.
 
@@ -717,7 +717,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "화염 폭군" — 둥지의 주인. 접근하는 모든 것을 재로 만든다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: flame tyrant dragon, magma glowing between black scales, flame roiling in its open jaws, wings spread, rank-B dungeon monster.
 
@@ -734,7 +734,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "와이번" — 드레이크보다 작지만 더 빠르다. 하늘을 내주면 끝이다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: wyvern, two legs and vast membrane wings, whip tail with a venom barb, hooked wing claws, diving posture, rank-B dungeon monster.
 
@@ -751,11 +751,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 golem "강철 거신" — 공중 요새를 지키던 병기. 한 발짝에 바닥이 꺼진다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: colossal iron construct, riveted plate body, furnace-glow core, piston limbs, one arm a siege hammer, rank-B dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -768,7 +768,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "폭풍룡" — 공중 요새 잔해 위에 자리잡은 용. 날개를 펴면 구름이 갈라진다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: serpentine storm dragon, long coiling body, lightning arcing along its spines, storm clouds in its wake, rank-B dungeon monster.
 
@@ -785,11 +785,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 demon "심연의 문지기" — 더 깊은 곳으로 가는 문 앞에 서 있다. 지나가려면 치워야 한다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: abyss gatekeeper demon, towering armoured figure with a sealed faceplate, chained greatsword, void seeping from its back, rank-B dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -802,11 +802,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 demon "공허 추적자" — 시야 밖에서만 움직인다. 보였을 때는 이미 거리가 좁혀져 있다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: void stalker demon, elongated black figure, no face, arms too long, reality smearing around its edges, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -819,7 +819,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 spirit "천사의 껍데기" — 무언가 거대한 것이 빠져나간 자리. 아직 심판만 반복한다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: hollow seraph husk, empty gilded armour held together by light, six ragged wings of feathers and glass, halo cracked, rank-A dungeon monster.
 
@@ -836,11 +836,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 golem "거신의 파편" — 거신 하나가 부서져 생긴 조각. 조각 하나가 건물만 하다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: fragment of a fallen titan, enormous broken stone limb reassembled by glowing mana, runes along the fracture lines, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -853,11 +853,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 undead "혈계 기사" — 폐왕을 섬기던 기사. 제 피를 태워 검을 휘두른다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: blood knight, crimson-stained plate armour, blood flowing like liquid along the blade, red mist at its feet, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -870,11 +870,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 undead "폐왕" — 제 나라를 게이트째로 잃은 왕. 옥좌에서 내려온 적이 없다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: fallen undead king on his feet, tattered royal mantle over mummified armour, cracked crown, cold authority, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -887,11 +887,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 demon "공허의 파수꾼" — 회랑 끝에 서서 들어온 것을 하나씩 지워 간다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: void warden, immense sentinel of layered dark plate, many burning eyes in the gaps, gravity bending around it, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -904,7 +904,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 spirit "재앙 망령" — 게이트가 닫히지 않은 채 수십 년을 버틴 자리에서 태어난다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: calamity wraith, colossal spectral shroud, hollow screaming face, storm of torn cloth and spirits, rank-S dungeon monster.
 
@@ -921,11 +921,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 demon "공포의 집정관" — 게이트 너머의 질서를 집행한다. 교섭 기록은 없다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: dread archon, supreme demon general in baroque black armour, enormous spread wings, halo of burning sigils, rank-S dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -938,7 +938,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 dragon "고룡" — 드레이크와 같은 이름을 쓰는 것이 실례인 존재.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: elder dragon, ancient scarred scales, broken horn, vast wings, eyes like furnaces, mountain-scale presence, rank-S dungeon monster.
 
@@ -955,11 +955,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 demon "게이트의 주인" — 정점의 게이트 최심부에 앉아 있는 것. 협회의 공식 기록에는 "관측됨"이라는 한 줄만 남아 있다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: gate sovereign, the master of the gates, regal demonic figure, a tear in the world as a throne behind it, rank-S dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -972,7 +972,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 spirit "종말의 균열체" — 재앙 균열 그 자체가 형태를 가진 것. 닫지 못하면 도시가 사라진다.
 
 ```
-A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.
+A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
 Subject: world ender, incomprehensible rift entity, folding geometry, light bleeding from the seams of reality, rank-S dungeon monster.
 
@@ -1076,7 +1076,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 spirit "점액 덩어리" — 게이트 입구에 흔히 고여 있는 마력 점액. 느리고 약하다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: translucent gelatinous slime blob, jiggling dome body, swallowed debris floating inside, two simple glowing eye dots, rank-F dungeon monster.
 
@@ -1093,7 +1093,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 beast "들개" — 게이트 마력에 닿아 사나워진 길거리 개. 빠르지만 약하다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: mangy feral stray dog, matted grey fur, ribs showing, bared yellow teeth, faint mana glow in its eyes, rank-F dungeon monster.
 
@@ -1110,7 +1110,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 insect "이끼 벌레" — 습한 곳에 붙어 사는 벌레. 물리면 따갑다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, low to the ground on many legs, seen three-quarter from slightly above. It is an invertebrate — do not give it arms or legs like a person. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: fat moss-covered grub the size of a dog, damp green carapace, mandibles, segmented body, rank-F dungeon monster.
 
@@ -1127,7 +1127,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 spirit "먼지 정령" — 마력이 먼지에 엉겨 생긴 작은 정령. 성가신 마법을 쓴다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: small floating dust spirit, swirling grey motes around a dim core, trailing wisps, rank-F dungeon monster.
 
@@ -1144,11 +1144,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 golem "고철 인형" — 버려진 기계에 마력이 깃든 것. 단단하지만 굼뜨다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: crude puppet assembled from scrap metal and junk, mismatched limbs, single flickering lamp eye, rank-F dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1161,7 +1161,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 beast "뒷골목의 왕" — 소형 게이트를 제 영역으로 삼은 비대한 들개. 첫 보스다운 크기다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king, rank-F dungeon monster.
 
@@ -1178,7 +1178,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: F급 spirit "점액 모체" — 작은 점액들이 전부 여기서 갈라져 나왔다. 느리지만 끈질기다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: bloated dark sludge creature, dripping viscous body, smaller slimes budding off its mass, rank-F dungeon monster.
 
@@ -1195,11 +1195,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "고블린" — 가장 흔한 저급 마수. 혼자서는 약하지만 떼로 몰려다닌다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: small green goblin, pointed ears, loincloth and scavenged leather, rusty cleaver, cunning sneer, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1212,11 +1212,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "고블린 궁수" — 조잡한 활을 쓰는 고블린. 뒤에서 성가시게 군다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: lean green goblin archer, crude shortbow drawn, quiver of bone-tipped arrows, squinting aim, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1229,7 +1229,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 beast "동굴 쥐" — 마력에 오염되어 비대해진 쥐. 출혈을 일으킨다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: enormous cave rat, wet grey fur, long naked tail, chisel incisors, red eyes, rank-E dungeon monster.
 
@@ -1246,11 +1246,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "고블린 두목" — 무리를 이끄는 덩치 큰 고블린. 부하를 부추겨 몰아붙인다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: hulking goblin chieftain, scarred green skin, bone trophies and stolen pauldron, massive cleaver, roaring, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1263,11 +1263,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "코볼트" — 고블린보다 영리한 소형 마수. 함정을 파 놓고 기다린다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: small reptilian kobold, russet scales, snout and horns, mining pick, hunched posture, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1280,7 +1280,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 insect "묘지 나방" — 비늘가루가 눈에 들어가면 한동안 앞이 보이지 않는다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, low to the ground on many legs, seen three-quarter from slightly above. It is an invertebrate — do not give it arms or legs like a person. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: giant graveyard moth, dusty grey wings with eyespot markings, feathered antennae, fur-covered thorax, rank-E dungeon monster.
 
@@ -1297,11 +1297,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 undead "늪의 손" — 습지 바닥에서 솟아오르는 썩은 팔. 발목을 잡는다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: drowned undead arm and torso rising out of black swamp water, waterlogged grey flesh, grasping hand, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1314,11 +1314,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 humanoid "코볼트 주술사" — 무리를 이끄는 주술사. 동료를 일으켜 세운다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: kobold shaman in bone fetishes and hide robe, raised totem staff, sickly green mana flame, rank-E dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1331,7 +1331,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: E급 beast "터널의 공포" — 폐지하철 깊은 곳에서 자란 것. 어둠 속에서만 움직인다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: eyeless subway tunnel predator, pale stretched hide, oversized jaws, long clawed forelimbs, rank-E dungeon monster.
 
@@ -1348,11 +1348,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 undead "구울" — 게이트 안에서 죽은 자가 일어선 것. 썩은 손톱이 위험하다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: gaunt undead ghoul, grey rotting flesh, distended jaw, elongated grasping fingers, hunched sprint, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1365,7 +1365,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 spirit "하수 슬라임" — 산성 점액 덩어리. 장비를 녹인다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: acidic sewer slime, dark green corrosive body, bubbling surface, dissolving metal scraps inside, rank-D dungeon monster.
 
@@ -1382,7 +1382,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 beast "마랑" — 마력에 물든 늑대. 무리 사냥에 능하다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: enormous dire wolf, thick black fur with frost on its ruff, lowered head, glowing pale eyes, snarling, rank-D dungeon monster.
 
@@ -1399,7 +1399,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 insect "동굴 거미" — 거미줄로 발을 묶고 독니로 마무리한다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, low to the ground on many legs, seen three-quarter from slightly above. It is an invertebrate — do not give it arms or legs like a person. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: giant cave spider, eight segmented legs, dark chitin with pale markings, cluster of black eyes, dripping fangs, rank-D dungeon monster.
 
@@ -1416,11 +1416,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 undead "해골 사제" — 죽은 뒤에도 기도를 멈추지 않는 언데드. 동료를 치유한다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: skeletal undead priest in rotted vestments, exposed skull, floating censer, cold blue soul flame, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1433,11 +1433,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 undead "부패 기사" — 썩어가는 갑옷 속에서 아직도 명령을 기다리는 기사.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: decayed undead knight in rusted pitted plate, visor half torn away, notched greatsword, rot seeping from the joints, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1450,11 +1450,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 humanoid "리자드맨" — 창을 쓰는 아인종. 무리 전술에 능하다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: muscular lizardman warrior, emerald scales, crested head, bone-and-hide armour, spear and buckler, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1467,7 +1467,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 beast "하피" — 절벽 위에서 급강하해 낚아채 간다. 매우 빠르다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: harpy with a woman’s torso and great feathered wings for arms, taloned feet, wind-torn plumage, shrieking, rank-D dungeon monster.
 
@@ -1484,7 +1484,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 insect "거미 모체" — 납골당 천장을 통째로 거미줄로 덮은 어미.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, low to the ground on many legs, seen three-quarter from slightly above. It is an invertebrate — do not give it arms or legs like a person. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: bloated spider matron, massive egg-swollen abdomen, pale banded legs, silk sacs hanging behind her, rank-D dungeon monster.
 
@@ -1501,11 +1501,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: D급 golem "제분기의 포식자" — 멈춘 제분기 안에서 자란 것. 톱니와 살이 섞여 있다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: animated mill machinery turned devourer, grinding millstone maw, belts and gears, flour dust pouring out, rank-D dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1518,11 +1518,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 demon "임프" — 하급 악마. 암흑 마법을 난사한다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: small red demon imp, bat wings, barbed tail, wicked grin, flicking a cinder between its claws, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1535,11 +1535,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 golem "석상 골렘" — 균열에서 깨어난 수호 구조물. 물리 공격이 거의 통하지 않는다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: statue golem of weathered temple stone, moss in its seams, blunt fists, glowing rune in its chest, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1552,11 +1552,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 humanoid "주술 마녀" — 저주를 걸어 상대를 약하게 만든 뒤 천천히 죽인다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: hexing witch in black layered robes, wide brimmed hat, hovering cursed dolls, violet sigils around her hands, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1569,7 +1569,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 beast "심연 사냥개" — 그림자를 밟고 달려드는 사냥개. 한 번 물리면 피가 멎지 않는다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: abyssal hound, void-black hide, two heads of shadow, purple fire bleeding from its jaws and eyes, rank-C dungeon monster.
 
@@ -1586,11 +1586,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 demon "균열의 감시자" — 균열을 지키는 상위 악마. 전장 전체를 뒤흔든다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: rift warden demon, armoured insectile limbs, floating fracture-glass shards, a vertical tear of light behind it, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1603,11 +1603,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 golem "가고일" — 폐성당 처마에 붙어 있다가 떨어져 내린다. 돌 같지만 날아다닌다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: stone gargoyle, folded granite wings, hooked beak and horns, perched and mid-wake, cracks leaking light, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1620,11 +1620,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 undead "서리 망령" — 빙결 균열에서 얼어붙은 채 떠도는 망령. 닿으면 체온을 빼앗긴다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: frost revenant, ice-crusted corpse in frozen armour, pale blue mist pouring off it, icicle claws, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1637,11 +1637,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 demon "잿빛 군주" — 용광로 폐구역의 주인. 식지 않은 쇳물을 그대로 두르고 있다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: ash sovereign demon, charcoal skin cracked with molten orange, drifting ash, crown of burnt horns, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1654,11 +1654,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: C급 undead "성가대의 괴물" — 폐성당의 성가대가 하나로 엉겨 붙은 것. 아직도 노래한다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: choir abomination, a mass of fused corpses in cathedral robes, too many singing mouths, no eyes, rank-C dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1671,7 +1671,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "드레이크" — 아직 다 자라지 않은 비룡. 그래도 숨결 한 번이면 소대가 날아간다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body with the wings spread, seen three-quarter from slightly below so it looms over the viewer. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: young drake, broad scaled body, short horns, folded membrane wings, smoke curling from its nostrils, rank-B dungeon monster.
 
@@ -1688,7 +1688,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "화염 폭군" — 둥지의 주인. 접근하는 모든 것을 재로 만든다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body with the wings spread, seen three-quarter from slightly below so it looms over the viewer. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: flame tyrant dragon, magma glowing between black scales, flame roiling in its open jaws, wings spread, rank-B dungeon monster.
 
@@ -1705,7 +1705,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "와이번" — 드레이크보다 작지만 더 빠르다. 하늘을 내주면 끝이다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body with the wings spread, seen three-quarter from slightly below so it looms over the viewer. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: wyvern, two legs and vast membrane wings, whip tail with a venom barb, hooked wing claws, diving posture, rank-B dungeon monster.
 
@@ -1722,11 +1722,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 golem "강철 거신" — 공중 요새를 지키던 병기. 한 발짝에 바닥이 꺼진다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: colossal iron construct, riveted plate body, furnace-glow core, piston limbs, one arm a siege hammer, rank-B dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1739,7 +1739,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 dragon "폭풍룡" — 공중 요새 잔해 위에 자리잡은 용. 날개를 펴면 구름이 갈라진다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body with the wings spread, seen three-quarter from slightly below so it looms over the viewer. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: serpentine storm dragon, long coiling body, lightning arcing along its spines, storm clouds in its wake, rank-B dungeon monster.
 
@@ -1756,11 +1756,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: B급 demon "심연의 문지기" — 더 깊은 곳으로 가는 문 앞에 서 있다. 지나가려면 치워야 한다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: abyss gatekeeper demon, towering armoured figure with a sealed faceplate, chained greatsword, void seeping from its back, rank-B dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1773,11 +1773,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 demon "공허 추적자" — 시야 밖에서만 움직인다. 보였을 때는 이미 거리가 좁혀져 있다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: void stalker demon, elongated black figure, no face, arms too long, reality smearing around its edges, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1790,7 +1790,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 spirit "천사의 껍데기" — 무언가 거대한 것이 빠져나간 자리. 아직 심판만 반복한다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: hollow seraph husk, empty gilded armour held together by light, six ragged wings of feathers and glass, halo cracked, rank-A dungeon monster.
 
@@ -1807,11 +1807,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 golem "거신의 파편" — 거신 하나가 부서져 생긴 조각. 조각 하나가 건물만 하다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: fragment of a fallen titan, enormous broken stone limb reassembled by glowing mana, runes along the fracture lines, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is a machine or a statue, not a person — no human skin and no human face.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1824,11 +1824,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 undead "혈계 기사" — 폐왕을 섬기던 기사. 제 피를 태워 검을 휘두른다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: blood knight, crimson-stained plate armour, blood flowing like liquid along the blade, red mist at its feet, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1841,11 +1841,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 undead "폐왕" — 제 나라를 게이트째로 잃은 왕. 옥좌에서 내려온 적이 없다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: fallen undead king on his feet, tattered royal mantle over mummified armour, cracked crown, cold authority, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1858,11 +1858,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: A급 demon "공허의 파수꾼" — 회랑 끝에 서서 들어온 것을 하나씩 지워 간다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: void warden, immense sentinel of layered dark plate, many burning eyes in the gaps, gravity bending around it, rank-A dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1875,7 +1875,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 spirit "재앙 망령" — 게이트가 닫히지 않은 채 수십 년을 버틴 자리에서 태어난다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: calamity wraith, colossal spectral shroud, hollow screaming face, storm of torn cloth and spirits, rank-S dungeon monster.
 
@@ -1892,11 +1892,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 demon "공포의 집정관" — 게이트 너머의 질서를 집행한다. 교섭 기록은 없다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: dread archon, supreme demon general in baroque black armour, enormous spread wings, halo of burning sigils, rank-S dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1909,7 +1909,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 dragon "고룡" — 드레이크와 같은 이름을 쓰는 것이 실례인 존재.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body with the wings spread, seen three-quarter from slightly below so it looms over the viewer. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: elder dragon, ancient scarred scales, broken horn, vast wings, eyes like furnaces, mountain-scale presence, rank-S dungeon monster.
 
@@ -1926,11 +1926,11 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 demon "게이트의 주인" — 정점의 게이트 최심부에 앉아 있는 것. 협회의 공식 기록에는 "관측됨"이라는 한 줄만 남아 있다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: gate sovereign, the master of the gates, regal demonic figure, a tear in the world as a throne behind it, rank-S dungeon monster.
 
-Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
+Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. It is humanoid in shape, but it must not read as a human being — keep the face monstrous.
 
 Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.
 
@@ -1943,7 +1943,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 - 대상: S급 spirit "종말의 균열체" — 재앙 균열 그 자체가 형태를 가진 것. 닫지 못하면 도시가 사라진다.
 
 ```
-A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
+A single tall image, 3:4 portrait orientation. Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
 Subject: world ender, incomprehensible rift entity, folding geometry, light bleeding from the seams of reality, rank-S dungeon monster.
 

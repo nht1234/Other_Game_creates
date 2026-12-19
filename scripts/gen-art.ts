@@ -91,6 +91,7 @@ function collect(): Job[] {
     make: (slot: ArtSlot) => string | null,
     subject: string,
     kind: SubjectKind,
+    family?: string,
   ): void => {
     for (const [slot, key] of Object.entries(refs ?? {})) {
       if (!key) continue;
@@ -104,7 +105,7 @@ function collect(): Job[] {
           if (out === null) throw new Error(`${key}: ${s} 슬롯을 그릴 방법이 없습니다`);
           return out;
         },
-        prompt: promptFor(s, subject, kind),
+        prompt: promptFor(s, subject, kind, family),
       });
     }
   };
@@ -141,6 +142,7 @@ function collect(): Job[] {
       (slot) => (slot === 'battler' ? battlerSvg(spec) : slot === 'portrait' ? portraitSvg(spec) : null),
       monsterSubject(m),
       'creature',
+      m.family,
     );
   }
 

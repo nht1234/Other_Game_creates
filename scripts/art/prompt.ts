@@ -151,6 +151,36 @@ export const SLOT_PROMPT: Record<ArtSlot, string> = {
     'single VFX sprite on fully transparent background, no background elements',
 };
 
+/**
+ * 입상 자세는 **체형**에 따라 달라야 한다.
+ *
+ * 'weight on one leg' 는 사람에게나 맞는 말이다. 슬라임한테 한쪽 다리에
+ * 무게를 실으라고 하면 모델은 없는 다리를 만들어 낸다. 실제로 그렇게 나온다.
+ * 그래서 계열에서 체형을 뽑아 자세 문장을 갈아 끼운다.
+ */
+export type Build = 'biped' | 'quadruped' | 'crawler' | 'amorphous' | 'construct' | 'winged';
+
+export const BUILD_OF: Record<string, Build> = {
+  humanoid: 'biped',
+  undead: 'biped',
+  demon: 'biped',
+  golem: 'construct',
+  beast: 'quadruped',
+  insect: 'crawler',
+  spirit: 'amorphous',
+  dragon: 'winged',
+};
+
+/** 태그형(SD) 자세 문장 */
+export const BATTLER_POSE: Record<Build, string> = {
+  biped: 'full body, standing battle-ready pose with weight on one leg, slight three-quarter turn',
+  quadruped: 'full body on all fours, three-quarter side view, head lowered and lunging',
+  crawler: 'full body low to the ground on many legs, three-quarter view from slightly above',
+  amorphous: 'full body, no legs, hovering or settled in place, three-quarter view',
+  construct: 'full body, standing heavy and planted with both feet down, slight three-quarter turn',
+  winged: 'full body with wings spread, three-quarter view from slightly below',
+};
+
 export const SLOT_SPEC: Record<ArtSlot, string> = {
   portrait: '1:1 정사각, 512x512, 상반신',
   battler: '3:4 세로, 512x683, 전신, 배경 투명 (PNG)',
@@ -335,8 +365,21 @@ export function gateSubject(g: {
   return `${place}, rank-${g.rank} gate interior, ${mood}`;
 }
 
-export function promptFor(slot: ArtSlot, subject: string, kind: SubjectKind = 'character'): string {
-  return `${subject}, ${SLOT_PROMPT[slot]}, ${STYLE_OF[kind]}`;
+export function promptFor(
+  slot: ArtSlot,
+  subject: string,
+  kind: SubjectKind = 'character',
+  family?: string,
+): string {
+  const build = family ? BUILD_OF[family] : undefined;
+  let framing = SLOT_PROMPT[slot];
+  if (slot === 'battler' && build) {
+    framing = `${BATTLER_POSE[build]}, full transparent background, no ground shadow`;
+  } else if (slot === 'portrait' && kind === 'creature') {
+    framing =
+      'close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background';
+  }
+  return `${subject}, ${framing}, ${STYLE_OF[kind]}`;
 }
 
 /** 슬롯에 맞는 금지어 */
@@ -366,12 +409,28 @@ const GPT_FRAMING: Record<ArtSlot, string> = {
     'A single square image of one visual effect on a fully transparent background (PNG with alpha). No background elements.',
 };
 
+/** GPT용 입상 자세 — 체형마다 다르다 */
+const GPT_POSE: Record<Build, string> = {
+  biped:
+    'Full body, standing battle-ready with the weight on one leg, turned slightly three-quarter.',
+  quadruped:
+    'Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright.',
+  crawler:
+    'Full body, low to the ground on many legs, seen three-quarter from slightly above. It is an invertebrate — do not give it arms or legs like a person.',
+  amorphous:
+    'Full body, hovering or settled in place. It has no legs and no skeleton — do not invent any. Three-quarter view.',
+  construct:
+    'Full body, standing heavy and planted with both feet on the ground, turned slightly three-quarter.',
+  winged:
+    'Full body with the wings spread, seen three-quarter from slightly below so it looms over the viewer.',
+};
+
 /** 종류별 화풍 지시 */
 const GPT_STYLE: Record<SubjectKind, string> = {
   character:
     'Painterly anime key visual, the quality of a modern Japanese TV anime or light novel adaptation. Soft airbrushed rendering with sharp accent shadows — not flat cel fills, and no heavy black outlines. Large expressive anime eyes with a layered iris and specular highlights, glossy hair, costume with visible straps, buckles and fabric folds.',
   creature:
-    'Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.',
+    'Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth.',
   scene:
     'Painterly anime background art, the quality of a modern Japanese TV anime. Clear foreground, midground and far layers. Volumetric light shafts, atmospheric haze, airborne dust. Tell the story of the place through props, debris and wear.',
   object:
@@ -396,17 +455,42 @@ const GPT_AVOID =
 const GPT_AVOID_SCENE = `${GPT_AVOID} Above all, no people — not even a distant silhouette.`;
 
 /** GPT 에 그대로 붙여 넣을 프롬프트 */
+/**
+ * 사람 얼굴 금지는 **비인간형에만** 붙인다.
+ * 고블린·언데드·악마는 사람 꼴이 맞다. 거기에 "사람 얼굴 금지"를 붙이면
+ * 모델이 얼굴 자리를 뭉개 버린다.
+ */
+const GPT_FACE: Partial<Record<Build, string>> = {
+  biped: 'It is humanoid in shape, but it must not read as a human being — keep the face monstrous.',
+  quadruped: 'Do not give it a human face.',
+  crawler: 'Do not give it a human face.',
+  amorphous: 'Do not give it a human face.',
+  construct: 'It is a machine or a statue, not a person — no human skin and no human face.',
+  winged: 'Do not give it a human face.',
+};
+
 export function gptPromptFor(
   slot: ArtSlot,
   subject: string,
   kind: SubjectKind = 'character',
+  family?: string,
 ): string {
+  const build = family ? BUILD_OF[family] : undefined;
+  let framing = GPT_FRAMING[slot];
+  if (slot === 'battler' && build) {
+    framing = `A single tall image, 3:4 portrait orientation. ${GPT_POSE[build]} The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.`;
+  } else if (slot === 'portrait' && kind === 'creature') {
+    // '가슴 위'는 사람에게나 쓰는 말이다. 네발짐승과 슬라임에는 안 맞는다.
+    framing =
+      "A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.";
+  }
+  const style = build && GPT_FACE[build] ? `${GPT_STYLE[kind]} ${GPT_FACE[build]}` : GPT_STYLE[kind];
   return [
-    GPT_FRAMING[slot],
+    framing,
     '',
     `Subject: ${subject}.`,
     '',
-    `Style: ${GPT_STYLE[kind]}`,
+    `Style: ${style}`,
     '',
     GPT_TONE,
     '',

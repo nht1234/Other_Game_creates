@@ -124,6 +124,41 @@ npx tsx scripts/gen-art.ts
   (이 계산은 저장소에 스크립트로 넣지 않았다. Node 만으로는 PNG 를
   못 읽고, 이것 하나 때문에 의존성을 늘릴 일은 아니다.)
 
+### 한 묶음씩 뽑기
+
+140장을 한 번에 뽑을 일은 없다. "초반 몬스터 열 마리"처럼 묶어서 작업한다.
+`--only` 로 id 를 골라 따로 파일을 뽑을 수 있다.
+
+```bash
+npx tsx scripts/art-report.ts --gpt \
+  --only slime_blob,stray_hound,goblin \
+  --out docs/ART-PROMPTS-BATCH1.md
+```
+
+id 는 아트 키 가운데 토막이다 (`monster/slime_blob/battler` → `slime_blob`).
+없는 id 를 적으면 그 자리에서 알려주고 멈춘다 — 조용히 빠뜨리지 않는다.
+
+### 자세는 체형에 따라 달라진다
+
+`'weight on one leg'` 는 사람에게나 맞는 말이다. 슬라임에게 한쪽 다리에
+무게를 실으라고 하면 모델은 **없는 다리를 만들어 낸다.** 그래서 몬스터
+계열에서 체형을 뽑아 자세 문장을 갈아 끼운다 (`BUILD_OF`, `GPT_POSE`).
+
+| 계열 | 체형 | 자세 |
+| --- | --- | --- |
+| humanoid, undead, demon | biped | 한쪽 다리에 무게, 3/4 턴 |
+| beast | quadruped | 네 발로, 머리 낮추고 덮치기 직전 |
+| insect | crawler | 바닥에 붙어 여러 다리로, 약간 위에서 |
+| spirit | amorphous | 다리도 뼈대도 없음, 떠 있거나 고여 있음 |
+| golem | construct | 두 발 딛고 무겁게 |
+| dragon | winged | 날개 펴고, 약간 아래에서 올려다보기 |
+
+"사람 얼굴 금지"도 같이 갈린다. 고블린·언데드·악마는 사람 꼴이 맞으므로
+금지하면 모델이 얼굴 자리를 뭉갠다. 대신 "사람으로 읽히면 안 된다"로 쓴다.
+
+초상도 마찬가지다. 몬스터에게 'chest up(가슴 위)' 은 안 맞아서
+'머리와 몸 앞쪽 클로즈업' 으로 바꾼다.
+
 ### 입상(battler)은 배경이 없어야 한다
 
 초상은 배경이 있어도 된다. 카드 안에 들어가니까. **입상은 다르다.**
