@@ -5,10 +5,10 @@
     "class/blade/battler": {
       "default": {
         "kind": "still",
-        "src": "class/blade/battler.svg"
+        "src": "class/blade/battler.png"
       },
       "prompt": "young male hunter swordsman, short black hair, black tactical coat over a high collar, mana-wreathed longsword held low, modern-day South Korean gate hunter, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "class/mage/portrait": {
       "default": {
@@ -21,10 +21,10 @@
     "class/mage/battler": {
       "default": {
         "kind": "still",
-        "src": "class/mage/battler.svg"
+        "src": "class/mage/battler.png"
       },
       "prompt": "young female elemental mage, long violet hair, hooded technical coat, floating runic sigils around her staff, violet mana glow as the accent light, modern-day South Korean gate hunter, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "class/guardian/portrait": {
       "default": {
@@ -37,10 +37,10 @@
     "class/guardian/battler": {
       "default": {
         "kind": "still",
-        "src": "class/guardian/battler.svg"
+        "src": "class/guardian/battler.png"
       },
       "prompt": "broad-shouldered shield bearer in heavy plate, tower shield planted on the ground, calm determined face, pale steel and amber lamplight as the accent, modern-day South Korean gate hunter, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "class/assassin/portrait": {
       "default": {
@@ -53,10 +53,10 @@
     "class/assassin/battler": {
       "default": {
         "kind": "still",
-        "src": "class/assassin/battler.svg"
+        "src": "class/assassin/battler.png"
       },
       "prompt": "lean hooded knife fighter, dark purple bodysuit, low crouch, shadow clinging to twin daggers, cold magenta edge light as the accent, modern-day South Korean gate hunter, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "class/healer/portrait": {
       "default": {
@@ -69,10 +69,10 @@
     "class/healer/battler": {
       "default": {
         "kind": "still",
-        "src": "class/healer/battler.svg"
+        "src": "class/healer/battler.png"
       },
       "prompt": "gentle female support caster, long golden hair, white and gold robe, warm light gathering in cupped hands, warm gold glow as the accent against the dark, modern-day South Korean gate hunter, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/slime_blob/battler": {
       "default": {

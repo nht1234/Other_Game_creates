@@ -48,21 +48,31 @@ describe('권장 레벨에서는 모든 계열이 게이트를 공략할 수 있
     { id: 'gate_apex', level: 69 },
   ]) {
     for (const cls of ['blade', 'mage', 'guardian', 'assassin', 'healer']) {
-      it(`${gate.id} — ${cls} (Lv.${gate.level})`, () => {
-        const rate = clearRate(cls, gate.level, gate.id, TRIALS);
-        expect(rate, `클리어율 ${(rate * 100).toFixed(0)}%`).toBeGreaterThanOrEqual(0.8);
-      });
+      // 고레벨 게이트 40판은 기본 5초를 넘길 때가 있다. 느려서 실패하는 건
+      // 밸런스가 깨진 게 아니므로 시간만 넉넉히 준다.
+      it(
+        `${gate.id} — ${cls} (Lv.${gate.level})`,
+        () => {
+          const rate = clearRate(cls, gate.level, gate.id, TRIALS);
+          expect(rate, `클리어율 ${(rate * 100).toFixed(0)}%`).toBeGreaterThanOrEqual(0.8);
+        },
+        30_000,
+      );
     }
   }
 });
 
 describe('계열 간 격차', () => {
-  it('권장 레벨에서 계열별 클리어율 차이가 과하지 않다', () => {
-    const rates = ['blade', 'mage', 'guardian', 'assassin', 'healer'].map((cls) =>
-      clearRate(cls, 21, 'gate_rift', TRIALS),
-    );
-    expect(Math.max(...rates) - Math.min(...rates)).toBeLessThanOrEqual(0.25);
-  });
+  it(
+    '권장 레벨에서 계열별 클리어율 차이가 과하지 않다',
+    () => {
+      const rates = ['blade', 'mage', 'guardian', 'assassin', 'healer'].map((cls) =>
+        clearRate(cls, 21, 'gate_rift', TRIALS),
+      );
+      expect(Math.max(...rates) - Math.min(...rates)).toBeLessThanOrEqual(0.25);
+    },
+    30_000,
+  );
 });
 
 describe('권장 레벨보다 한참 낮으면 쉽게 클리어되지 않는다', () => {

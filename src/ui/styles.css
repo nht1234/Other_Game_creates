@@ -1082,14 +1082,32 @@ img.art--portrait {
   place-items: center;
   padding: 2px;
 }
+/*
+ * 입상 뒤의 무대광.
+ * 그림이 어두우면 검은 배경에 묻혀 덩어리로만 보인다.
+ * 뒤에서 옅게 받쳐 주면 실루엣이 떨어져 나온다.
+ */
+.battler__figure::before {
+  content: '';
+  position: absolute;
+  inset: -10% -14% -4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(58% 50% at 50% 42%, rgba(104, 142, 204, 0.2) 0%, rgba(104, 142, 204, 0.07) 46%, transparent 72%),
+    radial-gradient(40% 9% at 50% 97%, rgba(0, 0, 0, 0.55) 0%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
 .battler__art {
-  width: 86px;
-  height: 108px;
+  position: relative;
+  z-index: 1;
+  width: 108px;
+  height: 144px;
   animation: idle-float 3.2s ease-in-out infinite;
 }
 .battler--party .battler__art {
-  width: 104px;
-  height: 130px;
+  width: 128px;
+  height: 170px;
 }
 @keyframes idle-float {
   0%, 100% { transform: translateY(0); }
@@ -1936,15 +1954,15 @@ img.art--portrait {
     width: 108px;
   }
   .battler__art {
-    width: 70px;
-    height: 88px;
+    width: 86px;
+    height: 114px;
   }
   .battler--party {
     width: 160px;
   }
   .battler--party .battler__art {
-    width: 88px;
-    height: 112px;
+    width: 104px;
+    height: 138px;
   }
 }
 
