@@ -243,7 +243,14 @@ function TurnOrder({ combat, view }: { combat: CombatState; view: BattleView }):
             title={`${unit.name}${i === 0 ? ' — 지금' : ''}`}
             style={{ '--slot-tint': RANK_TINT[unit.rank] } as React.CSSProperties}
           >
-            <span aria-hidden="true">{unit.glyph ?? (unit.side === 'party' ? '🧍' : '👾')}</span>
+            <Art
+              refs={unit.art}
+              slot="portrait"
+              glyph={unit.glyph ?? (unit.side === 'party' ? '🧍' : '👾')}
+              tint={RANK_TINT[unit.rank]}
+              label={unit.name}
+              className="turn-order__face"
+            />
           </span>
         );
       })}

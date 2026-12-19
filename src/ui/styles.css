@@ -915,6 +915,18 @@ img.art--portrait {
   opacity: 0.55;
   transition: opacity 0.2s, transform 0.2s;
 }
+/* 순서 칸에도 초상을 쓴다. 그림이 없으면 Art 가 알아서 글리프로 떨어진다. */
+.turn-order__slot {
+  overflow: hidden;
+}
+.turn-order__face {
+  width: 100%;
+  height: 100%;
+}
+img.turn-order__face {
+  object-fit: cover;
+  border-radius: 50%;
+}
 .turn-order__slot--ally {
   box-shadow: inset 0 -2px 0 var(--accent);
 }

@@ -77,89 +77,89 @@
     "monster/slime_blob/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/slime_blob/battler.svg"
+        "src": "monster/slime_blob/battler.png"
       },
       "prompt": "translucent gelatinous slime blob, jiggling dome body, swallowed debris floating inside, two simple glowing eye dots, rank-F dungeon monster, full body, no legs, hovering or settled in place, three-quarter view, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/slime_blob/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/slime_blob/portrait.svg"
+        "src": "monster/slime_blob/portrait.png"
       },
       "prompt": "translucent gelatinous slime blob, jiggling dome body, swallowed debris floating inside, two simple glowing eye dots, rank-F dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/stray_hound/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/stray_hound/battler.svg"
+        "src": "monster/stray_hound/battler.png"
       },
       "prompt": "mangy feral stray dog, matted grey fur, ribs showing, bared yellow teeth, faint mana glow in its eyes, rank-F dungeon monster, full body on all fours, three-quarter side view, head lowered and lunging, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/stray_hound/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/stray_hound/portrait.svg"
+        "src": "monster/stray_hound/portrait.png"
       },
       "prompt": "mangy feral stray dog, matted grey fur, ribs showing, bared yellow teeth, faint mana glow in its eyes, rank-F dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/moss_crawler/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/moss_crawler/battler.svg"
+        "src": "monster/moss_crawler/battler.png"
       },
       "prompt": "fat moss-covered grub the size of a dog, damp green carapace, mandibles, segmented body, rank-F dungeon monster, full body low to the ground on many legs, three-quarter view from slightly above, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/moss_crawler/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/moss_crawler/portrait.svg"
+        "src": "monster/moss_crawler/portrait.png"
       },
       "prompt": "fat moss-covered grub the size of a dog, damp green carapace, mandibles, segmented body, rank-F dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/dust_wisp/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/dust_wisp/battler.svg"
+        "src": "monster/dust_wisp/battler.png"
       },
       "prompt": "small floating dust spirit, swirling grey motes around a dim core, trailing wisps, rank-F dungeon monster, full body, no legs, hovering or settled in place, three-quarter view, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/dust_wisp/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/dust_wisp/portrait.svg"
+        "src": "monster/dust_wisp/portrait.png"
       },
       "prompt": "small floating dust spirit, swirling grey motes around a dim core, trailing wisps, rank-F dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/scrap_puppet/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/scrap_puppet/battler.svg"
+        "src": "monster/scrap_puppet/battler.png"
       },
       "prompt": "crude puppet assembled from scrap metal and junk, mismatched limbs, single flickering lamp eye, rank-F dungeon monster, full body, standing heavy and planted with both feet down, slight three-quarter turn, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/scrap_puppet/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/scrap_puppet/portrait.svg"
+        "src": "monster/scrap_puppet/portrait.png"
       },
       "prompt": "crude puppet assembled from scrap metal and junk, mismatched limbs, single flickering lamp eye, rank-F dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/alley_king/battler": {
       "default": {
         "kind": "still",
         "src": "monster/alley_king/battler.svg"
       },
-      "prompt": "oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king, rank-F dungeon monster, full body on all fours, three-quarter side view, head lowered and lunging, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "prompt": "enormous alpha stray dog, twice the size of a normal dog, hulking four-legged beast, scarred muzzle, torn ear, thick matted mane, no crown and no clothing, rank-F dungeon monster, full body on all fours, three-quarter side view, head lowered and lunging, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
       "credit": "procedural svg · scripts/gen-art.ts"
     },
     "monster/alley_king/portrait": {
@@ -167,7 +167,7 @@
         "kind": "still",
         "src": "monster/alley_king/portrait.svg"
       },
-      "prompt": "oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king, rank-F dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "prompt": "enormous alpha stray dog, twice the size of a normal dog, hulking four-legged beast, scarred muzzle, torn ear, thick matted mane, no crown and no clothing, rank-F dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
       "credit": "procedural svg · scripts/gen-art.ts"
     },
     "monster/sludge_mother/battler": {
@@ -189,58 +189,58 @@
     "monster/goblin/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/goblin/portrait.svg"
+        "src": "monster/goblin/portrait.png"
       },
       "prompt": "small green goblin, pointed ears, loincloth and scavenged leather, rusty cleaver, cunning sneer, rank-E dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/goblin_archer/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/goblin_archer/battler.svg"
+        "src": "monster/goblin_archer/battler.png"
       },
       "prompt": "lean green goblin archer, crude shortbow drawn, quiver of bone-tipped arrows, squinting aim, rank-E dungeon monster, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/goblin_archer/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/goblin_archer/portrait.svg"
+        "src": "monster/goblin_archer/portrait.png"
       },
       "prompt": "lean green goblin archer, crude shortbow drawn, quiver of bone-tipped arrows, squinting aim, rank-E dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/cave_rat/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/cave_rat/battler.svg"
+        "src": "monster/cave_rat/battler.png"
       },
       "prompt": "enormous cave rat, wet grey fur, long naked tail, chisel incisors, red eyes, rank-E dungeon monster, full body on all fours, three-quarter side view, head lowered and lunging, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/cave_rat/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/cave_rat/portrait.svg"
+        "src": "monster/cave_rat/portrait.png"
       },
       "prompt": "enormous cave rat, wet grey fur, long naked tail, chisel incisors, red eyes, rank-E dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/goblin_chief/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/goblin_chief/battler.svg"
+        "src": "monster/goblin_chief/battler.png"
       },
       "prompt": "hulking goblin chieftain, scarred green skin, bone trophies and stolen pauldron, massive cleaver, roaring, rank-E dungeon monster, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/goblin_chief/portrait": {
       "default": {
         "kind": "still",
-        "src": "monster/goblin_chief/portrait.svg"
+        "src": "monster/goblin_chief/portrait.png"
       },
       "prompt": "hulking goblin chieftain, scarred green skin, bone trophies and stolen pauldron, massive cleaver, roaring, rank-E dungeon monster, close up on the head and front of the body, three-quarter view, facing the viewer, simple dark gradient background, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     },
     "monster/kobold/battler": {
       "default": {
@@ -1117,10 +1117,10 @@
     "monster/goblin/battler": {
       "default": {
         "kind": "still",
-        "src": "monster/goblin/battler.svg"
+        "src": "monster/goblin/battler.png"
       },
       "prompt": "small green goblin, pointed ears, loincloth and scavenged leather, rusty cleaver, cunning sneer, rank-E dungeon monster, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
-      "credit": "procedural svg · scripts/gen-art.ts"
+      "credit": "ai image · 사람이 넣음"
     }
   }
 }

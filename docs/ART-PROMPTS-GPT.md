@@ -192,7 +192,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 ```
 A single square (1:1) image. Close up on the creature's head and the front of its body, three-quarter view, facing the viewer. Plain dark background, no scenery.
 
-Subject: oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king, rank-F dungeon monster.
+Subject: enormous alpha stray dog, twice the size of a normal dog, hulking four-legged beast, scarred muzzle, torn ear, thick matted mane, no crown and no clothing, rank-F dungeon monster.
 
 Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
 
@@ -1163,7 +1163,7 @@ Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat 
 ```
 A single tall image, 3:4 portrait orientation. Full body on all fours, seen from a three-quarter side angle, head lowered and about to lunge. It walks on four legs — do not stand it upright. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.
 
-Subject: oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king, rank-F dungeon monster.
+Subject: enormous alpha stray dog, twice the size of a normal dog, hulking four-legged beast, scarred muzzle, torn ear, thick matted mane, no crown and no clothing, rank-F dungeon monster.
 
 Style: Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.
 

@@ -226,7 +226,9 @@ export const MONSTER_SUBJECT: Record<string, string> = {
   moss_crawler: 'fat moss-covered grub the size of a dog, damp green carapace, mandibles, segmented body',
   dust_wisp: 'small floating dust spirit, swirling grey motes around a dim core, trailing wisps',
   scrap_puppet: 'crude puppet assembled from scrap metal and junk, mismatched limbs, single flickering lamp eye',
-  alley_king: 'oversized alpha stray dog, scarred muzzle, torn ear, thick matted mane, back-alley king',
+  // 'king' 이라는 단어를 넣었더니 모델이 왕관 쓴 사람을 그려 왔다. 개라고 못박는다.
+  alley_king:
+    'enormous alpha stray dog, twice the size of a normal dog, hulking four-legged beast, scarred muzzle, torn ear, thick matted mane, no crown and no clothing',
   sludge_mother: 'bloated dark sludge creature, dripping viscous body, smaller slimes budding off its mass',
   // E
   goblin: 'small green goblin, pointed ears, loincloth and scavenged leather, rusty cleaver, cunning sneer',
