@@ -61,7 +61,17 @@ mkdir -p art-in                        # 만든 그림을 여기에 넣는다
 npx tsx scripts/import-art.ts          # 게임에 설치
 npx tsx scripts/import-art.ts --dry    # 어디로 갈지만 확인
 npx tsx scripts/import-art.ts --keys   # 쓸 수 있는 아트 키 140개
+npx tsx scripts/art-report.ts --gpt    # docs/ART-PROMPTS-GPT.md (GPT용 문장형)
 ```
+
+프롬프트집은 두 벌이다. 내용은 같고 쓰는 곳이 다르다.
+
+| 파일 | 형태 | 어디에 |
+| --- | --- | --- |
+| `docs/ART-PROMPTS.md` | 쉼표로 늘어놓은 태그 + 별도 네거티브 | Stable Diffusion 계열 |
+| `docs/ART-PROMPTS-GPT.md` | 문장. 금지 사항도 문장 안에 | ChatGPT 등 네거티브 칸이 없는 것 |
+
+소재 문장은 `scripts/art/prompt.ts` 한 군데에서 나오므로 두 벌이 갈라지지 않는다.
 
 **한 장만 시험해 볼 때**는 이름을 바꿀 필요도, 폴더를 만들 필요도 없다.
 받은 파일을 그대로 가리키고 자리를 지정하면 된다.

@@ -343,3 +343,73 @@ export function promptFor(slot: ArtSlot, subject: string, kind: SubjectKind = 'c
 export function negativeFor(kind: SubjectKind): string {
   return kind === 'scene' ? NEGATIVE_SCENE : NEGATIVE;
 }
+
+// ─────────────────────────────────────────────────────────────────────────
+// GPT(ChatGPT 이미지 생성)용 프롬프트
+//
+// GPT 는 네거티브 프롬프트 칸이 따로 없고, 쉼표로 늘어놓은 태그보다
+// 사람에게 말하듯 쓴 문장을 훨씬 잘 따른다. 그래서 같은 내용을 문장으로
+// 다시 쓴다. 내용은 위와 같다 — 기준이 둘로 갈라지지 않게 소재 문장
+// (CLASS_SUBJECT / MONSTER_SUBJECT / GATE_SUBJECT)은 그대로 쓴다.
+// ─────────────────────────────────────────────────────────────────────────
+
+/** 슬롯별 구도·크기 지시 */
+const GPT_FRAMING: Record<ArtSlot, string> = {
+  portrait:
+    'A single square (1:1) image. Bust portrait — chest up, three-quarter view, looking at the viewer. Plain dark background, no scenery.',
+  battler:
+    'A single tall image, 3:4 portrait orientation. Full body, standing battle-ready pose with the weight on one leg, turned slightly three-quarter. The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the figure will be placed over a battle screen.',
+  icon: 'A single square (1:1) image. One object, centred, on a plain dark background.',
+  scene:
+    'A single wide image, 16:9 landscape. A location only — absolutely no people, no characters and no figures of any kind. Eye-level camera, wide establishing shot.',
+  effect:
+    'A single square image of one visual effect on a fully transparent background (PNG with alpha). No background elements.',
+};
+
+/** 종류별 화풍 지시 */
+const GPT_STYLE: Record<SubjectKind, string> = {
+  character:
+    'Painterly anime key visual, the quality of a modern Japanese TV anime or light novel adaptation. Soft airbrushed rendering with sharp accent shadows — not flat cel fills, and no heavy black outlines. Large expressive anime eyes with a layered iris and specular highlights, glossy hair, costume with visible straps, buckles and fabric folds.',
+  creature:
+    'Painterly anime monster design, the quality of a modern Japanese TV anime. Soft airbrushed rendering with sharp accent shadows, no heavy black outlines. The silhouette must read at a glance. Glowing eyes, detailed hide, scales or armour plating, wet highlights on claws and teeth. Do not give it a human face.',
+  scene:
+    'Painterly anime background art, the quality of a modern Japanese TV anime. Clear foreground, midground and far layers. Volumetric light shafts, atmospheric haze, airborne dust. Tell the story of the place through props, debris and wear.',
+  object:
+    'Painterly anime game-item icon. Clean readable silhouette, soft inner glow.',
+  effect:
+    'Hand-drawn anime VFX frame, sakuga effect animation. Bright core with a sharp falloff, sparks and debris.',
+};
+
+/**
+ * 톤 지시. 이게 이 세트의 핵심이다.
+ *
+ * 검사·치유사 두 장을 재어 보니 배경 바탕이 각각 명도 0.11 과 0.12 였다.
+ * 밝기는 인물이 내는 빛에서만 올라왔다. 다섯 장이 한 화면에 서는데
+ * 이 조건이 깨지면 한 작품으로 안 보인다. 그래서 문장으로 못박는다.
+ */
+const GPT_TONE =
+  'Tone: keep the whole image dark and low-key. The background must stay close to black. All of the brightness has to come from the subject itself and its own light — do not light the scene evenly, and do not use a bright or white backdrop. Strong rim light, high contrast between the lit edge and the dark mass.';
+
+const GPT_AVOID =
+  'Avoid: 3D renders, photorealism, Western cartoon style, chibi proportions, flat vector art, rough sketch lines, any text, letters, watermarks or signatures, extra limbs or extra fingers.';
+
+const GPT_AVOID_SCENE = `${GPT_AVOID} Above all, no people — not even a distant silhouette.`;
+
+/** GPT 에 그대로 붙여 넣을 프롬프트 */
+export function gptPromptFor(
+  slot: ArtSlot,
+  subject: string,
+  kind: SubjectKind = 'character',
+): string {
+  return [
+    GPT_FRAMING[slot],
+    '',
+    `Subject: ${subject}.`,
+    '',
+    `Style: ${GPT_STYLE[kind]}`,
+    '',
+    GPT_TONE,
+    '',
+    kind === 'scene' ? GPT_AVOID_SCENE : GPT_AVOID,
+  ].join('\n');
+}

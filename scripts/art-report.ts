@@ -6,6 +6,7 @@
  *   npx tsx scripts/art-report.ts --prompts battler   # 특정 슬롯만
  *   npx tsx scripts/art-report.ts --stub       # 비어 있는 키를 매니페스트에 틀만 추가
  *   npx tsx scripts/art-report.ts --pack       # docs/ART-PROMPTS.md 에 전체 프롬프트집 생성
+ *   npx tsx scripts/art-report.ts --gpt        # docs/ART-PROMPTS-GPT.md (GPT 에 붙여넣는 문장형)
  *
  * 콘텐츠가 요구하는 art 키를 전부 모아 public/assets/manifest.json 과 비교한다.
  * AI로 그림을 만들 때 "무엇을 몇 장 만들어야 하는지" 목록을 뽑는 용도다.
@@ -24,6 +25,7 @@ import {
   STYLE_BLOCKS,
   classSubject,
   gateSubject,
+  gptPromptFor,
   monsterSubject,
   promptFor,
   type SubjectKind,
@@ -228,6 +230,55 @@ function writePack(needed: Needed[]): void {
   console.log('그림을 만들어 art-in/ 에 넣고 npx tsx scripts/import-art.ts 를 돌리세요.');
 }
 
+/**
+ * GPT(ChatGPT 이미지 생성)용 프롬프트집.
+ *
+ * GPT 는 네거티브 칸이 따로 없고 태그 나열보다 문장을 잘 따른다.
+ * 소재 문장은 --pack 과 같은 걸 쓰므로 둘이 갈라지지 않는다.
+ */
+function writeGptPack(needed: Needed[]): void {
+  const path = resolve(process.cwd(), 'docs/ART-PROMPTS-GPT.md');
+  const lines: string[] = [];
+  lines.push('# 아트 프롬프트집 — GPT용');
+  lines.push('');
+  lines.push('`npx tsx scripts/art-report.ts --gpt` 이 만든 파일이다. 직접 고치지 말 것.');
+  lines.push('');
+  lines.push('태그를 쉼표로 늘어놓은 `ART-PROMPTS.md` 와 내용은 같고, **문장으로** 다시 썼다.');
+  lines.push('GPT 는 네거티브 프롬프트 칸이 따로 없어서 금지 사항도 문장 안에 넣었다.');
+  lines.push('블록 하나를 통째로 복사해 GPT 에 그대로 붙여 넣으면 된다.');
+  lines.push('');
+  lines.push('받은 그림은 이름을 바꿀 필요 없다. 자리만 지정하면 된다.');
+  lines.push('');
+  lines.push('```bash');
+  lines.push('npx tsx scripts/import-art.ts --file <받은 그림> --key <아트 키>');
+  lines.push('```');
+  lines.push('');
+
+  const bySlot = new Map<ArtSlot, Needed[]>();
+  for (const n of needed) {
+    const list = bySlot.get(n.slot) ?? [];
+    list.push(n);
+    bySlot.set(n.slot, list);
+  }
+  for (const [slot, list] of bySlot) {
+    lines.push(`## ${slot} — ${SLOT_SPEC[slot]} (${list.length}장)`);
+    lines.push('');
+    for (const n of list) {
+      lines.push(`### ${n.label}`);
+      lines.push('');
+      lines.push(`- 아트 키: \`${n.key}\``);
+      lines.push(`- 대상: ${n.hint}`);
+      lines.push('');
+      lines.push('```');
+      lines.push(gptPromptFor(slot, n.subject ?? n.label, n.kind));
+      lines.push('```');
+      lines.push('');
+    }
+  }
+  writeFileSync(path, `${lines.join('\n')}\n`);
+  console.log(`GPT용 프롬프트 ${needed.length}개를 ${path} 에 적었습니다.`);
+}
+
 function main(): void {
   const needed = collect();
   const manifest = loadManifest();
@@ -238,6 +289,11 @@ function main(): void {
 
   if (process.argv.includes('--pack')) {
     writePack(needed);
+    return;
+  }
+
+  if (process.argv.includes('--gpt')) {
+    writeGptPack(needed);
     return;
   }
 
