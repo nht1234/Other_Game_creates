@@ -34,7 +34,7 @@ export const CLASSES: HunterClassDef[] = [
       '마나 회로가 유독 발달한 각성자. 화염·냉기·뇌전을 현실에 끌어온다. ' +
       '화력은 최상급이지만 맷집이 약해 마나 관리가 생명이다.',
     baseStats: makeStats({ str: 5, agi: 9, vit: 9, int: 16, per: 10, wil: 11 }),
-    growth: { int: 3, wil: 2, vit: 1 },
+    growth: { int: 3, wil: 1, vit: 1, agi: 1 },
     startingSkills: ['fire_bolt'],
     skillTree: ['fire_bolt', 'ice_shard', 'chain_lightning', 'frost_nova', 'meteor', 'mana_flow', 'sense_danger', 'trace_hunt', 'appraise',
       'flash_blind', 'ember_mark', 'mana_veil', 'frost_chain', 'hex_breach', 'mana_refine', 'thunder_field', 'ice_shell', 'star_fall', 'burning_sky', 'void_gate', 'overload', 'world_ash', 'wisdom_peak',
@@ -88,7 +88,7 @@ export const CLASSES: HunterClassDef[] = [
       '혼자서는 느리지만, 어떤 게이트든 끝까지 버텨낸다.',
     baseStats: makeStats({ str: 6, agi: 8, vit: 11, int: 14, per: 8, wil: 13 }),
     // '느리지만 안 죽는다' 인데 체력이 마법사 수준이었다. 의지(마법 저항)는 이미 넘치게 높았다.
-    growth: { int: 2, wil: 2, vit: 2 },
+    growth: { int: 2, wil: 2, vit: 1, agi: 1 },
     // 회복만 들고 시작하면 Lv.1 공격이 공격력 32짜리 기본 공격뿐이다.
     startingSkills: ['mend', 'holy_smite'],
     skillTree: ['mend', 'holy_smite', 'renewal', 'weaken_curse', 'sanctuary', 'divine_grace', 'sense_danger', 'trace_hunt', 'appraise',

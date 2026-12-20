@@ -6,8 +6,11 @@
  *   npx tsx scripts/tune-pressure.ts A S 16     # 칸당 16판
  *
  * 게이트마다 배율 k 를 이분 탐색한다. 적 체력 ×k, 공격 ×(1 + 0.55·(k−1)).
- * '가장 약한 계열의 권장 레벨 클리어율 ≥ 85%' 를 지키는 가장 큰 k 를 찾고,
- * 넘친 몫의 10% 를 되돌려 여유를 둔다 (회귀 테스트는 판당 40회로 80% 를 본다).
+ * '가장 약한 계열의 권장 레벨 클리어율 ≥ 목표' 를 지키는 가장 큰 k 를 찾고,
+ * 넘친 몫의 10% 를 되돌려 여유를 둔다.
+ *
+ * 목표는 F~B급 85%, A·S급 75% (상위 등급은 권장 레벨에서 가끔 져야 한다).
+ * 회귀 테스트(balance.test.ts)는 판당 40회로 F~B급 80%, A·S급 60% 를 본다.
  *
  * 결과는 gates.ts 의 pressure 필드에 그대로 옮겨 적는다. 등급 배율(BALANCE.enemyPressure)
  * 위에 곱해지는 값이다.
@@ -25,7 +28,9 @@ const args = process.argv.slice(2);
 const trialsArg = args.find((a) => /^\d+$/.test(a));
 const TRIALS = Number(trialsArg ?? 12);
 const RANKS = args.filter((a) => !/^\d+$/.test(a));
-const TARGET = 0.85;
+const TARGET_BY_RANK: Record<string, number> = { A: 0.75, S: 0.75, SS: 0.75 };
+const DEFAULT_TARGET = 0.85;
+let TARGET = DEFAULT_TARGET;
 const CLASSES = registry.classes.all().map((c) => c.id);
 
 const pairOf = (k: number) => ({ hp: round2(k), dmg: round2(1 + (k - 1) * 0.55) });
@@ -53,14 +58,15 @@ function weakest(gate: GateDef, k: number): number {
 const result: Record<string, { hp: number; dmg: number }> = {};
 for (const gate of registry.gates.all()) {
   if (RANKS.length && !RANKS.includes(gate.rank)) continue;
+  TARGET = TARGET_BY_RANK[gate.rank] ?? DEFAULT_TARGET;
   let lo = 1;
-  let hi = 5;
+  let hi = 8;
   if (weakest(gate, lo) < TARGET) {
     result[gate.id] = pairOf(1);
     console.log(`${gate.id.padEnd(16)} 기본값에서 이미 기준 아래 — 그대로 둔다`);
     continue;
   }
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 7; i++) {
     const mid = (lo + hi) / 2;
     if (weakest(gate, mid) >= TARGET) lo = mid;
     else hi = mid;

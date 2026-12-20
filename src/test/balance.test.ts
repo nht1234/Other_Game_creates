@@ -54,7 +54,10 @@ describe('권장 레벨에서는 모든 계열이 게이트를 공략할 수 있
         `${gate.id} — ${cls} (Lv.${gate.level})`,
         () => {
           const rate = clearRate(cls, gate.level, gate.id, TRIALS);
-          expect(rate, `클리어율 ${(rate * 100).toFixed(0)}%`).toBeGreaterThanOrEqual(0.8);
+          // A·S급은 권장 레벨에서도 가끔 져야 한다 (scripts/tune-pressure.ts 목표 75%).
+          const rank = registry.gates.require(gate.id).rank;
+          const floor = rank === 'A' || rank === 'S' ? 0.6 : 0.8;
+          expect(rate, `클리어율 ${(rate * 100).toFixed(0)}%`).toBeGreaterThanOrEqual(floor);
         },
         30_000,
       );

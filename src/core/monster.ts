@@ -66,7 +66,7 @@ function enemyPressure(tier: Rank, gate?: { hp: number; dmg: number }): StatModi
   const p = BALANCE.enemyPressure[tier];
   const hp = p.hp * (gate?.hp ?? 1);
   const dmg = p.dmg * (gate?.dmg ?? 1);
-  return { pct: { maxHp: hp - 1, atk: dmg - 1, mag: dmg - 1 } };
+  return { flat: { acc: (p as { acc?: number }).acc ?? 0 }, pct: { maxHp: hp - 1, atk: dmg - 1, mag: dmg - 1 } };
 }
 
 /** 몬스터 정의 → 전투 개체. levelBonus로 층수에 따른 강화를 준다. */

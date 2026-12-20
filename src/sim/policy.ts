@@ -33,7 +33,8 @@ import {
 } from '../core/hunter.ts';
 import { expToNextLevel } from '../core/formulas.ts';
 import { registry } from '../core/registry.ts';
-import type { Stats } from '../core/types.ts';
+import type { SkillDef } from '../core/skills.ts';
+import { RANK_ORDER, type Stats } from '../core/types.ts';
 
 /** 클래스별 스탯 분배 성향 */
 export const FOCUS: Record<string, (keyof Stats)[]> = {
@@ -217,12 +218,45 @@ export function buildHunter(classId: string, level: number, seed: string): GameS
   }
   while (canRankUp(game.hunter).ok) rankUp(game.hunter);
   for (const id of registry.classes.require(classId).skillTree) learnSkill(game.hunter, id);
+  loadout(game);
   outfit(game);
   enhance(game);
   const d = currentDerived(game.hunter);
   game.hunter.hp = d.maxHp;
   game.hunter.mp = d.maxMp;
   return game;
+}
+
+/**
+ * 그 레벨이면 당연히 골랐을 스킬 구성.
+ *
+ * 배우는 순서대로 빈 칸에 꽂으면 첫 네 개(시작 스킬 근처)에서 영영 바뀌지 않는다.
+ * 실제 플레이어는 새 등급 스킬을 배우면 바로 바꿔 낀다 (S급 세이브: 베기 · 처형 · 철의 영역 · 군주의 일격).
+ * 기준 플레이어가 하위 스킬만 쓰면 상위 게이트 난이도를 실제보다 훨씬 약한 헌터로 재게 된다.
+ *
+ * - 시작 스킬은 남긴다 (재사용 대기 없는 주력기, 치유사는 회복).
+ * - 자기 강화 스킬은 가장 높은 등급 하나.
+ * - 나머지는 공격 스킬을 등급 높은 순, 같은 등급이면 위력 순으로.
+ * 이 정책이 실제로 쓰지 못하는 스킬(아군 대상 강화 등)은 고르지 않는다.
+ */
+function loadout(game: GameState): void {
+  const hunter = game.hunter;
+  const cls = registry.classes.require(hunter.classId);
+  const slots = cls.skillSlots ?? 4;
+  const learned = hunter.learnedSkills
+    .map((id) => registry.skills.get(id))
+    .filter((s): s is SkillDef => !!s && s.type === 'active');
+  const score = (s: SkillDef) => RANK_ORDER[s.rank] * 1000 + s.power;
+  const selfBuff = (s: SkillDef) => s.power === 0 && (s.applies ?? []).some((a) => a.to === 'self');
+
+  const picked: string[] = cls.startingSkills.filter((id) => learned.some((s) => s.id === id));
+  const buff = learned.filter((s) => selfBuff(s) && !picked.includes(s.id)).sort((a, b) => score(b) - score(a))[0];
+  if (buff && picked.length < slots) picked.push(buff.id);
+  for (const s of learned.filter((x) => x.power > 0 && !x.heal).sort((a, b) => score(b) - score(a))) {
+    if (picked.length >= slots) break;
+    if (!picked.includes(s.id)) picked.push(s.id);
+  }
+  hunter.equippedSkills = picked.slice(0, slots);
 }
 
 /**
