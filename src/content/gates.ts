@@ -70,6 +70,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 2, max: 5 },
       ],
     },
+    pressure: { hp: 1.34, dmg: 1.19 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/park/scene' },
     glyph: '🛝',
   },
@@ -100,6 +101,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 3, max: 6 },
       ],
     },
+    pressure: { hp: 1.17, dmg: 1.09 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/depot/scene' },
     glyph: '📦',
   },
@@ -130,6 +132,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 3, max: 6 },
       ],
     },
+    pressure: { hp: 1.39, dmg: 1.22 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/canal/scene' },
     glyph: '🚰',
   },
@@ -161,6 +164,7 @@ export const GATES: GateDef[] = [
         { itemId: 'acc_mana_ring', chance: 0.4 },
       ],
     },
+    pressure: { hp: 1.51, dmg: 1.28 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/schoolyard/scene' },
     glyph: '🏫',
   },
@@ -197,6 +201,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_small', chance: 1, min: 3, max: 3 },
       ],
     },
+    pressure: { hp: 1.56, dmg: 1.31 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/training/scene' },
     glyph: '🌲',
   },
@@ -228,6 +233,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_small', chance: 1, min: 3, max: 5 },
       ],
     },
+    pressure: { hp: 1.79, dmg: 1.43 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/quarry/scene' },
     glyph: '⛏',
   },
@@ -260,6 +266,7 @@ export const GATES: GateDef[] = [
         { itemId: 'acc_mana_ring', chance: 0.5 },
       ],
     },
+    pressure: { hp: 2.07, dmg: 1.59 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/shrine/scene' },
     glyph: '⛩',
   },
@@ -292,6 +299,7 @@ export const GATES: GateDef[] = [
         { itemId: 'a_field_suit', chance: 0.4 },
       ],
     },
+    pressure: { hp: 1.56, dmg: 1.31 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/marsh/scene' },
     glyph: '🌫',
   },
@@ -326,6 +334,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 1.28, dmg: 1.15 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/tunnel/scene' },
     glyph: '🚇',
   },
@@ -365,6 +374,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 1.68, dmg: 1.37 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/sewer/scene' },
     glyph: '🕳',
   },
@@ -398,6 +408,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 1.9, dmg: 1.5 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/forest/scene' },
     glyph: '🌳',
   },
@@ -432,6 +443,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 2.01, dmg: 1.56 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/catacomb/scene' },
     glyph: '⚱',
   },
@@ -467,6 +479,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 1.68, dmg: 1.37 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/cliff/scene' },
     glyph: '🌊',
   },
@@ -503,6 +516,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 1.84, dmg: 1.46 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/mill/scene' },
     glyph: '⚙',
   },
@@ -543,6 +557,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 1.34, dmg: 1.19 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/rift/scene' },
     glyph: '🌀',
   },
@@ -577,6 +592,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 2.74, dmg: 1.96 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/foundry/scene' },
     glyph: '🏭',
   },
@@ -611,6 +627,7 @@ export const GATES: GateDef[] = [
 
       ],
     },
+    pressure: { hp: 2.29, dmg: 1.71 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/cathedral/scene' },
     glyph: '⛪',
   },
@@ -643,6 +660,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_mid', chance: 1, min: 4, max: 6 },
       ],
     },
+    pressure: { hp: 3.36, dmg: 2.3 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/glacier/scene' },
     glyph: '🧊',
   },
@@ -679,6 +697,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_b', chance: 1, min: 5, max: 8 },
       ],
     },
+    pressure: { hp: 2.46, dmg: 1.8 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/nest/scene' },
     glyph: '🐉',
   },
@@ -712,6 +731,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 1, max: 2 },
       ],
     },
+    pressure: { hp: 1.84, dmg: 1.46 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/citadel/scene' },
     glyph: '🏰',
   },
@@ -745,6 +765,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 2, max: 3 },
       ],
     },
+    pressure: { hp: 1.56, dmg: 1.31 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/abyssgate/scene' },
     glyph: '🕯',
   },
@@ -774,7 +795,7 @@ export const GATES: GateDef[] = [
     boss: ['fallen_king'],
     clearRewards: {
       exp: 9700,
-      gold: 45000,
+      gold: 27000,
       items: [
         { itemId: 'core_a', chance: 1, min: 5, max: 9 },
         { itemId: 'w_abyss_edge', chance: 0.45 },
@@ -782,6 +803,7 @@ export const GATES: GateDef[] = [
         { itemId: 'potion_high', chance: 1, min: 3, max: 5 },
       ],
     },
+    pressure: { hp: 2.07, dmg: 1.59 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/throne/scene' },
     glyph: '🪑',
   },
@@ -808,7 +830,7 @@ export const GATES: GateDef[] = [
     boss: ['void_warden'],
     clearRewards: {
       exp: 11580,
-      gold: 62000,
+      gold: 37000,
       items: [
         { itemId: 'core_a', chance: 1, min: 7, max: 12 },
         { itemId: 'acc_void_sigil', chance: 0.45 },
@@ -816,6 +838,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 2, max: 4 },
       ],
     },
+    pressure: { hp: 2.46, dmg: 1.8 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/void/scene' },
     glyph: '🌑',
   },
@@ -845,7 +868,7 @@ export const GATES: GateDef[] = [
     boss: ['gate_sovereign'],
     clearRewards: {
       exp: 17430,
-      gold: 150000,
+      gold: 45000,
       items: [
         { itemId: 'core_s', chance: 1, min: 4, max: 8 },
         { itemId: 'w_sovereign_fang', chance: 0.4 },
@@ -853,6 +876,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 3, max: 5 },
       ],
     },
+    pressure: { hp: 1.9, dmg: 1.5 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/apex/scene' },
     glyph: '🜏',
   },
@@ -879,7 +903,7 @@ export const GATES: GateDef[] = [
     boss: ['world_ender'],
     clearRewards: {
       exp: 20810,
-      gold: 240000,
+      gold: 72000,
       items: [
         { itemId: 'core_s', chance: 1, min: 8, max: 14 },
         { itemId: 'w_sovereign_fang', chance: 0.6 },
@@ -888,6 +912,7 @@ export const GATES: GateDef[] = [
         { itemId: 'elixir', chance: 1, min: 4, max: 6 },
       ],
     },
+    pressure: { hp: 3.42, dmg: 2.33 }, // scripts/tune-pressure.ts
     art: { scene: 'gate/calamity/scene' },
     glyph: '🌌',
   },

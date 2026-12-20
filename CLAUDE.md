@@ -20,6 +20,7 @@ npx tsx scripts/import-art.ts   # art-in/ 의 AI 이미지를 게임에 설치
 npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이션
 npx tsx scripts/difficulty.ts --tier D   # 등급별 난이도 곡선 (BALANCE.enemyPressure 조정용)
 npx tsx scripts/difficulty.ts --classes "" 10   # 게이트 × 계열 전부, 패배 원인과 전투 길이
+npx tsx scripts/tune-pressure.ts S A 40        # 게이트별 적 배율(gates.ts 의 pressure) 자동 탐색
 ```
 
 ## 작업 규칙

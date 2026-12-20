@@ -12,6 +12,7 @@ import { createCombat } from './combat.ts';
 import type { DropEntry } from './monster.ts';
 import { rollMonsterReward, spawnMonster } from './monster.ts';
 import { registry } from './registry.ts';
+import { BALANCE } from './formulas.ts';
 import type { RngState } from './rng.ts';
 import { chance, int, pick, pickWeighted, shuffle } from './rng.ts';
 import type { Rank } from './types.ts';
@@ -49,6 +50,12 @@ export interface GateDef {
   boss: string[];
   /** 최초 클리어 보상 */
   clearRewards?: GateRewards;
+  /**
+   * 이 게이트만의 적 압박 배율 — 등급 배율(BALANCE.enemyPressure) 위에 곱한다.
+   * 같은 등급 안에서도 첫 게이트와 마지막 게이트의 난이도 차가 크다 (기준 플레이어가
+   * 그 등급 장비를 갖추기 전과 후). scripts/tune-pressure.ts 가 측정해서 정한다.
+   */
+  pressure?: { hp: number; dmg: number };
   /** 안전 구역이 갈림길에 나오는 빈도. 기본 0.25 기준으로 비례한다. */
   restChance?: number;
   /** 해금에 필요한 선행 게이트 */
@@ -482,6 +489,7 @@ function spawnEncounter(
       instanceId: `e${run.floor}_${index}`,
       levelBonus,
       tier: gate.rank,
+      gatePressure: gate.pressure,
       suffix: monsterIds.filter((m) => m === id).length > 1 ? String.fromCharCode(65 + index) : undefined,
     }),
   );
@@ -584,6 +592,10 @@ export function resolveCombatEnd(
     gained.exp = Math.round(gained.exp * mult);
     gained.gold = Math.round(gained.gold * mult);
   }
+  // 등급별 처치 보상 배율 — 높은 등급일수록 처치 보상이 레벨 곡선보다 훨씬 빨리 커졌다
+  const scale = BALANCE.runReward[gate.rank];
+  gained.exp = Math.round(gained.exp * scale.exp);
+  gained.gold = Math.round(gained.gold * scale.gold);
   // 과포화 게이트는 경험치만 늘어난다 — 골드까지 늘면 경제가 무너진다
   if ((run.expMult ?? 1) !== 1) gained.exp = Math.round(gained.exp * (run.expMult ?? 1));
   mergeRewards(run.pending, gained);

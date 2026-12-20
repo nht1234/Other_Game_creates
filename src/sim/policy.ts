@@ -22,7 +22,7 @@ import {
   searchCurrentFloor,
 } from '../core/game.ts';
 import { EQUIP_SLOTS, fitsSlot } from '../core/items.ts';
-import { canEquip } from '../core/hunter.ts';
+import { canEquip, enhanceSkill } from '../core/hunter.ts';
 import {
   allocateStat,
   canRankUp,
@@ -218,6 +218,7 @@ export function buildHunter(classId: string, level: number, seed: string): GameS
   while (canRankUp(game.hunter).ok) rankUp(game.hunter);
   for (const id of registry.classes.require(classId).skillTree) learnSkill(game.hunter, id);
   outfit(game);
+  enhance(game);
   const d = currentDerived(game.hunter);
   game.hunter.hp = d.maxHp;
   game.hunter.mp = d.maxMp;
@@ -255,6 +256,32 @@ function outfit(game: GameState): void {
   for (const id of ['mana_small', 'mana_mid', 'mana_high']) {
     const def = registry.items.get(id);
     if (def && owned.has(def.rank)) give(game, id, 3);
+  }
+}
+
+/**
+ * 그 레벨이면 당연히 해 뒀을 강화.
+ *
+ * 실제 플레이어는 골드가 넉넉해서 슬롯을 금방 끝까지 올린다 (S급 세이브: 네 슬롯 모두 +10).
+ * 기준 플레이어가 강화를 안 하면 난이도 판정이 실제보다 훨씬 약한 헌터를 기준으로 하게 된다.
+ *
+ * 슬롯: 손에 넣을 수 있는 마석 등급까지 올린다 (강화 비용표의 마석 등급을 따른다).
+ *   F → +1, E → +3, D → +5, C → +7, B → +9, A 이상 → +10
+ * 스킬: 배우고 남은 스킬 포인트를 장착 스킬과 패시브에 고르게 나눠 강화한다.
+ */
+function enhance(game: GameState): void {
+  const owned = ownableRanks(game.hunter.level);
+  const slotLevel = owned.has('A') ? 10 : owned.has('B') ? 9 : owned.has('C') ? 7 : owned.has('D') ? 5 : owned.has('E') ? 3 : 1;
+  for (const slot of EQUIP_SLOTS) game.hunter.slotLevels[slot] = slotLevel;
+
+  const targets = [
+    ...game.hunter.equippedSkills,
+    ...game.hunter.learnedSkills.filter((id) => registry.skills.get(id)?.type === 'passive'),
+  ];
+  let progressed = true;
+  while (progressed) {
+    progressed = false;
+    for (const id of targets) if (enhanceSkill(game.hunter, id)) progressed = true;
   }
 }
 
