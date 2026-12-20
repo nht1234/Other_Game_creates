@@ -322,6 +322,8 @@ export const GATES: GateDef[] = [
         { itemId: 'core_e', chance: 1, min: 5, max: 8 },
         { itemId: 'potion_mid', chance: 1, min: 1, max: 2 },
         { itemId: 'w_goblin_cleaver', chance: 0.4 },
+        { itemId: 'unid_armor', chance: 0.2 },
+
       ],
     },
     art: { scene: 'gate/tunnel/scene' },
@@ -359,6 +361,8 @@ export const GATES: GateDef[] = [
         { itemId: 'a_beast_hide', chance: 1 },
         { itemId: 'potion_mid', chance: 1, min: 2, max: 3 },
         { itemId: 'core_d', chance: 1, min: 2, max: 4 },
+        { itemId: 'unid_sword', chance: 0.35 },
+
       ],
     },
     art: { scene: 'gate/sewer/scene' },
@@ -390,6 +394,8 @@ export const GATES: GateDef[] = [
       items: [
         { itemId: 'acc_swift_band', chance: 1 },
         { itemId: 'mat_beast_hide', chance: 1, min: 3, max: 6 },
+        { itemId: 'unid_ring', chance: 0.35 },
+
       ],
     },
     art: { scene: 'gate/forest/scene' },
@@ -422,6 +428,8 @@ export const GATES: GateDef[] = [
         { itemId: 'core_d', chance: 1, min: 3, max: 6 },
         { itemId: 'mat_venom_sac', chance: 1, min: 2, max: 4 },
         { itemId: 'potion_mid', chance: 1, min: 2, max: 3 },
+        { itemId: 'unid_armor', chance: 0.35 },
+
       ],
     },
     art: { scene: 'gate/catacomb/scene' },
@@ -454,6 +462,9 @@ export const GATES: GateDef[] = [
         { itemId: 'core_d', chance: 1, min: 4, max: 7 },
         { itemId: 'acc_swift_band', chance: 0.5 },
         { itemId: 'potion_mid', chance: 1, min: 2, max: 4 },
+        { itemId: 'unid_sword', chance: 0.3 },
+        { itemId: 'unid_ring', chance: 0.2 },
+
       ],
     },
     art: { scene: 'gate/cliff/scene' },
@@ -487,6 +498,9 @@ export const GATES: GateDef[] = [
         { itemId: 'w_mana_rod', chance: 0.45 },
         { itemId: 'a_beast_hide', chance: 0.45 },
         { itemId: 'stim_attack', chance: 1, min: 1, max: 3 },
+        { itemId: 'unid_armor', chance: 0.3 },
+        { itemId: 'unid_sword', chance: 0.25 },
+
       ],
     },
     art: { scene: 'gate/mill/scene' },
@@ -525,6 +539,8 @@ export const GATES: GateDef[] = [
         { itemId: 'acc_hunter_badge', chance: 1 },
         { itemId: 'potion_mid', chance: 1, min: 4, max: 6 },
         { itemId: 'core_c', chance: 1, min: 3, max: 5 },
+        { itemId: 'unid_ring', chance: 0.2 },
+
       ],
     },
     art: { scene: 'gate/rift/scene' },
@@ -557,6 +573,8 @@ export const GATES: GateDef[] = [
         { itemId: 'core_c', chance: 1, min: 4, max: 7 },
         { itemId: 'potion_mid', chance: 1, min: 3, max: 5 },
         { itemId: 'a_rune_plate', chance: 0.45 },
+        { itemId: 'unid_sword', chance: 0.2 },
+
       ],
     },
     art: { scene: 'gate/foundry/scene' },
@@ -589,6 +607,8 @@ export const GATES: GateDef[] = [
         { itemId: 'core_c', chance: 1, min: 5, max: 8 },
         { itemId: 'mana_mid', chance: 1, min: 3, max: 5 },
         { itemId: 'acc_hunter_badge', chance: 0.45 },
+        { itemId: 'unid_armor', chance: 0.2 },
+
       ],
     },
     art: { scene: 'gate/cathedral/scene' },

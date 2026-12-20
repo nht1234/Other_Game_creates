@@ -14,6 +14,7 @@ import { QUESTS } from './quests.ts';
 import { SHOP_GOODS } from './shop.ts';
 import { MONSTERS } from './monsters.ts';
 import { SKILLS } from './skills.ts';
+import { TIER_SKILLS } from './skills-tier.ts';
 
 let registered = false;
 
@@ -22,7 +23,7 @@ export function registerContent(options: { force?: boolean } = {}): void {
   clearRegistry();
 
   registry.effects.register(...EFFECTS);
-  registry.skills.register(...SKILLS);
+  registry.skills.register(...SKILLS, ...TIER_SKILLS);
   registry.items.register(...ITEMS);
   registry.monsters.register(...MONSTERS);
   registry.gates.register(...GATES);
