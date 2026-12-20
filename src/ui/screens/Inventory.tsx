@@ -5,6 +5,7 @@ import { RANK_TINT } from '../../core/art.ts';
 import {
   appraise,
   buy,
+  buyPrice,
   buyRandom,
   canAppraise,
   equip,
@@ -22,6 +23,7 @@ import { registry } from '../../core/registry.ts';
 import { shopSections, unlockHint } from '../../core/shop.ts';
 import type { SectionView, ShopGood, ShopSection } from '../../core/shop.ts';
 import { Chip, RankBadge } from '../components/Bars.tsx';
+import { ItemStats } from '../components/ItemStats.tsx';
 import { store } from '../store.ts';
 
 type Tab = 'bag' | 'shop';
@@ -87,6 +89,7 @@ function EquipmentPanel({ game }: { game: GameState }): React.ReactElement {
                     <RankBadge rank={def.rank} size="sm" />
                     <strong>{def.name}</strong>
                   </div>
+                  <ItemStats def={def} hunter={hunter} compare={false} />
                   <button
                     type="button"
                     className="btn btn--tiny"
@@ -138,6 +141,7 @@ function Bag({ game }: { game: GameState }): React.ReactElement {
                 {stack.count > 1 && <span className="muted">×{stack.count}</span>}
               </div>
               <p className="muted">{def.description}</p>
+              <ItemStats def={def} hunter={game.hunter} />
             </div>
             <div className="item-row__actions">
               {def.kind === 'consumable' && !def.use?.battleOnly && (
@@ -233,7 +237,8 @@ function ShopSectionView({ view, game }: { view: SectionView; game: GameState })
 
 function FixedGoodRow({ good, game }: { good: ShopGood; game: GameState }): React.ReactElement {
   const def = registry.items.require(good.itemId);
-  const affordable = game.gold >= def.value;
+  const price = buyPrice(def);
+  const affordable = game.gold >= price;
   return (
     <div className="item-row" style={{ '--rank-tint': RANK_TINT[def.rank] } as React.CSSProperties}>
       <span className="item-row__glyph" aria-hidden="true">
@@ -243,9 +248,9 @@ function FixedGoodRow({ good, game }: { good: ShopGood; game: GameState }): Reac
         <div className="gate-card__title">
           <RankBadge rank={def.rank} size="sm" />
           <strong>{def.name}</strong>
-          {def.equip?.requires?.level && <span className="muted">Lv.{def.equip.requires.level}</span>}
         </div>
         <p className="muted">{def.description}</p>
+        <ItemStats def={def} hunter={game.hunter} />
       </div>
       <div className="item-row__actions">
         <button
@@ -254,7 +259,7 @@ function FixedGoodRow({ good, game }: { good: ShopGood; game: GameState }): Reac
           disabled={!affordable}
           onClick={() => store.mutate((s) => buy(s, good.itemId, 1))}
         >
-          {def.value}G 구매
+          {price.toLocaleString()}G 구매
         </button>
       </div>
     </div>
@@ -274,7 +279,8 @@ function RandomGoods({ game, open }: { game: GameState; open: boolean }): React.
     <>
       {game.shop.random.map((itemId, index) => {
         const def = registry.items.require(itemId);
-        const affordable = game.gold >= def.value;
+        const price = buyPrice(def);
+        const affordable = game.gold >= price;
         return (
           <div
             key={`${itemId}-${index}`}
@@ -291,6 +297,7 @@ function RandomGoods({ game, open }: { game: GameState; open: boolean }): React.
                 {def.unidentified && <Chip tone="warn">미감정</Chip>}
               </div>
               <p className="muted">{def.description}</p>
+              <ItemStats def={def} hunter={game.hunter} />
             </div>
             <div className="item-row__actions">
               <button
@@ -299,7 +306,7 @@ function RandomGoods({ game, open }: { game: GameState; open: boolean }): React.
                 disabled={!affordable}
                 onClick={() => store.mutate((s) => buyRandom(s, index))}
               >
-                {def.value}G 구매
+                {price.toLocaleString()}G 구매
               </button>
             </div>
           </div>

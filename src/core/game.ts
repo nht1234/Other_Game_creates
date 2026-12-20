@@ -30,6 +30,7 @@ import type { RngState } from './rng.ts';
 import type { Rank } from './types.ts';
 import { RANK_ORDER } from './types.ts';
 import { createRng, int } from './rng.ts';
+import { BALANCE } from './formulas.ts';
 import { w } from './korean.ts';
 
 export const SAVE_VERSION = 5;
@@ -574,12 +575,21 @@ export function healAtBase(state: GameState): boolean {
   return true;
 }
 
+/**
+ * 매점에서 살 때의 값. 장비는 등급별 배율(BALANCE.shopMarkup)이 붙는다.
+ * 소모품과 재료는 값 그대로다. 팔 때는 sellPrice 가 따로 정한다.
+ */
+export function buyPrice(def: ItemDef): number {
+  const markup = def.kind === 'equipment' ? BALANCE.shopMarkup[def.rank] : 1;
+  return Math.round(def.value * markup);
+}
+
 /** 매점에서 등급·레벨 매물을 산다. 아직 안 열린 것은 살 수 없다. */
 export function buy(state: GameState, itemId: string, count = 1): boolean {
   const def = registry.items.get(itemId);
   if (!def) return false;
   if (!fixedShopOpenFor(state.hunter, itemId)) return false;
-  const cost = def.value * count;
+  const cost = buyPrice(def) * count;
   if (state.gold < cost) return false;
   state.gold -= cost;
   give(state, itemId, count);
@@ -612,11 +622,12 @@ export function buyRandom(state: GameState, index: number): boolean {
   const itemId = state.shop.random[index];
   const def = itemId ? registry.items.get(itemId) : undefined;
   if (!def) return false;
-  if (state.gold < def.value) return false;
-  state.gold -= def.value;
+  const price = buyPrice(def);
+  if (state.gold < price) return false;
+  state.gold -= price;
   state.shop.random.splice(index, 1);
   give(state, def.id, 1);
-  note(state, `${def.name} 구매 (-${def.value} 골드)`);
+  note(state, `${def.name} 구매 (-${price} 골드)`);
   return true;
 }
 

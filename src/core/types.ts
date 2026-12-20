@@ -56,6 +56,22 @@ export const STAT_LABEL: Record<StatKey, string> = {
   wil: '의지',
 };
 
+/** 2차 스탯 표시 이름 — 장비 수치를 보여 줄 때 쓴다 */
+export const DERIVED_LABEL: Record<keyof DerivedStats, string> = {
+  maxHp: '최대 체력',
+  maxMp: '최대 마나',
+  atk: '공격력',
+  mag: '마법 공격력',
+  def: '방어력',
+  res: '마법 저항',
+  crit: '치명타 확률',
+  critDmg: '치명타 피해',
+  dodge: '회피율',
+  acc: '명중률',
+  speed: '속도',
+  tenacity: '상태이상 저항',
+};
+
 export const STAT_DESC: Record<StatKey, string> = {
   str: '물리 공격력과 방어력에 관여한다.',
   agi: '행동 속도와 회피율을 올린다.',

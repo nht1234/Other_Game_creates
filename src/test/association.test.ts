@@ -6,6 +6,7 @@ import {
   act,
   appraise,
   buy,
+  buyPrice,
   buyRandom,
   choosePath,
   claimQuest,
@@ -249,7 +250,7 @@ describe('협회 매점 — 세 구역', () => {
     g.gold = 1000;
     expect(buyRandom(g, 1)).toBe(true);
     expect(g.shop.random).toEqual(['potion_mid']);
-    expect(g.gold).toBe(1000 - registry.items.require('unid_sword').value);
+    expect(g.gold).toBe(1000 - buyPrice(registry.items.require('unid_sword')));
     expect(have(g, 'unid_sword')).toBe(1);
   });
 

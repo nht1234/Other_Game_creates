@@ -6,7 +6,8 @@ import type { ArtRefs } from './art.ts';
 import type { EffectApplication } from './effects.ts';
 import type { RngState } from './rng.ts';
 import { pickWeighted } from './rng.ts';
-import type { Rank, StatModifier } from './types.ts';
+import type { DerivedStats, Rank, StatModifier } from './types.ts';
+import { DERIVED_LABEL, STAT_KEYS, STAT_LABEL } from './types.ts';
 
 export type EquipSlot = 'weapon' | 'armor' | 'accessory1' | 'accessory2';
 
@@ -18,6 +19,52 @@ export const SLOT_LABEL: Record<EquipSlot, string> = {
   accessory1: '장신구 1',
   accessory2: '장신구 2',
 };
+
+/** 화면에 보여 줄 수치 한 줄 */
+export interface StatLine {
+  label: string;
+  /** 부호까지 붙은 표시값. 예: '+18', '+8%p', '-5' */
+  value: string;
+  negative: boolean;
+}
+
+/** 0~1 로 저장되는 비율형 2차 스탯. 고정 보정이면 %p 로 보여 준다. */
+const RATIO_KEYS = new Set<keyof DerivedStats>(['crit', 'dodge', 'acc', 'tenacity']);
+
+/** 2차 스탯 고정 변화량을 표시값으로. 비율형은 %p, 치명타 피해는 %. */
+export function derivedValue(key: keyof DerivedStats, v: number): string {
+  if (RATIO_KEYS.has(key)) return signed(v * 100, '%p');
+  if (key === 'critDmg') return signed(v * 100, '%');
+  return signed(v);
+}
+
+function signed(n: number, suffix = ''): string {
+  const r = Math.round(n * 10) / 10;
+  return `${r < 0 ? '-' : '+'}${Math.abs(r)}${suffix}`;
+}
+
+/**
+ * 스탯 보정을 사람이 읽는 줄로 바꾼다.
+ * 1차 스탯 → 2차 고정값 → 2차 비율 순서다. 0 은 빼고 음수는 표시해 둔다.
+ */
+export function modifierLines(mod: StatModifier): StatLine[] {
+  const lines: StatLine[] = [];
+  const flat = (mod.flat ?? {}) as Record<string, number | undefined>;
+  for (const key of STAT_KEYS) {
+    const v = flat[key];
+    if (v) lines.push({ label: STAT_LABEL[key], value: signed(v), negative: v < 0 });
+  }
+  for (const key of Object.keys(DERIVED_LABEL) as (keyof DerivedStats)[]) {
+    const v = flat[key];
+    if (v) lines.push({ label: DERIVED_LABEL[key], value: derivedValue(key, v), negative: v < 0 });
+  }
+  const pct = (mod.pct ?? {}) as Record<string, number | undefined>;
+  for (const key of Object.keys(DERIVED_LABEL) as (keyof DerivedStats)[]) {
+    const v = pct[key];
+    if (v) lines.push({ label: DERIVED_LABEL[key], value: signed(v * 100, '%'), negative: v < 0 });
+  }
+  return lines;
+}
 
 /** 장비가 들어갈 수 있는 자리 분류 */
 export type EquipKind = 'weapon' | 'armor' | 'accessory';

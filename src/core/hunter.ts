@@ -6,12 +6,12 @@ import type { ArtRefs } from './art.ts';
 import type { Combatant } from './combatant.ts';
 import { currentStats } from './combatant.ts';
 import { expToNextLevel, skillPointsForLevel, statPointsForLevel } from './formulas.ts';
-import type { EquipSlot, ItemDef } from './items.ts';
-import { EQUIP_SLOTS } from './items.ts';
+import type { EquipSlot, ItemDef, StatLine } from './items.ts';
+import { EQUIP_SLOTS, derivedValue, fitsSlot } from './items.ts';
 import { registry } from './registry.ts';
 import { BASIC_ATTACK, DEFEND } from './skills.ts';
-import type { Rank, Stats, StatModifier } from './types.ts';
-import { addStats, makeStats, nextRank, RANK_ORDER } from './types.ts';
+import type { DerivedStats, Rank, Stats, StatModifier } from './types.ts';
+import { addStats, DERIVED_LABEL, makeStats, nextRank, RANK_ORDER } from './types.ts';
 
 export interface HunterClassDef {
   id: string;
@@ -335,6 +335,30 @@ export function rankUp(hunter: Hunter): Rank | null {
 }
 
 /** 장비 착용 가능 여부 */
+/** 이 장비를 끼울 자리. 빈 자리가 먼저, 없으면 첫 번째로 맞는 자리. */
+export function slotFor(hunter: Hunter, def: ItemDef): EquipSlot | undefined {
+  return (
+    EQUIP_SLOTS.find((slot) => fitsSlot(def, slot) && !hunter.equipment[slot]) ??
+    EQUIP_SLOTS.find((slot) => fitsSlot(def, slot))
+  );
+}
+
+/**
+ * 이 장비를 그 자리에 끼우면 실제 2차 스탯이 얼마나 바뀌는지.
+ * 장비 자체의 수치가 아니라, 지금 끼고 있는 것과 바꿨을 때의 차이다.
+ */
+export function equipDelta(hunter: Hunter, def: ItemDef, slot: EquipSlot): StatLine[] {
+  const before = currentDerived(hunter);
+  const after = currentDerived({ ...hunter, equipment: { ...hunter.equipment, [slot]: def.id } });
+  const lines: StatLine[] = [];
+  for (const key of Object.keys(DERIVED_LABEL) as (keyof DerivedStats)[]) {
+    const d = after[key] - before[key];
+    if (Math.abs(d) < 1e-6) continue;
+    lines.push({ label: DERIVED_LABEL[key], value: derivedValue(key, d), negative: d < 0 });
+  }
+  return lines;
+}
+
 export function hasSkill(hunter: Hunter, skillId: string): boolean {
   return hunter.learnedSkills.includes(skillId);
 }

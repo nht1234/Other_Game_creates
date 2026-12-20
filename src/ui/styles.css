@@ -2030,3 +2030,47 @@ img.turn-order__face {
 .item-row--unknown {
   border-style: dashed;
 }
+
+/* 장비 수치 — 보정치 칩과 '장착 시' 변화 */
+.item-stats {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+.stat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.stat-chip {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--line);
+  color: var(--text);
+  white-space: nowrap;
+}
+.stat-chip--neg {
+  color: var(--bad);
+  border-color: #f8717155;
+}
+.stat-chip--up {
+  color: var(--good);
+  border-color: #4ade8055;
+}
+.stat-chip--req {
+  color: var(--text-muted);
+}
+.stat-chip--unknown {
+  color: var(--warn);
+  border-style: dashed;
+}
+.stat-delta {
+  font-size: 12px;
+}
+.equip-slot .item-stats {
+  margin: 4px 0;
+}
