@@ -4,6 +4,8 @@
 
 import type { ArtRefs } from './art.ts';
 import type { EffectApplication } from './effects.ts';
+import type { RngState } from './rng.ts';
+import { pickWeighted } from './rng.ts';
 import type { Rank, StatModifier } from './types.ts';
 
 export type EquipSlot = 'weapon' | 'armor' | 'accessory1' | 'accessory2';
@@ -37,6 +39,21 @@ export interface ItemUse {
   consumed?: boolean;
 }
 
+/**
+ * 미감정 장비. 정체는 감정 전까지 숨겨져 있다.
+ *
+ * 감정하면 candidates 중 하나가 weight 비율로 뽑혀 그 장비가 된다.
+ * 감정 전에는 착용할 수 없고, 값을 아는 사람에게만 제값을 받을 수 있다.
+ */
+export interface UnidentifiedInfo {
+  candidates: { id: string; weight: number }[];
+}
+
+/** 감정 결과를 고른다. 같은 세이브 시드에서는 같은 결과가 나온다. */
+export function resolveAppraisal(info: UnidentifiedInfo, rng: RngState): string {
+  return pickWeighted(rng, info.candidates, (c) => c.weight).id;
+}
+
 export interface ItemDef {
   id: string;
   name: string;
@@ -45,8 +62,12 @@ export interface ItemDef {
   rank: Rank;
   /** 한 칸에 쌓이는 최대 수량. 1이면 중첩 불가 */
   stack: number;
-  /** 상점 판매가 */
+  /** 상점 판매가. 미감정이면 구매가이고, 팔 때는 sellPrice 가 따로 정한다. */
   value: number;
+  /** 미감정 장비. 감정 스킬로 정체가 정해진다. */
+  unidentified?: UnidentifiedInfo;
+  /** 감정으로만 얻는 정체. 상점과 정책 판정에서 빠진다. */
+  hidden?: boolean;
   /** kind가 equipment일 때 */
   equip?: {
     kind: EquipKind;

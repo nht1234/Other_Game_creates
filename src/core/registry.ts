@@ -11,6 +11,8 @@ import type { MonsterDef } from './monster.ts';
 import type { ItemDef } from './items.ts';
 import type { GateDef } from './dungeon.ts';
 import type { HunterClassDef } from './hunter.ts';
+import type { QuestDef } from './quests.ts';
+import type { ShopGood } from './shop.ts';
 
 export class Table<T extends { id: string }> {
   private map = new Map<string, T>();
@@ -62,6 +64,8 @@ export const registry = {
   items: new Table<ItemDef>('아이템'),
   gates: new Table<GateDef>('게이트'),
   classes: new Table<HunterClassDef>('클래스'),
+  quests: new Table<QuestDef>('협회 의뢰'),
+  shopGoods: new Table<ShopGood>('매점 매물'),
 };
 
 export function clearRegistry(): void {
@@ -145,6 +149,42 @@ export function validateContent(): string[] {
       if (!registry.effects.has(app.effectId)) {
         note(`아이템 '${item.id}' 가 없는 상태이상 '${app.effectId}' 를 참조합니다`);
       }
+    }
+    for (const cand of item.unidentified?.candidates ?? []) {
+      const target = registry.items.get(cand.id);
+      if (!target) {
+        note(`미감정 '${item.id}' 의 후보 '${cand.id}' 가 없습니다`);
+      } else if (!target.hidden) {
+        note(`미감정 '${item.id}' 의 후보 '${cand.id}' 는 hidden 이어야 합니다 (상점에 새지 않도록)`);
+      }
+    }
+  }
+
+  for (const quest of registry.quests.all()) {
+    const goal = quest.goal;
+    if (goal.kind === 'clearGate' && goal.gateId && !registry.gates.has(goal.gateId)) {
+      note(`의뢰 '${quest.id}' 가 없는 게이트 '${goal.gateId}' 를 참조합니다`);
+    }
+    if (goal.kind === 'collect' && !registry.items.has(goal.itemId)) {
+      note(`의뢰 '${quest.id}' 가 없는 아이템 '${goal.itemId}' 를 참조합니다`);
+    }
+    for (const id of Object.keys(quest.reward.items ?? {})) {
+      if (!registry.items.has(id)) {
+        note(`의뢰 '${quest.id}' 의 보상 아이템 '${id}' 가 없습니다`);
+      }
+    }
+  }
+
+  for (const good of registry.shopGoods.all()) {
+    if (!registry.items.has(good.itemId)) {
+      note(`매물 '${good.id}' 가 없는 아이템 '${good.itemId}' 를 참조합니다`);
+    }
+    const item = registry.items.get(good.itemId);
+    if (item?.unidentified && good.section !== 'random') {
+      note(`매물 '${good.id}' 는 미감정 장비이므로 랜덤 매물이어야 합니다`);
+    }
+    if (item?.hidden) {
+      note(`매물 '${good.id}' 는 hidden 아이템을 팔 수 없습니다`);
     }
   }
 

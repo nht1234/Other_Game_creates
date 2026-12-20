@@ -43,8 +43,9 @@ export interface SkillDef {
    * 전투 밖에서 쓰이는 능력.
    * - detect: 갈림길의 위험도를 읽어낸다
    * - track: 갈림길의 정체를 읽어내고, 수색으로 히든 루트를 찾는다
+   * - appraise: 미감정 장비의 정체를 읽어낸다 (협회 매점의 랜덤 매물)
    */
-  utility?: 'detect' | 'track';
+  utility?: 'detect' | 'track' | 'appraise';
   /** 습득 조건 */
   requires?: {
     level?: number;

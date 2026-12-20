@@ -18,9 +18,13 @@ import {
 } from './dungeon.ts';
 import type { GateRun, PathSense, RunRewards } from './dungeon.ts';
 import { isCombatNode, mergeRewards, rollPaths, searchFloor, takePath } from './dungeon.ts';
-import type { EquipSlot, Inventory } from './items.ts';
-import { addItem, countOf, createInventory, fitsSlot, removeItem } from './items.ts';
-import { baseStatsOf, canEquip, createHunter, currentDerived, grantExp } from './hunter.ts';
+import type { EquipSlot, Inventory, ItemDef } from './items.ts';
+import { addItem, countOf, createInventory, fitsSlot, removeItem, resolveAppraisal } from './items.ts';
+import { baseStatsOf, canEquip, createHunter, currentDerived, grantExp, hasSkill } from './hunter.ts';
+import { advanceQuest, createQuestState, describeGoal, progressOf, rollVisit } from './quests.ts';
+import type { QuestState } from './quests.ts';
+import { RANDOM_SLOTS, createShopState, fixedShopOpenFor, rollRandomShop } from './shop.ts';
+import type { ShopState } from './shop.ts';
 import { registry } from './registry.ts';
 import type { RngState } from './rng.ts';
 import type { Rank } from './types.ts';
@@ -28,7 +32,7 @@ import { RANK_ORDER } from './types.ts';
 import { createRng, int } from './rng.ts';
 import { w } from './korean.ts';
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 /**
  * 경험치 급증 게이트 — '과포화'.
@@ -54,6 +58,10 @@ export interface GameState {
   gold: number;
   /** 각성석 — 상위 콘텐츠 해금에 쓰는 재화 */
   essence: number;
+  /** 협회 의뢰 — 직원이 들고 온 의뢰와 진행 중인 의뢰 */
+  quests: QuestState;
+  /** 협회 매점 — 지금 나와 있는 랜덤 매물 */
+  shop: ShopState;
 
   /** 게이트 ID → 클리어 횟수 */
   clearedGates: Record<string, number>;
@@ -93,6 +101,8 @@ export function createGame(params: NewGameParams): GameState {
     inventory: createInventory(40),
     gold: 200,
     essence: 0,
+    quests: createQuestState(),
+    shop: createShopState(),
     clearedGates: {},
     run: null,
     surgeGates: [],
@@ -108,6 +118,7 @@ export function createGame(params: NewGameParams): GameState {
   };
 
   rollSurgeGates(state);
+  refreshShop(state);
 
   // 시작 지급품
   give(state, 'potion_small', 3);
@@ -399,14 +410,18 @@ function afterCombatStep(state: GameState): void {
   if (run.combat.phase !== 'ended') return;
 
   const gate = registry.gates.require(run.gateId);
-  const slain = run.combat.combatants.filter((c) => c.side === 'enemy' && c.down).length;
+  const fallen = run.combat.combatants.filter((c) => c.side === 'enemy' && c.down);
   const outcome = run.combat.outcome;
 
   resolveCombatEnd(run, gate, state.rng, senseOf(state));
 
   if (outcome === 'victory') {
     state.stats.battlesWon += 1;
-    state.stats.monstersSlain += slain;
+    state.stats.monstersSlain += fallen.length;
+    for (const c of fallen) {
+      const family = registry.monsters.get(c.sourceId)?.family;
+      if (family) advanceQuest(state.quests.active, { kind: 'slain', family });
+    }
   } else if (outcome === 'defeat') {
     state.stats.battlesLost += 1;
   }
@@ -418,6 +433,7 @@ function afterCombatStep(state: GameState): void {
     if (first) mergeRewards(run.pending, clear);
     state.clearedGates[run.gateId] = (state.clearedGates[run.gateId] ?? 0) + 1;
     state.stats.gatesCleared += 1;
+    advanceQuest(state.quests.active, { kind: 'clear', gateId: run.gateId });
     payout(state, run.pending, `${gate.name} 공략 완료`);
     if (first) note(state, `${gate.name} 최초 공략 보상을 받았다`);
     state.run = null;
@@ -443,6 +459,27 @@ function afterCombatStep(state: GameState): void {
     state.run = null;
     rollSurgeGates(state);
   }
+
+  if (run.phase === 'cleared' || run.phase === 'failed' || run.phase === 'escaped') {
+    returnToHub(state);
+  }
+}
+
+/**
+ * 게이트에서 돌아왔다. 매점 매물을 갈아 끼우고, 협회 직원이 찾아올 수 있다.
+ * 들고 있는 의뢰가 있거나 답하지 않은 의뢰가 있으면 찾아오지 않는다.
+ */
+function returnToHub(state: GameState): void {
+  refreshShop(state);
+  const offer = rollVisit(state.rng, state.hunter, state.quests);
+  if (offer) {
+    state.quests.offer = offer;
+    note(state, '협회 직원이 찾아왔다 — 의뢰를 들고 왔다');
+  }
+}
+
+function refreshShop(state: GameState): void {
+  state.shop.random = rollRandomShop(state.rng, state.hunter, RANDOM_SLOTS);
 }
 
 function payout(state: GameState, rewards: RunRewards, headline: string): void {
@@ -482,6 +519,7 @@ export function abandonRun(state: GameState): boolean {
   payout(state, salvage, `${gate?.name ?? '게이트'}에서 철수했다`);
   state.run = null;
   rollSurgeGates(state);
+  returnToHub(state);
   return true;
 }
 
@@ -536,10 +574,11 @@ export function healAtBase(state: GameState): boolean {
   return true;
 }
 
-/** 상점에서 구매 */
+/** 매점에서 등급·레벨 매물을 산다. 아직 안 열린 것은 살 수 없다. */
 export function buy(state: GameState, itemId: string, count = 1): boolean {
   const def = registry.items.get(itemId);
   if (!def) return false;
+  if (!fixedShopOpenFor(state.hunter, itemId)) return false;
   const cost = def.value * count;
   if (state.gold < cost) return false;
   state.gold -= cost;
@@ -548,14 +587,105 @@ export function buy(state: GameState, itemId: string, count = 1): boolean {
   return true;
 }
 
-/** 상점에 판매 — 구매가의 40% */
+/**
+ * 팔 때 받는 값. 감정된 장비는 구매가의 40%, 미감정 장비는 헐값(20%)이다.
+ * 정체를 모르는 물건을 제값에 넘길 사람은 없다.
+ */
+export function sellPrice(def: ItemDef): number {
+  const rate = def.unidentified ? 0.2 : 0.4;
+  return Math.max(1, Math.round(def.value * rate));
+}
+
+/** 상점에 판매 */
 export function sell(state: GameState, itemId: string, count = 1): boolean {
   const def = registry.items.get(itemId);
   if (!def || have(state, itemId) < count) return false;
   if (!take(state, itemId, count)) return false;
-  const gain = Math.max(1, Math.round(def.value * 0.4)) * count;
+  const gain = sellPrice(def) * count;
   state.gold += gain;
   note(state, `${def.name} ${count}개 판매 (+${gain} 골드)`);
+  return true;
+}
+
+/** 랜덤 매물을 산다. index 는 화면에 보이는 순서다. 산 매물은 목록에서 빠진다. */
+export function buyRandom(state: GameState, index: number): boolean {
+  const itemId = state.shop.random[index];
+  const def = itemId ? registry.items.get(itemId) : undefined;
+  if (!def) return false;
+  if (state.gold < def.value) return false;
+  state.gold -= def.value;
+  state.shop.random.splice(index, 1);
+  give(state, def.id, 1);
+  note(state, `${def.name} 구매 (-${def.value} 골드)`);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 협회 의뢰
+// ---------------------------------------------------------------------------
+
+/** 찾아온 직원의 의뢰를 받는다. 진행 중인 의뢰가 있으면 받을 수 없다. */
+export function acceptQuest(state: GameState): boolean {
+  const id = state.quests.offer;
+  const def = id ? registry.quests.get(id) : undefined;
+  if (!id || !def || state.quests.active) return false;
+  state.quests.offer = null;
+  state.quests.active = { id, progress: 0 };
+  note(state, `의뢰 수락 — ${def.title}: ${describeGoal(def.goal)}`);
+  return true;
+}
+
+/** 찾아온 직원의 의뢰를 거절한다. 불이익은 없다. */
+export function declineQuest(state: GameState): boolean {
+  const id = state.quests.offer;
+  if (!id) return false;
+  const def = registry.quests.get(id);
+  state.quests.offer = null;
+  note(state, `의뢰를 거절했다${def ? ` — ${def.title}` : ''}`);
+  return true;
+}
+
+/** 끝난 의뢰의 보상을 받는다. 납품 의뢰는 이때 물건을 거둬 간다. */
+export function claimQuest(state: GameState): boolean {
+  const active = state.quests.active;
+  const def = active ? registry.quests.get(active.id) : undefined;
+  if (!active || !def) return false;
+  const progress = progressOf(def, active, state.hunter, (id) => have(state, id));
+  if (!progress.ready) return false;
+  if (def.goal.kind === 'collect') take(state, def.goal.itemId, def.goal.count);
+  state.quests.active = null;
+  if (!state.quests.done.includes(def.id)) state.quests.done.push(def.id);
+  payout(
+    state,
+    { exp: def.reward.exp ?? 0, gold: def.reward.gold, items: def.reward.items ?? {} },
+    `${def.title} 의뢰 완료`,
+  );
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 미감정 장비
+// ---------------------------------------------------------------------------
+
+/** 감정 스킬을 배웠는지. 미감정 장비의 정체를 읽을 수 있는 유일한 길이다. */
+export function canAppraise(state: GameState): boolean {
+  return hasSkill(state.hunter, 'appraise');
+}
+
+/**
+ * 미감정 장비 하나의 정체를 읽는다. 후보 중 하나로 바뀐다.
+ * 감정은 되돌릴 수 없고, 같은 세이브 시드에서는 같은 결과가 나온다.
+ */
+export function appraise(state: GameState, itemId: string): boolean {
+  const def = registry.items.get(itemId);
+  if (!def?.unidentified || !canAppraise(state)) return false;
+  if (have(state, itemId) < 1) return false;
+
+  const resultId = resolveAppraisal(def.unidentified, state.rng);
+  const result = registry.items.require(resultId);
+  take(state, itemId, 1);
+  give(state, resultId, 1);
+  note(state, `${def.name} 감정 결과: ${result.name}`);
   return true;
 }
 

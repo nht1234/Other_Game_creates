@@ -27,8 +27,10 @@ core/             엔진 — 순수 TypeScript, DOM 없음
    ├─ combatant   전투 개체 (헌터/몬스터 공통)
    ├─ combat      턴제 전투 엔진
    ├─ monster     몬스터 정의 + 소환
-   ├─ items       아이템 / 인벤토리
+   ├─ items       아이템 / 인벤토리 / 미감정 장비 (감정 결과 고르기)
    ├─ hunter      플레이어 + 성장
+   ├─ quests      협회 의뢰 (방문 추첨, 진행도 — 지급은 game.ts)
+   ├─ shop        협회 매점 (구역 열림 판정, 랜덤 매물 추첨)
    ├─ dungeon     게이트 / 갈림길 / 층 / 보상
    ├─ game        게임 상태 + 상위 API ← UI는 여기만 호출한다
    ├─ save        직렬화 / 마이그레이션

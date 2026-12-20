@@ -8,14 +8,20 @@ import type { PathChoice, RunRewards } from '../../core/dungeon.ts';
 import {
   SURGE_MULT,
   abandonRun,
+  acceptQuest,
   acknowledgeEvent,
   choosePath,
+  claimQuest,
+  declineQuest,
   enterGate,
+  have,
   restAtCamp,
   searchCurrentFloor,
   senseOf,
 } from '../../core/game.ts';
 import type { GameState } from '../../core/game.ts';
+import { describeGoal, progressOf } from '../../core/quests.ts';
+import type { QuestDef } from '../../core/quests.ts';
 import { registry } from '../../core/registry.ts';
 import { RANKS } from '../../core/types.ts';
 import type { Rank } from '../../core/types.ts';
@@ -52,10 +58,97 @@ export function Gates({ game }: { game: GameState }): React.ReactElement {
         )}
       </header>
 
+      <AssociationPanel game={game} />
+
       {ranks.map((rank) => (
         <RankSection key={rank} rank={rank} game={game} />
       ))}
     </div>
+  );
+}
+
+/**
+ * 협회 의뢰 자리. 직원이 찾아왔으면 수락/거절을, 진행 중인 의뢰가 있으면 진행도를 보여 준다.
+ * 둘 다 없으면 아무것도 그리지 않는다.
+ */
+function AssociationPanel({ game }: { game: GameState }): React.ReactElement | null {
+  const offered = game.quests.offer ? registry.quests.get(game.quests.offer) : undefined;
+  if (offered) {
+    return (
+      <section className="panel association association--offer">
+        <div className="section-head">
+          <h3>협회 직원이 찾아왔다</h3>
+        </div>
+        <p className="association__pitch">“{offered.pitch}”</p>
+        <QuestBody def={offered} />
+        <div className="association__actions">
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={() => store.mutate(acceptQuest)}
+          >
+            수락
+          </button>
+          <button type="button" className="btn" onClick={() => store.mutate(declineQuest)}>
+            거절
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  const active = game.quests.active;
+  const def = active ? registry.quests.get(active.id) : undefined;
+  if (!active || !def) return null;
+
+  const progress = progressOf(def, active, game.hunter, (id) => have(game, id));
+  const pct = Math.min(100, Math.round((progress.current / Math.max(1, progress.target)) * 100));
+  return (
+    <section className="panel association">
+      <div className="section-head">
+        <h3>진행 중인 의뢰</h3>
+        <span className="muted">
+          {progress.current} / {progress.target}
+        </span>
+      </div>
+      <QuestBody def={def} />
+      <div className="quest-meter" aria-hidden="true">
+        <div className="quest-meter__fill" style={{ width: `${pct}%` }} />
+      </div>
+      <div className="association__actions">
+        <button
+          type="button"
+          className="btn btn--primary"
+          disabled={!progress.ready}
+          onClick={() => store.mutate(claimQuest)}
+        >
+          {progress.ready ? '보상 받기' : '진행 중'}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/** 의뢰의 제목·목표·보상. 수락 전과 진행 중에 같은 모양으로 보인다. */
+function QuestBody({ def }: { def: QuestDef }): React.ReactElement {
+  const items = Object.entries(def.reward.items ?? {});
+  return (
+    <>
+      <div className="gate-card__title">
+        <strong>{def.title}</strong>
+        {def.repeatable && <Chip>반복 의뢰</Chip>}
+      </div>
+      <p className="muted">목표: {describeGoal(def.goal)}</p>
+      <div className="gate-card__meta">
+        <Chip tone="good">보상 {def.reward.gold.toLocaleString()} G</Chip>
+        {(def.reward.exp ?? 0) > 0 && <Chip>경험치 {def.reward.exp}</Chip>}
+        {items.map(([id, n]) => (
+          <Chip key={id}>
+            {registry.items.get(id)?.name ?? id} ×{n}
+          </Chip>
+        ))}
+      </div>
+    </>
   );
 }
 

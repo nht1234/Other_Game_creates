@@ -9,7 +9,9 @@ import { clearRegistry, registry, validateContent } from '../core/registry.ts';
 import { CLASSES } from './classes.ts';
 import { EFFECTS } from './effects.ts';
 import { GATES } from './gates.ts';
-import { ITEMS, SHOP_STOCK } from './items.ts';
+import { ITEMS } from './items.ts';
+import { QUESTS } from './quests.ts';
+import { SHOP_GOODS } from './shop.ts';
 import { MONSTERS } from './monsters.ts';
 import { SKILLS } from './skills.ts';
 
@@ -25,6 +27,8 @@ export function registerContent(options: { force?: boolean } = {}): void {
   registry.monsters.register(...MONSTERS);
   registry.gates.register(...GATES);
   registry.classes.register(...CLASSES);
+  registry.quests.register(...QUESTS);
+  registry.shopGoods.register(...SHOP_GOODS);
 
   registered = true;
 }
@@ -38,4 +42,4 @@ export function verifyContent(): string[] {
   return problems;
 }
 
-export { CLASSES, EFFECTS, GATES, ITEMS, MONSTERS, SKILLS, SHOP_STOCK };
+export { CLASSES, EFFECTS, GATES, ITEMS, MONSTERS, QUESTS, SHOP_GOODS, SKILLS };

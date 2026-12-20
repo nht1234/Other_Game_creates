@@ -16,6 +16,18 @@ type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
 const MIGRATIONS: Record<number, Migration> = {
   /**
+   * v4 → v5: 협회 의뢰와 매점 랜덤 매물이 생겼다.
+   * 예전 세이브에는 의뢰도 랜덤 매물도 없다. 빈 상태로 채워 둔다.
+   * 랜덤 매물은 다음 귀환 때 새로 들어온다.
+   */
+  4: (data) => ({
+    ...data,
+    quests: data.quests ?? { offer: null, active: null, done: [] },
+    shop: data.shop ?? { random: [] },
+    version: 5,
+  }),
+
+  /**
    * v1 → v2: CombatState에 전투 시작 스냅샷(start)이 생겼다.
    * 공략 중에 저장된 세이브라면 현재 값으로 채운다. 그 전투의 연출 되감기만
    * 조금 부정확해질 뿐, 진행에는 영향이 없다.

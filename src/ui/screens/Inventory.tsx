@@ -1,14 +1,26 @@
 /** 인벤토리 / 장비 / 상점 */
 
 import { useState } from 'react';
-import { SHOP_STOCK } from '../../content/index.ts';
 import { RANK_TINT } from '../../core/art.ts';
-import { buy, equip, healAtBase, sell, unequip, useItemOutOfCombat } from '../../core/game.ts';
+import {
+  appraise,
+  buy,
+  buyRandom,
+  canAppraise,
+  equip,
+  healAtBase,
+  sell,
+  sellPrice,
+  unequip,
+  useItemOutOfCombat,
+} from '../../core/game.ts';
 import type { GameState } from '../../core/game.ts';
 import { canEquip } from '../../core/hunter.ts';
 import type { EquipSlot } from '../../core/items.ts';
 import { EQUIP_SLOTS, SLOT_LABEL, fitsSlot } from '../../core/items.ts';
 import { registry } from '../../core/registry.ts';
+import { shopSections, unlockHint } from '../../core/shop.ts';
+import type { SectionView, ShopGood, ShopSection } from '../../core/shop.ts';
 import { Chip, RankBadge } from '../components/Bars.tsx';
 import { store } from '../store.ts';
 
@@ -107,11 +119,12 @@ function Bag({ game }: { game: GameState }): React.ReactElement {
           (slot) => fitsSlot(def, slot) && !game.hunter.equipment[slot],
         ) ?? EQUIP_SLOTS.find((slot) => fitsSlot(def, slot));
         const equipCheck = def.kind === 'equipment' ? canEquip(game.hunter, def) : null;
+        const unknown = !!def.unidentified;
 
         return (
           <div
             key={`${stack.defId}-${index}`}
-            className="item-row"
+            className={`item-row ${unknown ? 'item-row--unknown' : ''}`}
             style={{ '--rank-tint': RANK_TINT[def.rank] } as React.CSSProperties}
           >
             <span className="item-row__glyph" aria-hidden="true">
@@ -121,6 +134,7 @@ function Bag({ game }: { game: GameState }): React.ReactElement {
               <div className="gate-card__title">
                 <RankBadge rank={def.rank} size="sm" />
                 <strong>{def.name}</strong>
+                {unknown && <Chip tone="warn">미감정</Chip>}
                 {stack.count > 1 && <span className="muted">×{stack.count}</span>}
               </div>
               <p className="muted">{def.description}</p>
@@ -133,6 +147,15 @@ function Bag({ game }: { game: GameState }): React.ReactElement {
                   onClick={() => store.mutate((s) => useItemOutOfCombat(s, def.id))}
                 >
                   사용
+                </button>
+              )}
+              {unknown && canAppraise(game) && (
+                <button
+                  type="button"
+                  className="btn btn--tiny btn--primary"
+                  onClick={() => store.mutate((s) => appraise(s, def.id))}
+                >
+                  감정
                 </button>
               )}
               {def.kind === 'equipment' && equipTarget && (
@@ -149,9 +172,10 @@ function Bag({ game }: { game: GameState }): React.ReactElement {
               <button
                 type="button"
                 className="btn btn--tiny"
+                title={unknown ? '정체를 모르는 물건이다. 감정하면 제값을 받는다.' : undefined}
                 onClick={() => store.mutate((s) => sell(s, def.id, 1))}
               >
-                판매 {Math.max(1, Math.round(def.value * 0.4))}G
+                판매 {sellPrice(def)}G
               </button>
             </div>
           </div>
@@ -161,16 +185,100 @@ function Bag({ game }: { game: GameState }): React.ReactElement {
   );
 }
 
+const SECTION_INFO: Record<ShopSection, { title: string; hint: string }> = {
+  rank: { title: '등급 매물', hint: '등급이 오르면 그 등급의 표준 장비가 들어온다.' },
+  level: { title: '레벨 매물', hint: '레벨이 오르면 더 센 소모품이 나온다.' },
+  random: {
+    title: '랜덤 매물',
+    hint: '귀환할 때마다 새로 들어온다. 미감정 장비는 감정해야 정체가 드러난다.',
+  },
+};
+
 function Shop({ game }: { game: GameState }): React.ReactElement {
+  const sections = shopSections(game.hunter);
   return (
-    <div className="item-list">
-      {SHOP_STOCK.map((itemId) => {
+    <div className="shop">
+      {sections.map((view) => (
+        <ShopSectionView key={view.section} view={view} game={game} />
+      ))}
+    </div>
+  );
+}
+
+function ShopSectionView({ view, game }: { view: SectionView; game: GameState }): React.ReactElement {
+  const info = SECTION_INFO[view.section];
+  const nothingOpen = view.open.length === 0;
+  const firstLocked: ShopGood | undefined = view.locked[0];
+  return (
+    <section className="shop-section">
+      <header className="section-head">
+        <h3>{info.title}</h3>
+        <span className="muted">{info.hint}</span>
+      </header>
+      <div className="item-list">
+        {view.section === 'random' ? (
+          <RandomGoods game={game} open={!nothingOpen} />
+        ) : (
+          view.open.map((good) => <FixedGoodRow key={good.id} good={good} game={game} />)
+        )}
+        {firstLocked && (
+          <div className="panel panel--muted shop-locked">
+            🔒 {unlockHint(firstLocked)} · {view.locked.length}종 더
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function FixedGoodRow({ good, game }: { good: ShopGood; game: GameState }): React.ReactElement {
+  const def = registry.items.require(good.itemId);
+  const affordable = game.gold >= def.value;
+  return (
+    <div className="item-row" style={{ '--rank-tint': RANK_TINT[def.rank] } as React.CSSProperties}>
+      <span className="item-row__glyph" aria-hidden="true">
+        {def.glyph ?? '📦'}
+      </span>
+      <div className="item-row__body">
+        <div className="gate-card__title">
+          <RankBadge rank={def.rank} size="sm" />
+          <strong>{def.name}</strong>
+          {def.equip?.requires?.level && <span className="muted">Lv.{def.equip.requires.level}</span>}
+        </div>
+        <p className="muted">{def.description}</p>
+      </div>
+      <div className="item-row__actions">
+        <button
+          type="button"
+          className="btn btn--tiny btn--primary"
+          disabled={!affordable}
+          onClick={() => store.mutate((s) => buy(s, good.itemId, 1))}
+        >
+          {def.value}G 구매
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function RandomGoods({ game, open }: { game: GameState; open: boolean }): React.ReactElement {
+  if (!open) return <></>;
+  if (game.shop.random.length === 0) {
+    return (
+      <div className="panel panel--muted">
+        지금은 들어온 매물이 없다. 다음 귀환 때 새로 들어온다.
+      </div>
+    );
+  }
+  return (
+    <>
+      {game.shop.random.map((itemId, index) => {
         const def = registry.items.require(itemId);
         const affordable = game.gold >= def.value;
         return (
           <div
-            key={itemId}
-            className="item-row"
+            key={`${itemId}-${index}`}
+            className={`item-row ${def.unidentified ? 'item-row--unknown' : ''}`}
             style={{ '--rank-tint': RANK_TINT[def.rank] } as React.CSSProperties}
           >
             <span className="item-row__glyph" aria-hidden="true">
@@ -180,6 +288,7 @@ function Shop({ game }: { game: GameState }): React.ReactElement {
               <div className="gate-card__title">
                 <RankBadge rank={def.rank} size="sm" />
                 <strong>{def.name}</strong>
+                {def.unidentified && <Chip tone="warn">미감정</Chip>}
               </div>
               <p className="muted">{def.description}</p>
             </div>
@@ -188,7 +297,7 @@ function Shop({ game }: { game: GameState }): React.ReactElement {
                 type="button"
                 className="btn btn--tiny btn--primary"
                 disabled={!affordable}
-                onClick={() => store.mutate((s) => buy(s, itemId, 1))}
+                onClick={() => store.mutate((s) => buyRandom(s, index))}
               >
                 {def.value}G 구매
               </button>
@@ -196,6 +305,6 @@ function Shop({ game }: { game: GameState }): React.ReactElement {
           </div>
         );
       })}
-    </div>
+    </>
   );
 }

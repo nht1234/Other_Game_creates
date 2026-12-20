@@ -41,9 +41,10 @@ describe('스킬 데이터 규약', () => {
     }
   });
 
-  it('패시브 스킬은 보정치를 가진다', () => {
+  it('전투용 패시브 스킬은 보정치를 가진다', () => {
+    // 탐사·감정 스킬(utility)은 전투 밖에서 쓰인다. 보정치가 없는 게 정상이다.
     for (const skill of registry.skills.all()) {
-      if (skill.type !== 'passive') continue;
+      if (skill.type !== 'passive' || skill.utility) continue;
       expect(skill.passive, `${skill.id}`).toBeDefined();
     }
   });

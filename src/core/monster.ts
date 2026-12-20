@@ -18,6 +18,20 @@ export interface DropEntry {
   max?: number;
 }
 
+/** 몬스터 계열. 의뢰 문구와 도감에서 쓴다. */
+export type MonsterFamily = MonsterDef['family'];
+
+export const FAMILY_LABEL: Record<MonsterFamily, string> = {
+  beast: '야수형',
+  undead: '언데드',
+  demon: '악마형',
+  golem: '골렘형',
+  insect: '충류형',
+  humanoid: '인간형',
+  spirit: '정령형',
+  dragon: '용족',
+};
+
 export interface MonsterDef {
   id: string;
   name: string;

@@ -853,4 +853,23 @@ export const SKILLS: SkillDef[] = [
     cost: 2,
     glyph: '🐾',
   },
+  {
+    id: 'appraise',
+    name: '감정',
+    description:
+      '미감정 장비의 정체를 읽어낸다. 감정 전에는 착용할 수 없고 헐값에만 팔린다. 감정하면 제값을 받거나 바로 쓸 수 있다.',
+    rank: 'E',
+    type: 'passive',
+    element: 'physical',
+    target: 'self',
+    mpCost: 0,
+    cooldown: 0,
+    power: 0,
+    hits: 0,
+    scaling: 'atk',
+    utility: 'appraise',
+    requires: { level: 6 },
+    cost: 1,
+    glyph: '🔍',
+  },
 ];

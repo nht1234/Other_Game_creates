@@ -233,9 +233,11 @@ export function buildHunter(classId: string, level: number, seed: string): GameS
  */
 function outfit(game: GameState): void {
   const owned = ownableRanks(game.hunter.level);
+  // 감정으로만 드러나는 정체와 미감정 장비는 '당연히 갖고 있는 것'이 아니다.
   const equipment = registry.items
     .all()
-    .filter((d) => d.kind === 'equipment' && d.equip && owned.has(d.rank));
+    .filter((d) => d.kind === 'equipment' && d.equip && owned.has(d.rank))
+    .filter((d) => !d.hidden && !d.unidentified);
   for (const slot of EQUIP_SLOTS) {
     const best = equipment
       .filter((d) => fitsSlot(d, slot) && canEquip(game.hunter, d).ok)

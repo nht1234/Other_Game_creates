@@ -1984,3 +1984,49 @@ img.turn-order__face {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 협회 의뢰 — 게이트 목록 맨 위 */
+.association {
+  border-color: var(--accent-soft);
+}
+.association--offer {
+  border-color: var(--warn);
+}
+.association__pitch {
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 4px 0 10px;
+}
+.association__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.quest-meter {
+  height: 6px;
+  margin-top: 12px;
+  background: var(--bg-sunken);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.quest-meter__fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+/* 매점 — 구역 머리글과 잠긴 구역 */
+.shop-section {
+  margin-bottom: 18px;
+}
+.shop-section > .section-head {
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.shop-locked {
+  margin-top: 6px;
+}
+.item-row--unknown {
+  border-style: dashed;
+}

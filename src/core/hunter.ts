@@ -335,8 +335,13 @@ export function rankUp(hunter: Hunter): Rank | null {
 }
 
 /** 장비 착용 가능 여부 */
+export function hasSkill(hunter: Hunter, skillId: string): boolean {
+  return hunter.learnedSkills.includes(skillId);
+}
+
 export function canEquip(hunter: Hunter, def: ItemDef): { ok: boolean; reason?: string } {
   if (def.kind !== 'equipment' || !def.equip) return { ok: false, reason: '장비가 아닙니다' };
+  if (def.unidentified) return { ok: false, reason: '감정 전에는 착용할 수 없습니다' };
   const req = def.equip.requires;
   if (req?.level && hunter.level < req.level) {
     return { ok: false, reason: `레벨 ${req.level} 이상 필요` };
