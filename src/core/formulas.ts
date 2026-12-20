@@ -40,6 +40,38 @@ export const BALANCE = {
    * E 이하는 초반 수급 문제가 있었으므로 올리지 않는다. 소모품에는 적용하지 않는다.
    */
   shopMarkup: { F: 1, E: 1, D: 1.5, C: 2, B: 3, A: 4, S: 5, SS: 6 },
+  /**
+   * 스킬 강화 — 남는 스킬 포인트를 쓰는 곳.
+   * 공격·회복 스킬은 위력이, 패시브는 보정치가 오른다. 버프만 거는 스킬과 탐사 스킬은 강화하지 않는다.
+   * 다음 단계 비용 = 등급별 기본값 × 다음 단계 번호. (E급 끝까지 1+2+3+4 = 10SP, C급 20SP, A급 30SP)
+   */
+  skillEnhance: {
+    maxLevel: 4,
+    powerPerLevel: 0.08,
+    passivePerLevel: 0.15,
+    baseCost: { F: 1, E: 1, D: 1, C: 2, B: 2, A: 3, S: 3, SS: 3 },
+  },
+  /**
+   * 장비 슬롯 강화 — 골드와 마석을 쓰는 곳.
+   * 강화는 슬롯에 붙는다. 장비를 바꿔 끼워도 유지된다. 한 단계마다 그 슬롯 장비의 보정치가 5% 커진다.
+   * 슬롯 하나를 끝까지 올리면 약 5만 골드, 네 슬롯이면 약 20만 골드. A·S급 게이트 수입에 맞춘 값이다.
+   */
+  slotEnhance: {
+    maxLevel: 10,
+    statPerLevel: 0.05,
+    costs: [
+      { gold: 200, coreId: 'core_f', count: 5 },
+      { gold: 350, coreId: 'core_e', count: 3 },
+      { gold: 600, coreId: 'core_e', count: 5 },
+      { gold: 1000, coreId: 'core_d', count: 3 },
+      { gold: 1700, coreId: 'core_d', count: 5 },
+      { gold: 2800, coreId: 'core_c', count: 3 },
+      { gold: 4600, coreId: 'core_c', count: 5 },
+      { gold: 7500, coreId: 'core_b', count: 3 },
+      { gold: 12000, coreId: 'core_b', count: 5 },
+      { gold: 19000, coreId: 'core_a', count: 3 },
+    ],
+  },
 } as const;
 
 /** 1차 스탯 + 레벨 → 2차 스탯 */

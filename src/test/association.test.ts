@@ -336,7 +336,6 @@ describe('미감정 장비와 감정', () => {
 // ───────────────────────────────────────────────────────────────────────
 describe('세이브 v4 → v5', () => {
   it('의뢰와 매점 상태가 없는 예전 세이브를 빈 상태로 채운다', () => {
-    expect(SAVE_VERSION).toBe(5);
     const g = newGame();
     const old = JSON.parse(JSON.stringify(g)) as Record<string, unknown>;
     delete old.quests;
@@ -344,7 +343,7 @@ describe('세이브 v4 → v5', () => {
     old.version = 4;
 
     const migrated = migrate(old);
-    expect(migrated.version).toBe(5);
+    expect(migrated.version).toBe(SAVE_VERSION); // v4 → v5 → 이후 버전까지 올라간다
     expect(migrated.quests).toEqual({ offer: null, active: null, done: [] });
     expect(migrated.shop).toEqual({ random: [] });
   });

@@ -5,11 +5,12 @@
 import type { ArtRefs } from './art.ts';
 import type { Combatant } from './combatant.ts';
 import { currentStats } from './combatant.ts';
-import { expToNextLevel, skillPointsForLevel, statPointsForLevel } from './formulas.ts';
+import { BALANCE, expToNextLevel, skillPointsForLevel, statPointsForLevel } from './formulas.ts';
 import type { EquipSlot, ItemDef, StatLine } from './items.ts';
 import { EQUIP_SLOTS, derivedValue, fitsSlot } from './items.ts';
 import { registry } from './registry.ts';
 import { BASIC_ATTACK, DEFEND } from './skills.ts';
+import type { SkillDef } from './skills.ts';
 import type { DerivedStats, Rank, Stats, StatModifier } from './types.ts';
 import { addStats, DERIVED_LABEL, makeStats, nextRank, RANK_ORDER } from './types.ts';
 
@@ -56,10 +57,29 @@ export interface Hunter {
 
   /** 슬롯 → 인벤토리 아이템 정의 ID (장비는 인벤토리에서 빠져나와 여기 들어간다) */
   equipment: Record<EquipSlot, string | null>;
+  /** 스킬 ID → 강화 단계 (0이면 강화 안 함) */
+  skillLevels: Record<string, number>;
+  /** 슬롯 → 강화 단계. 장비가 아니라 자리에 붙는다. */
+  slotLevels: Record<EquipSlot, number>;
 
   /** 던전 밖에서도 유지되는 현재 체력/마나 */
   hp: number;
   mp: number;
+}
+
+export function emptySlotLevels(): Record<EquipSlot, number> {
+  return { weapon: 0, armor: 0, accessory1: 0, accessory2: 0 };
+}
+
+/** 보정치 전체에 배율을 곱한다. 강화에 쓴다. */
+export function scaleModifier(mod: StatModifier, k: number): StatModifier {
+  if (k === 1) return mod;
+  const scale = (o: Record<string, number | undefined> | undefined) =>
+    o ? Object.fromEntries(Object.entries(o).map(([key, v]) => [key, (v ?? 0) * k])) : undefined;
+  return {
+    flat: scale(mod.flat as Record<string, number | undefined> | undefined),
+    pct: scale(mod.pct as Record<string, number | undefined> | undefined),
+  } as StatModifier;
 }
 
 export function emptyEquipment(): Record<EquipSlot, string | null> {
@@ -89,6 +109,8 @@ export function createHunter(params: {
     learnedSkills: [...cls.startingSkills],
     equippedSkills: cls.startingSkills.slice(0, cls.skillSlots ?? 4),
     equipment: emptyEquipment(),
+    skillLevels: {},
+    slotLevels: emptySlotLevels(),
     hp: 1,
     mp: 0,
   };
@@ -105,7 +127,9 @@ export function equipmentModifiers(hunter: Hunter): StatModifier[] {
     const defId = hunter.equipment[slot];
     if (!defId) continue;
     const def = registry.items.get(defId);
-    if (def?.equip) mods.push(def.equip.modifier);
+    if (!def?.equip) continue;
+    const level = hunter.slotLevels?.[slot] ?? 0;
+    mods.push(scaleModifier(def.equip.modifier, 1 + BALANCE.slotEnhance.statPerLevel * level));
   }
   return mods;
 }
@@ -115,9 +139,20 @@ export function passiveModifiers(hunter: Hunter): StatModifier[] {
   const mods: StatModifier[] = [];
   for (const id of hunter.learnedSkills) {
     const skill = registry.skills.get(id);
-    if (skill?.type === 'passive' && skill.passive) mods.push(skill.passive);
+    if (skill?.type !== 'passive' || !skill.passive) continue;
+    const level = hunter.skillLevels?.[id] ?? 0;
+    mods.push(scaleModifier(skill.passive, 1 + BALANCE.skillEnhance.passivePerLevel * level));
   }
   return mods;
+}
+
+/** 강화된 액티브 스킬의 위력 배율. 전투 개체에 실려 들어간다. */
+function skillPowerOf(hunter: Hunter): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, level] of Object.entries(hunter.skillLevels ?? {})) {
+    if (level > 0) out[id] = 1 + BALANCE.skillEnhance.powerPerLevel * level;
+  }
+  return out;
 }
 
 export function allStaticModifiers(hunter: Hunter): StatModifier[] {
@@ -158,6 +193,7 @@ export function toCombatant(
     effects: [],
     cooldowns: {},
     skills: activeSkills(hunter),
+    skillPower: skillPowerOf(hunter),
     weaknesses: [],
     resistances: [],
     immunities: [],
@@ -282,6 +318,45 @@ export function learnSkill(hunter: Hunter, skillId: string): boolean {
   if (skill.type === 'active' && hunter.equippedSkills.length < skillSlotCount(hunter)) {
     hunter.equippedSkills.push(skillId);
   }
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 스킬 강화 — 남는 스킬 포인트를 쓰는 곳
+// ---------------------------------------------------------------------------
+
+/** 강화로 달라지는 게 있는 스킬인지. 위력 있는 액티브와 보정치 있는 패시브만. */
+export function skillEnhanceable(skill: SkillDef): boolean {
+  if (skill.utility) return false;
+  if (skill.type === 'passive') return !!skill.passive;
+  return skill.power > 0;
+}
+
+export function skillLevelOf(hunter: Hunter, skillId: string): number {
+  return hunter.skillLevels?.[skillId] ?? 0;
+}
+
+export function canEnhanceSkill(
+  hunter: Hunter,
+  skillId: string,
+): { ok: boolean; reason?: string; cost?: number } {
+  const skill = registry.skills.get(skillId);
+  if (!skill) return { ok: false, reason: '존재하지 않는 스킬입니다' };
+  if (!hunter.learnedSkills.includes(skillId)) return { ok: false, reason: '먼저 배워야 합니다' };
+  if (!skillEnhanceable(skill)) return { ok: false, reason: '강화할 수 없는 스킬' };
+  const level = skillLevelOf(hunter, skillId);
+  if (level >= BALANCE.skillEnhance.maxLevel) return { ok: false, reason: '최대 강화' };
+  const cost = BALANCE.skillEnhance.baseCost[skill.rank] * (level + 1);
+  if (hunter.skillPoints < cost) return { ok: false, reason: `스킬 포인트 ${cost} 필요`, cost };
+  return { ok: true, cost };
+}
+
+export function enhanceSkill(hunter: Hunter, skillId: string): boolean {
+  const check = canEnhanceSkill(hunter, skillId);
+  if (!check.ok || check.cost === undefined) return false;
+  hunter.skillPoints -= check.cost;
+  hunter.skillLevels ??= {};
+  hunter.skillLevels[skillId] = skillLevelOf(hunter, skillId) + 1;
   return true;
 }
 

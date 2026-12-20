@@ -5,12 +5,17 @@ import { ELEMENT_TINT } from '../../core/art.ts';
 import { clampResources } from '../../core/game.ts';
 import type { GameState } from '../../core/game.ts';
 import {
+  canEnhanceSkill,
   canLearnSkill,
+  enhanceSkill,
   equipSkill,
   learnSkill,
+  skillEnhanceable,
+  skillLevelOf,
   skillSlotCount,
   unequipSkill,
 } from '../../core/hunter.ts';
+import { BALANCE } from '../../core/formulas.ts';
 import { registry } from '../../core/registry.ts';
 import { Chip, RankBadge } from '../components/Bars.tsx';
 import { store } from '../store.ts';
@@ -100,6 +105,10 @@ export function Skills({ game }: { game: GameState }): React.ReactElement {
                 <Chip>SP {skill.cost ?? 1}</Chip>
               </div>
 
+              {learned && skillEnhanceable(skill) && (
+                <SkillEnhanceRow skillId={skillId} game={game} />
+              )}
+
               {learned ? (
                 skill.type === 'active' && !equipped ? (
                   <button
@@ -133,6 +142,43 @@ export function Skills({ game }: { game: GameState }): React.ReactElement {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/** 배운 스킬의 강화 단계와 다음 강화 버튼 */
+function SkillEnhanceRow({ skillId, game }: { skillId: string; game: GameState }): React.ReactElement {
+  const skill = registry.skills.require(skillId);
+  const level = skillLevelOf(game.hunter, skillId);
+  const max = BALANCE.skillEnhance.maxLevel;
+  const check = canEnhanceSkill(game.hunter, skillId);
+  const effect =
+    skill.type === 'passive'
+      ? `보정치 ×${(1 + BALANCE.skillEnhance.passivePerLevel * level).toFixed(2)}`
+      : `위력 ${Math.round(skill.power * (1 + BALANCE.skillEnhance.powerPerLevel * level))}`;
+  return (
+    <div className="skill-enhance">
+      <Chip tone={level > 0 ? 'good' : 'neutral'}>
+        강화 +{level}/{max}
+      </Chip>
+      <span className="muted">{effect}</span>
+      {level < max && (
+        <button
+          type="button"
+          className="btn btn--tiny"
+          disabled={!check.ok}
+          title={check.ok ? undefined : check.reason}
+          onClick={() =>
+            store.mutate((s) => {
+              const ok = enhanceSkill(s.hunter, skillId);
+              if (ok) clampResources(s);
+              return ok;
+            })
+          }
+        >
+          강화 · SP {check.cost ?? '-'}
+        </button>
+      )}
     </div>
   );
 }

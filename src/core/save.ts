@@ -18,6 +18,18 @@ type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
 const MIGRATIONS: Record<number, Migration> = {
   /**
+   * v5 → v6: 스킬 강화와 장비 슬롯 강화가 생겼다. 헌터에 단계 기록을 0으로 채운다.
+   */
+  5: (data) => {
+    const hunter = (data as { hunter?: Record<string, unknown> }).hunter;
+    if (hunter) {
+      hunter.skillLevels ??= {};
+      hunter.slotLevels ??= { weapon: 0, armor: 0, accessory1: 0, accessory2: 0 };
+    }
+    return { ...data, version: 6 };
+  },
+
+  /**
    * v4 → v5: 협회 의뢰와 매점 랜덤 매물이 생겼다.
    * 예전 세이브에는 의뢰도 랜덤 매물도 없다. 빈 상태로 채워 둔다.
    * 랜덤 매물은 다음 귀환 때 새로 들어온다.
@@ -223,6 +235,11 @@ function backfill(data: Record<string, unknown>): GameState {
   };
   d.quests ??= createQuestState();
   d.shop ??= createShopState();
+  const hunter = d.hunter as Record<string, unknown> | undefined;
+  if (hunter) {
+    hunter.skillLevels ??= {};
+    hunter.slotLevels ??= { weapon: 0, armor: 0, accessory1: 0, accessory2: 0 };
+  }
   return d as unknown as GameState;
 }
 

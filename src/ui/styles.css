@@ -2074,3 +2074,50 @@ img.turn-order__face {
 .equip-slot .item-stats {
   margin: 4px 0;
 }
+
+/* 가방 분류 탭 */
+.bag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.chip-btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.chip-btn--on {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* 강화 — 슬롯과 스킬 */
+.equip-hint {
+  font-size: 12px;
+  margin: -4px 0 10px;
+}
+.slot-level {
+  color: var(--warn);
+}
+.equip-boost {
+  font-size: 12px;
+}
+.slot-enhance {
+  margin-top: 6px;
+  white-space: normal;
+  text-align: left;
+}
+.skill-enhance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}

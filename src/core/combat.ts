@@ -528,15 +528,18 @@ export function resolveSkill(
 
   const targets = resolveTargets(state, actor, skill, targetId);
   const attacker = currentStats(actor);
+  // 스킬 강화 — 위력에만 곱한다. 마나·쿨타임·상태이상은 그대로다.
+  const boost = actor.skillPower?.[skill.id] ?? 1;
+  const powered = boost === 1 ? skill : { ...skill, power: skill.power * boost };
 
   for (const target of targets) {
     if (skill.power > 0 && !skill.heal) {
       for (let hit = 0; hit < Math.max(1, skill.hits); hit++) {
         if (!isAlive(target)) break;
-        strike(state, actor, target, skill, attacker.derived);
+        strike(state, actor, target, powered, attacker.derived);
       }
     } else if (skill.heal && skill.power > 0) {
-      const amount = Math.round((skill.power / 100) * attacker.derived.mag);
+      const amount = Math.round((powered.power / 100) * attacker.derived.mag);
       const healed = healCombatant(target, amount);
       push(state, {
         type: 'heal',

@@ -36,6 +36,8 @@ export interface Combatant {
   cooldowns: Record<string, number>;
   /** 사용 가능한 액티브 스킬 ID */
   skills: string[];
+  /** 스킬 ID → 위력 배율 (스킬 강화). 없으면 1 */
+  skillPower?: Record<string, number>;
 
   weaknesses: Element[];
   resistances: Element[];

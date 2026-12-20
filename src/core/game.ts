@@ -19,7 +19,7 @@ import {
 import type { GateRun, PathSense, RunRewards } from './dungeon.ts';
 import { isCombatNode, mergeRewards, rollPaths, searchFloor, takePath } from './dungeon.ts';
 import type { EquipSlot, Inventory, ItemDef } from './items.ts';
-import { addItem, countOf, createInventory, fitsSlot, removeItem, resolveAppraisal } from './items.ts';
+import { SLOT_LABEL, addItem, countOf, createInventory, fitsSlot, removeItem, resolveAppraisal } from './items.ts';
 import { baseStatsOf, canEquip, createHunter, currentDerived, grantExp, hasSkill } from './hunter.ts';
 import { advanceQuest, createQuestState, describeGoal, progressOf, rollVisit } from './quests.ts';
 import type { QuestState } from './quests.ts';
@@ -33,7 +33,7 @@ import { createRng, int } from './rng.ts';
 import { BALANCE } from './formulas.ts';
 import { w } from './korean.ts';
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 /**
  * 경험치 급증 게이트 — '과포화'.
@@ -697,6 +697,46 @@ export function appraise(state: GameState, itemId: string): boolean {
   take(state, itemId, 1);
   give(state, resultId, 1);
   note(state, `${def.name} 감정 결과: ${result.name}`);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 장비 슬롯 강화 — 골드와 마석을 쓰는 곳
+// ---------------------------------------------------------------------------
+
+/** 다음 단계 강화 비용. 최대 단계면 null. */
+export function slotEnhanceCost(
+  state: GameState,
+  slot: EquipSlot,
+): { gold: number; coreId: string; count: number } | null {
+  const level = state.hunter.slotLevels?.[slot] ?? 0;
+  return BALANCE.slotEnhance.costs[level] ?? null;
+}
+
+export function canEnhanceSlot(state: GameState, slot: EquipSlot): { ok: boolean; reason?: string } {
+  const cost = slotEnhanceCost(state, slot);
+  if (!cost) return { ok: false, reason: '최대 강화' };
+  if (state.gold < cost.gold) return { ok: false, reason: `골드 ${cost.gold.toLocaleString()} 필요` };
+  if (have(state, cost.coreId) < cost.count) {
+    const name = registry.items.get(cost.coreId)?.name ?? cost.coreId;
+    return { ok: false, reason: `${name} ${cost.count}개 필요` };
+  }
+  return { ok: true };
+}
+
+/**
+ * 슬롯 강화. 골드와 마석을 내고 한 단계 올린다. 실패는 없다.
+ * 강화는 자리에 붙으므로, 나중에 더 좋은 장비로 바꿔도 그대로 남는다.
+ */
+export function enhanceSlot(state: GameState, slot: EquipSlot): boolean {
+  const cost = slotEnhanceCost(state, slot);
+  if (!cost || !canEnhanceSlot(state, slot).ok) return false;
+  state.gold -= cost.gold;
+  take(state, cost.coreId, cost.count);
+  state.hunter.slotLevels ??= { weapon: 0, armor: 0, accessory1: 0, accessory2: 0 };
+  state.hunter.slotLevels[slot] = (state.hunter.slotLevels[slot] ?? 0) + 1;
+  clampResources(state);
+  note(state, `${SLOT_LABEL[slot]} 슬롯 강화 +${state.hunter.slotLevels[slot]} (-${cost.gold.toLocaleString()} 골드)`);
   return true;
 }
 
