@@ -51,7 +51,8 @@ export const CLASSES: HunterClassDef[] = [
       '마력을 밖이 아니라 안으로 둘러 몸 자체를 요새로 만드는 계열. ' +
       '혼자서도 좀처럼 죽지 않아 고위 게이트 장기전에 강하다.',
     baseStats: makeStats({ str: 12, agi: 6, vit: 18, int: 6, per: 7, wil: 11 }),
-    growth: { vit: 3, str: 2, wil: 1 },
+    // 의지 대신 민첩 — 가장 느린 계열이라 행동 횟수가 검사의 40% 였다.
+    growth: { vit: 3, str: 2, agi: 1 },
     startingSkills: ['shield_bash'],
     skillTree: ['shield_bash', 'iron_will', 'guard_barrier', 'earth_smash', 'last_stand', 'fortitude', 'sense_danger', 'trace_hunt', 'appraise',
       'shove', 'brace', 'minor_regen', 'counter_fist', 'barrier_wall', 'sturdy_frame', 'ram_charge', 'oath', 'unmoved', 'ground_fury', 'bastion', 'iron_storm', 'immortal_wall', 'last_bastion',
@@ -68,7 +69,8 @@ export const CLASSES: HunterClassDef[] = [
       '그림자와 속도를 다루는 계열. 맞으면 끝장나지만, 애초에 맞지 않고 ' +
       '먼저 끝낸다는 발상으로 싸운다. 치명타가 터지는 순간의 폭발력은 최고다.',
     baseStats: makeStats({ str: 11, agi: 17, vit: 9, int: 5, per: 13, wil: 5 }),
-    growth: { agi: 3, per: 2, str: 1 },
+    // 체력 성장이 없어 Lv.25 이후 체력이 오히려 줄었다. 민첩·감각은 이미 회피·치명 상한에 닿는다.
+    growth: { agi: 2, per: 1, str: 1, vit: 2 },
     startingSkills: ['shadow_step'],
     skillTree: ['shadow_step', 'venom_blade', 'sharpen', 'thousand_cuts', 'void_strike', 'predator', 'sense_danger', 'trace_hunt', 'appraise',
       'hidden_blade', 'smoke_bomb', 'quick_step', 'venom_dab', 'ankle_slash', 'keen_eyes', 'death_mark', 'shadow_veil', 'toxic_cloud', 'assassinate', 'bloodletting', 'phantom_step', 'grave_cut', 'killers_instinct',
@@ -85,8 +87,10 @@ export const CLASSES: HunterClassDef[] = [
       '생명력을 직접 다루는 극희귀 계열. 협회가 가장 비싸게 모셔가는 직군이다. ' +
       '혼자서는 느리지만, 어떤 게이트든 끝까지 버텨낸다.',
     baseStats: makeStats({ str: 6, agi: 8, vit: 11, int: 14, per: 8, wil: 13 }),
-    growth: { int: 2, wil: 3, vit: 1 },
-    startingSkills: ['mend'],
+    // '느리지만 안 죽는다' 인데 체력이 마법사 수준이었다. 의지(마법 저항)는 이미 넘치게 높았다.
+    growth: { int: 2, wil: 2, vit: 2 },
+    // 회복만 들고 시작하면 Lv.1 공격이 공격력 32짜리 기본 공격뿐이다.
+    startingSkills: ['mend', 'holy_smite'],
     skillTree: ['mend', 'holy_smite', 'renewal', 'weaken_curse', 'sanctuary', 'divine_grace', 'sense_danger', 'trace_hunt', 'appraise',
       'light_shard', 'ward_light', 'quiet_prayer', 'purify_mark', 'halo_guard', 'serene_mind', 'blessing_wave', 'holy_thorn', 'miracle_light', 'judgment_rain', 'sanctum_dome', 'final_prayer', 'archangel_mercy', 'saint_grace',
     ],

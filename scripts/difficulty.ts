@@ -4,6 +4,7 @@
  *   npx tsx scripts/difficulty.ts                    # 현재 BALANCE.enemyPressure 로
  *   npx tsx scripts/difficulty.ts D=3:2,C=3:2 12     # D·C급 게이트 적 체력 ×3 공격 ×2, 칸당 12판
  *   npx tsx scripts/difficulty.ts --tier D D=3:2 12  # D급 게이트 전부를 계열별로 (등급 안에서도 편차가 크다)
+ *   npx tsx scripts/difficulty.ts --classes "" 10      # 게이트 전부 × 계열 전부, 패배 원인과 전투 길이까지
  *
  * 등급마다 게이트 하나씩, 다섯 계열 모두, 권장 레벨 / -2 / -4 에서 클리어율을 잰다.
  * 기준 플레이어는 balance.ts 와 같은 src/sim/policy.ts 다.
@@ -23,6 +24,9 @@ import { buildHunter, runGate } from '../src/sim/policy.ts';
 registerContent();
 
 const argv = process.argv.slice(2);
+const classesAt = argv.indexOf('--classes');
+const CLASS_MODE = classesAt >= 0;
+if (CLASS_MODE) argv.splice(classesAt, 1);
 const tierAt = argv.indexOf('--tier');
 const TIER = tierAt >= 0 ? argv[tierAt + 1] : undefined;
 if (tierAt >= 0) argv.splice(tierAt, 2);
@@ -53,7 +57,44 @@ function clearRate(classId: string, level: number, gateId: string): number {
 
 const fmt = (r: string) => `${r} ${pressure[r]!.hp}/${pressure[r]!.dmg}`;
 console.log(`적 압박(체력/공격): ${['F', 'E', 'D', 'C', 'B', 'A', 'S'].map(fmt).join('  ')}  칸당 ${TRIALS}판\n`);
-console.log(['게이트'.padEnd(16), ...OFFSETS.map((o) => `권장${o === 0 ? '' : o}`.padStart(9)), '  최저 계열'].join(''));
+
+if (CLASS_MODE) {
+  // 계열 편차 진단 — 어느 계열이 어디서, 왜 지는가
+  interface Cell { rate: number; died: number; timeout: number; turns: number; lowHp: number }
+  const cell = (classId: string, gateId: string, level: number): Cell => {
+    let wins = 0, died = 0, timeout = 0, turns = 0, lowHp = 0;
+    for (let t = 0; t < TRIALS; t++) {
+      const game = buildHunter(classId, level, `cls-${classId}-${level}-${gateId}-${t}`);
+      for (const g of registry.gates.all()) game.clearedGates[g.id] = 1;
+      enterGate(game, gateId);
+      const out = runGate(game);
+      if (out.cleared) { wins++; turns += out.turns; lowHp += out.lowestHp; }
+      else if (game.run) timeout++;
+      else died++;
+    }
+    return { rate: wins / TRIALS, died, timeout, turns: wins ? turns / wins : 0, lowHp: wins ? lowHp / wins : 0 };
+  };
+  const sums: Record<string, { rate: number; turns: number; n: number; weak: string[] }> = {};
+  for (const c of CLASSES) sums[c] = { rate: 0, turns: 0, n: 0, weak: [] };
+  console.log(['게이트'.padEnd(18), ...CLASSES.map((c) => c.padStart(10))].join(''));
+  for (const gate of registry.gates.all()) {
+    const row = [`${gate.rank} ${gate.id}`.padEnd(18)];
+    for (const c of CLASSES) {
+      const x = cell(c, gate.id, gate.recommendedLevel);
+      const s = sums[c]!;
+      s.rate += x.rate; s.turns += x.turns; s.n++;
+      if (x.rate < 0.9) s.weak.push(`${gate.id}(${Math.round(x.rate * 100)}%${x.died ? ` 사망${x.died}` : ''}${x.timeout ? ` 시간${x.timeout}` : ''})`);
+      row.push(`${Math.round(x.rate * 100)}%`.padStart(6) + `/${Math.round(x.turns)}`.padStart(4));
+    }
+    console.log(row.join(''));
+  }
+  console.log('\n계열 요약 (클리어율 평균 / 이긴 판의 평균 턴 수 / 90% 아래인 게이트)');
+  for (const c of CLASSES) {
+    const s = sums[c]!;
+    console.log(`${c.padEnd(9)} ${String(Math.round((s.rate / s.n) * 100)).padStart(3)}%  ${String(Math.round(s.turns / s.n)).padStart(4)}턴  ${s.weak.join(', ') || '-'}`);
+  }
+  process.exit(0);
+}
 
 if (TIER) {
   // 한 등급의 게이트 전부 — 가장 약한 계열의 권장 레벨 클리어율과, 권장-2 평균
@@ -71,6 +112,7 @@ if (TIER) {
   process.exit(0);
 }
 
+console.log(['게이트'.padEnd(16), ...OFFSETS.map((o) => `권장${o === 0 ? '' : o}`.padStart(9)), '  최저 계열'].join(''));
 for (const gateId of SAMPLE) {
   const gate = registry.gates.require(gateId);
   const cells: string[] = [];
