@@ -533,7 +533,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['rift_warden'],
     clearRewards: {
-      exp: 4000,
+      exp: 3140,
       gold: 3400,
       items: [
         { itemId: 'acc_hunter_badge', chance: 1 },
@@ -567,7 +567,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['ash_sovereign'],
     clearRewards: {
-      exp: 5200,
+      exp: 3570,
       gold: 4200,
       items: [
         { itemId: 'core_c', chance: 1, min: 4, max: 7 },
@@ -601,7 +601,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['choir_abomination'],
     clearRewards: {
-      exp: 6500,
+      exp: 4030,
       gold: 5400,
       items: [
         { itemId: 'core_c', chance: 1, min: 5, max: 8 },
@@ -635,7 +635,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['choir_abomination'],
     clearRewards: {
-      exp: 8000,
+      exp: 4500,
       gold: 6800,
       items: [
         { itemId: 'core_c', chance: 1, min: 6, max: 10 },
@@ -672,7 +672,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['flame_tyrant'],
     clearRewards: {
-      exp: 14000,
+      exp: 5490,
       gold: 11000,
       items: [
         { itemId: 'elixir', chance: 1, min: 2, max: 3 },
@@ -703,7 +703,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['storm_wyrm'],
     clearRewards: {
-      exp: 18000,
+      exp: 6270,
       gold: 14000,
       items: [
         { itemId: 'core_b', chance: 1, min: 5, max: 9 },
@@ -736,7 +736,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['abyss_gatekeeper'],
     clearRewards: {
-      exp: 24000,
+      exp: 7360,
       gold: 20000,
       items: [
         { itemId: 'core_b', chance: 1, min: 7, max: 12 },
@@ -773,7 +773,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['fallen_king'],
     clearRewards: {
-      exp: 55000,
+      exp: 9700,
       gold: 45000,
       items: [
         { itemId: 'core_a', chance: 1, min: 5, max: 9 },
@@ -807,7 +807,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['void_warden'],
     clearRewards: {
-      exp: 75000,
+      exp: 11580,
       gold: 62000,
       items: [
         { itemId: 'core_a', chance: 1, min: 7, max: 12 },
@@ -844,7 +844,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['gate_sovereign'],
     clearRewards: {
-      exp: 180000,
+      exp: 17430,
       gold: 150000,
       items: [
         { itemId: 'core_s', chance: 1, min: 4, max: 8 },
@@ -878,7 +878,7 @@ export const GATES: GateDef[] = [
     ],
     boss: ['world_ender'],
     clearRewards: {
-      exp: 260000,
+      exp: 20810,
       gold: 240000,
       items: [
         { itemId: 'core_s', chance: 1, min: 8, max: 14 },

@@ -7,6 +7,8 @@
 
 import type { GameState } from './game.ts';
 import { SAVE_VERSION } from './game.ts';
+import { createQuestState } from './quests.ts';
+import { createShopState } from './shop.ts';
 
 const STORAGE_KEY = 'gate-hunter:save';
 const BACKUP_KEY = 'gate-hunter:save:backup';
@@ -196,7 +198,32 @@ export function migrate(data: Record<string, unknown>): GameState {
   if (version > SAVE_VERSION) {
     throw new Error('더 새로운 버전에서 만든 세이브입니다. 게임을 새로고침해 주세요.');
   }
-  return current as unknown as GameState;
+  return backfill(current);
+}
+
+/**
+ * 빠진 최상위 필드를 기본값으로 채운다.
+ *
+ * 버전 번호가 맞아도 다른 빌드에서 내보낸 세이브에는 필드가 빠져 있을 수 있다.
+ * 그대로 두면 첫 선택에서 `state.stats` 를 읽다가 터진다. 있는 값은 건드리지 않는다.
+ */
+function backfill(data: Record<string, unknown>): GameState {
+  const d = data;
+  d.clearedGates ??= {};
+  d.surgeGates ??= [];
+  d.flags ??= {};
+  d.log ??= [];
+  d.essence ??= 0;
+  d.stats ??= {
+    battlesWon: 0,
+    battlesLost: 0,
+    gatesCleared: 0,
+    monstersSlain: 0,
+    deepestFloor: 0,
+  };
+  d.quests ??= createQuestState();
+  d.shop ??= createShopState();
+  return d as unknown as GameState;
 }
 
 // ---------------------------------------------------------------------------

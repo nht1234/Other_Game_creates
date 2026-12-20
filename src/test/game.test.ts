@@ -375,7 +375,9 @@ describe('전투 중 아이템', () => {
 describe('모든 게이트 완주 시뮬레이션', () => {
   it('충분히 성장한 헌터는 모든 게이트를 공략할 수 있다', () => {
     const g = createGame({ hunterName: '최강', classId: 'guardian', seed: 'sim' });
-    grantExp(g.hunter, 5_000_000);
+    // 게이트 보상 경험치를 C급 이상에서 줄였다. 같은 경험치로는 정점의 게이트 직전 레벨이
+    // 한계선에 걸린다. 여기서는 '충분히 성장했다'를 분명히 넘는 레벨로 시험한다.
+    grantExp(g.hunter, 10_000_000);
     // 스탯 포인트를 전부 체력/근력에 투자
     while (g.hunter.statPoints > 0) {
       allocateStat(g.hunter, g.hunter.statPoints % 2 === 0 ? 'vit' : 'str', 1);

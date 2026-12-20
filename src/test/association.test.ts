@@ -349,6 +349,23 @@ describe('세이브 v4 → v5', () => {
   });
 });
 
+describe('빠진 필드가 있는 세이브', () => {
+  it('stats·quests·shop 이 없어도 불러오고, 첫 선택에서 터지지 않는다', () => {
+    const g = buildHunter('blade', 3, 'partial-save');
+    const raw = JSON.parse(JSON.stringify(g)) as Record<string, unknown>;
+    delete raw.stats;
+    delete raw.quests;
+    delete raw.shop;
+    raw.charter = {}; // 모르는 필드는 그대로 둔다
+    const loaded = migrate(raw);
+    expect(loaded.stats.gatesCleared).toBe(0);
+    expect(loaded.quests.active).toBeNull();
+    expect(loaded.shop.random).toEqual([]);
+    expect(enterGate(loaded, 'gate_alley').ok).toBe(true);
+    expect(() => choosePath(loaded, pickPath(loaded))).not.toThrow();
+  });
+});
+
 // ───────────────────────────────────────────────────────────────────────
 describe('매점 구역 잠금 문구', () => {
   it('잠긴 매물은 열리는 조건을 한 줄로 보여 준다', () => {
