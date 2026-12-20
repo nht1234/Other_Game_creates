@@ -33,7 +33,8 @@ import {
   type SubjectKind,
 } from './art/prompt.ts';
 import type { Motif } from './art/scene.ts';
-import { GATE_SCENE, sceneSvg } from './art/scene.ts';
+import { GATE_SCENE } from './art/scene.ts';
+import { gateSceneSvg } from './art/gates.ts';
 
 const ASSET_DIR = resolve(process.cwd(), 'public/assets');
 const MANIFEST_PATH = resolve(ASSET_DIR, 'manifest.json');
@@ -154,7 +155,7 @@ function collect(): Job[] {
       g.art,
       (slot) =>
         slot === 'scene'
-          ? sceneSvg({ id: g.id, name: g.name, rank: g.rank, motif: theme.motif, element: theme.element })
+          ? gateSceneSvg({ id: g.id, name: g.name, rank: g.rank })
           : null,
       gateSubject({ id: g.id, rank: g.rank, motif: theme.motif, element: theme.element }),
       'scene',

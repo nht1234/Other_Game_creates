@@ -11,6 +11,7 @@ npm test           # 테스트 (코드 변경 후 반드시)
 npm run typecheck  # 타입 검사
 npm run build      # 프로덕션 빌드 (typecheck 포함)
 npx tsx scripts/gen-art.ts      # 콘텐츠의 아트를 SVG로 생성 (콘텐츠 추가 후 필수)
+npx tsx scripts/gen-art.ts --force --only gate/   # 게이트 배경만 다시 그린다 (scripts/art/gates.ts)
 npx tsx scripts/art-report.ts   # 비어 있는 아트 키 목록
 npx tsx scripts/art-report.ts --pack      # docs/ART-PROMPTS.md 에 프롬프트집 생성
 npx tsx scripts/art-report.ts --gpt       # docs/ART-PROMPTS-GPT.md (GPT용 문장형)
@@ -26,7 +27,7 @@ npx tsx scripts/tune-pressure.ts S A 40        # 게이트별 적 배율(gates.t
 ## 작업 규칙
 
 1. **콘텐츠를 추가할 때는 `src/content/` 의 데이터만 고친다.**
-   몬스터·스킬·아이템·게이트·클래스·상태이상 모두 데이터 주도다.
+   몬스터·스킬·아이템·게이트·클래스·상태이상·직업별 서사(`stories.ts`) 모두 데이터 주도다.
    엔진(`src/core/`)을 고쳐야 한다면, 정말로 새로운 **메커니즘**인지 먼저 따진다.
 
 2. **`src/core/` 에 DOM이나 React를 들이지 않는다.** 순수 TypeScript로 유지한다.

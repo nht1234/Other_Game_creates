@@ -36,7 +36,7 @@ npx tsx scripts/gen-art.ts --clean    # 생성본만 지운다
   3. **진한 평면 채색** — 어두운 실루엣이 아니라 또렷한 색으로 칠한다.
   배경도 같은 규칙이다. 하늘은 그라데이션이 아니라 평면 띠 세 장이다.
 - 모듈: 렌더러(`ink.ts`) → 인체(`body.ts`) · 비인간(`beasts.ts`) →
-  조립(`creature.ts`) · 배경(`scene.ts`) · 색(`palette.ts`) · 도형(`shapes.ts`).
+  조립(`creature.ts`) · 게이트 배경(`gates.ts`) · 색(`palette.ts`) · 도형(`shapes.ts`).
 - 같은 계열이라도 **실루엣이 달라야 한다.** 뼈대 함수는 자세·목 길이·머리
   크기·귀·꼬리를 인자로 받는다. 같은 네 발 뼈대로 쥐도 비룡도 나온다.
   등급은 덩치로 읽힌다(`creature.ts` 의 `scale`). 속성은 몸 색에 섞인다
@@ -46,7 +46,10 @@ npx tsx scripts/gen-art.ts --clean    # 생성본만 지운다
   사람이 넣은 그림이나 AI 이미지는 `--force` 를 줘도 `credit` 이 다르면 그대로 둔다.
 
 계열을 하나 추가했다면 `MonsterFamily` 와 `BUILDERS` 에 뼈대를 하나 더 넣고,
-게이트를 추가했다면 `scripts/art/scene.ts` 의 `GATE_SCENE` 에 풍경을 지정한다.
+게이트를 추가했다면 `scripts/art/gates.ts` 의 `SETS` 에 그 게이트의 구도를 하나 넣는다
+(통로형 `corridor`, 홀형 `hall`, 동굴 테두리 `cavernFrame`, 풍경은 직접 — 기존 세트를 복사해 시작하면 된다).
+넣지 않으면 기본 동굴 구도로 그려진다. AI 프롬프트용 풍경 문구는 여전히 `scene.ts` 의 `GATE_SCENE` 이다.
+게이트 배경만 다시 만들 때: `npx tsx scripts/gen-art.ts --force --only gate/`
 지정하지 않아도 등급으로 기본값이 잡히지만, 어울리는 곳을 골라 주는 편이 낫다.
 
 ## 0-A. AI 이미지로 갈아끼우기 (목표 화풍: 애니메이션)
