@@ -18,6 +18,7 @@ npx tsx scripts/art-report.ts --gemini    # docs/ART-PROMPTS-GEMINI.md (제미�
 npx tsx scripts/art-report.ts --gpt --only goblin,stray_hound --out docs/X.md   # 묶음만
 npx tsx scripts/import-art.ts   # art-in/ 의 AI 이미지를 게임에 설치
 npx tsx scripts/balance.ts      # 게이트 × 계열 클리어율 시뮬레이션
+npx tsx scripts/difficulty.ts --tier D   # 등급별 난이도 곡선 (BALANCE.enemyPressure 조정용)
 ```
 
 ## 작업 규칙

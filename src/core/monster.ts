@@ -5,7 +5,8 @@
 import type { ArtRefs } from './art.ts';
 import type { AiProfile, Combatant } from './combatant.ts';
 import { currentStats } from './combatant.ts';
-import type { Element, Rank, Stats } from './types.ts';
+import type { Element, Rank, StatModifier, Stats } from './types.ts';
+import { BALANCE } from './formulas.ts';
 import { makeStats } from './types.ts';
 import type { RngState } from './rng.ts';
 import { int } from './rng.ts';
@@ -60,10 +61,17 @@ export interface MonsterDef {
 
 const DEFAULT_AI: AiProfile = { behavior: 'aggressive', skillChance: 0.45 };
 
+/** 게이트 등급별 난이도 손잡이 — 그 게이트의 적 모두에게 같은 비율로 붙는다 */
+function enemyPressure(tier: Rank): StatModifier {
+  const p = BALANCE.enemyPressure[tier];
+  return { pct: { maxHp: p.hp - 1, atk: p.dmg - 1, mag: p.dmg - 1 } };
+}
+
 /** 몬스터 정의 → 전투 개체. levelBonus로 층수에 따른 강화를 준다. */
 export function spawnMonster(
   def: MonsterDef,
-  options: { instanceId: string; levelBonus?: number; suffix?: string } ,
+  /** tier: 이 적이 나오는 게이트의 등급. 없으면 몬스터 자기 등급으로 본다. */
+  options: { instanceId: string; levelBonus?: number; suffix?: string; tier?: Rank },
 ): Combatant {
   const level = def.level + (options.levelBonus ?? 0);
   // 층 보정은 1차 스탯에 비례해서 올린다 (레벨 1당 약 4%)
@@ -85,9 +93,10 @@ export function spawnMonster(
     rank: def.rank,
     level,
     baseStats,
-    staticModifiers: def.boss
-      ? [{ flat: { tenacity: 0.25 }, pct: { maxHp: 0.25 } }]
-      : [],
+    staticModifiers: [
+      ...(def.boss ? [{ flat: { tenacity: 0.25 }, pct: { maxHp: 0.25 } }] : []),
+      enemyPressure(options.tier ?? def.rank),
+    ],
     hp: 0,
     mp: 0,
     effects: [],

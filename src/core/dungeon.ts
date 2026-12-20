@@ -481,6 +481,7 @@ function spawnEncounter(
     spawnMonster(registry.monsters.require(id), {
       instanceId: `e${run.floor}_${index}`,
       levelBonus,
+      tier: gate.rank,
       suffix: monsterIds.filter((m) => m === id).length > 1 ? String.fromCharCode(65 + index) : undefined,
     }),
   );
