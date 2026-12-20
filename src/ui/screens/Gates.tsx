@@ -27,6 +27,7 @@ import { RANKS } from '../../core/types.ts';
 import type { Rank } from '../../core/types.ts';
 import { Art } from '../components/Art.tsx';
 import { Chip, RankBadge } from '../components/Bars.tsx';
+import { StoryNotice } from '../components/Story.tsx';
 import { store } from '../store.ts';
 import { Battle } from './Battle.tsx';
 
@@ -58,6 +59,7 @@ export function Gates({ game }: { game: GameState }): React.ReactElement {
         )}
       </header>
 
+      <StoryNotice game={game} />
       <AssociationPanel game={game} />
 
       {ranks.map((rank) => (

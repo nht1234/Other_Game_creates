@@ -13,6 +13,7 @@ import type { GateDef } from './dungeon.ts';
 import type { HunterClassDef } from './hunter.ts';
 import type { QuestDef } from './quests.ts';
 import type { ShopGood } from './shop.ts';
+import type { StoryChapter } from './story.ts';
 
 export class Table<T extends { id: string }> {
   private map = new Map<string, T>();
@@ -66,6 +67,7 @@ export const registry = {
   classes: new Table<HunterClassDef>('클래스'),
   quests: new Table<QuestDef>('협회 의뢰'),
   shopGoods: new Table<ShopGood>('매점 매물'),
+  stories: new Table<StoryChapter>('서사'),
 };
 
 export function clearRegistry(): void {
@@ -108,6 +110,15 @@ export function validateContent(): string[] {
       if (!registry.items.has(drop.itemId)) {
         note(`몬스터 '${monster.id}' 의 드롭 아이템 '${drop.itemId}' 가 없습니다`);
       }
+    }
+  }
+
+  for (const chapter of registry.stories.all()) {
+    if (!registry.classes.has(chapter.classId)) {
+      note(`서사 '${chapter.id}' 가 없는 클래스 '${chapter.classId}' 를 참조합니다`);
+    }
+    if (chapter.trigger.kind === 'clear' && !registry.gates.has(chapter.trigger.gateId)) {
+      note(`서사 '${chapter.id}' 가 없는 게이트 '${chapter.trigger.gateId}' 를 참조합니다`);
     }
   }
 

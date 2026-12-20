@@ -20,7 +20,7 @@ import type { GateRun, PathSense, RunRewards } from './dungeon.ts';
 import { isCombatNode, mergeRewards, rollPaths, searchFloor, takePath } from './dungeon.ts';
 import type { EquipSlot, Inventory, ItemDef } from './items.ts';
 import { SLOT_LABEL, addItem, countOf, createInventory, fitsSlot, removeItem, resolveAppraisal } from './items.ts';
-import { baseStatsOf, canEquip, createHunter, currentDerived, grantExp, hasSkill } from './hunter.ts';
+import { baseStatsOf, canEquip, canRankUp, createHunter, currentDerived, grantExp, hasSkill, rankUp } from './hunter.ts';
 import { advanceQuest, createQuestState, describeGoal, progressOf, rollVisit } from './quests.ts';
 import type { QuestState } from './quests.ts';
 import { RANDOM_SLOTS, createShopState, fixedShopOpenFor, rollRandomShop } from './shop.ts';
@@ -32,6 +32,8 @@ import { RANK_ORDER } from './types.ts';
 import { createRng, int } from './rng.ts';
 import { BALANCE } from './formulas.ts';
 import { w } from './korean.ts';
+import { chapterUnlocked, storyFlag, unreadChapters } from './story.ts';
+import type { StoryChapter } from './story.ts';
 
 export const SAVE_VERSION = 6;
 
@@ -125,6 +127,7 @@ export function createGame(params: NewGameParams): GameState {
   give(state, 'potion_small', 3);
   give(state, 'mana_small', 2);
   note(state, `${state.hunter.name} — 각성 판정 완료. E급 헌터로 등록되었습니다.`);
+  announceStory(state, new Set());
   return state;
 }
 
@@ -428,6 +431,7 @@ function afterCombatStep(state: GameState): void {
   }
 
   if (run.phase === 'cleared') {
+    const storyBefore = unreadIds(state);
     const first = !state.clearedGates[run.gateId];
     const clear = rollClearRewards(gate, state.rng);
     clear.exp = Math.round(clear.exp * (run.expMult ?? 1));
@@ -437,6 +441,7 @@ function afterCombatStep(state: GameState): void {
     advanceQuest(state.quests.active, { kind: 'clear', gateId: run.gateId });
     payout(state, run.pending, `${gate.name} 공략 완료`);
     if (first) note(state, `${gate.name} 최초 공략 보상을 받았다`);
+    announceStory(state, storyBefore);
     state.run = null;
     rollSurgeGates(state);
   } else if (run.phase === 'failed') {
@@ -741,6 +746,50 @@ export function enhanceSlot(state: GameState, slot: EquipSlot): boolean {
 }
 
 /** 세이브에 넣기 전 파생 상태를 정리한다. */
+// ---------------------------------------------------------------------------
+// 등급 재평가와 직업별 서사
+// ---------------------------------------------------------------------------
+
+/**
+ * 협회 재평가. 조건을 채웠으면 등급을 올리고, 그 등급의 서사가 열린다.
+ * 화면은 hunter.rankUp 을 직접 부르지 말고 이걸 부른다.
+ */
+export function reevaluate(state: GameState): Rank | null {
+  if (!canRankUp(state.hunter).ok) return null;
+  const before = unreadIds(state);
+  const rank = rankUp(state.hunter);
+  if (!rank) return null;
+  clampResources(state);
+  note(state, `협회 재평가 통과 — ${rank}급 헌터로 등록되었다 (스탯 포인트 +10, 스킬 포인트 +2)`);
+  announceStory(state, before);
+  return rank;
+}
+
+/** 열렸지만 아직 읽지 않은 장 */
+export function pendingStory(state: GameState): StoryChapter[] {
+  return unreadChapters(state);
+}
+
+/** 장을 읽었다. 열리지 않은 장은 읽을 수 없다. */
+export function readChapter(state: GameState, chapterId: string): boolean {
+  const chapter = registry.stories.get(chapterId);
+  if (!chapter || !chapterUnlocked(chapter, state)) return false;
+  state.flags[storyFlag(chapter.id)] = true;
+  state.updatedAt = Date.now();
+  return true;
+}
+
+function unreadIds(state: GameState): Set<string> {
+  return new Set(unreadChapters(state).map((c) => c.id));
+}
+
+/** 이번에 새로 열린 장을 알린다 */
+function announceStory(state: GameState, before: Set<string>): void {
+  for (const chapter of unreadChapters(state)) {
+    if (!before.has(chapter.id)) note(state, `새로운 기록 — 『${chapter.title}』`);
+  }
+}
+
 export function touch(state: GameState): GameState {
   state.updatedAt = Date.now();
   return state;

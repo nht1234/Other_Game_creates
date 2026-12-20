@@ -1,19 +1,19 @@
 /** 헌터 정보 — 스탯 투자, 각성 등급 상승 */
 
 import { RANK_TINT } from '../../core/art.ts';
-import { clampResources } from '../../core/game.ts';
+import { clampResources, reevaluate } from '../../core/game.ts';
 import type { GameState } from '../../core/game.ts';
 import {
   allocateStat,
   canRankUp,
   currentDerived,
-  rankUp,
   RANK_UP_LEVEL,
 } from '../../core/hunter.ts';
 import { registry } from '../../core/registry.ts';
 import { STAT_DESC, STAT_KEYS, STAT_LABEL, nextRank } from '../../core/types.ts';
 import { Art } from '../components/Art.tsx';
 import { Bar, Chip, RankBadge } from '../components/Bars.tsx';
+import { Chronicle } from '../components/Story.tsx';
 import { store } from '../store.ts';
 
 export function Status({ game }: { game: GameState }): React.ReactElement {
@@ -62,11 +62,7 @@ export function Status({ game }: { game: GameState }): React.ReactElement {
           className={`btn ${rankCheck.ok ? 'btn--primary' : ''}`}
           disabled={!rankCheck.ok}
           onClick={() => {
-            store.mutate((s) => {
-              const result = rankUp(s.hunter);
-              if (result) clampResources(s);
-              return result;
-            });
+            store.mutate((s) => reevaluate(s));
           }}
         >
           {rankCheck.ok ? `${target}급으로 재평가 받기` : (rankCheck.reason ?? '불가')}
@@ -140,6 +136,8 @@ export function Status({ game }: { game: GameState }): React.ReactElement {
           <Derived label="상태이상 저항" value={`${Math.round(derived.tenacity * 100)}%`} />
         </div>
       </div>
+
+      <Chronicle game={game} />
 
       <div className="panel panel--muted">
         <h4>활동 기록</h4>

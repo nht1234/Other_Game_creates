@@ -31,6 +31,7 @@ core/             엔진 — 순수 TypeScript, DOM 없음
    ├─ hunter      플레이어 + 성장
    ├─ quests      협회 의뢰 (방문 추첨, 진행도 — 지급은 game.ts)
    ├─ shop        협회 매점 (구역 열림 판정, 랜덤 매물 추첨)
+   ├─ story       직업별 서사 (장 해금 판정, 읽음 = flags, 이름 자리표시자)
    ├─ dungeon     게이트 / 갈림길 / 층 / 보상
    ├─ game        게임 상태 + 상위 API ← UI는 여기만 호출한다
    ├─ save        직렬화 / 마이그레이션
@@ -45,7 +46,7 @@ ui/               React
    ├─ battle/     전투 연출 — 엔진 로그를 시간순으로 되먹인다
    │   ├─ view        BattleView 상태 + applyEvent + durationOf (순수 TS)
    │   └─ usePlayback 타이머로 재생하는 React 훅
-   ├─ components  Art, Bar, Chip, EffectIcons
+   ├─ components  Art, Bar, Chip, EffectIcons, Story(새 기록 카드 · 연대기 · 읽기 화면)
    └─ screens     Awakening, Gates, Battle, Status, Skills, Inventory
 ```
 
@@ -196,3 +197,15 @@ npm run typecheck # 타입만
 - `balance.test.ts` — 권장 레벨 클리어율 회귀 (`src/sim/policy.ts` 기준)
 - `korean.test.ts` — 조사 처리
 - `art.test.ts` — 아트 키 등록 / 에셋 경로 존재
+
+## 직업별 서사 추가하기
+
+본문은 `src/content/stories.ts` 에만 있다. 엔진(`core/story.ts`)은 장의 `trigger` 만 본다.
+
+- `{ kind: 'start' }` 각성 직후, `{ kind: 'rank', rank }` 재평가, `{ kind: 'clear', gateId }` 최초 공략
+- 읽음 여부는 `GameState.flags['story:<장 ID>']`. 세이브 구조를 바꾸지 않으므로 SAVE_VERSION 을 올릴 필요가 없다.
+- 열렸는지는 저장하지 않고 매번 계산한다. 그래서 장을 새로 넣으면 이미 그 조건을 지난 세이브에도 바로 열린다.
+- 이름은 `{name}`, 조사가 붙으면 `{name:은/는}` (이름까지 포함한다 — 앞에 `{name}` 을 또 쓰지 않는다).
+- 등급 재평가는 화면에서 `hunter.rankUp` 이 아니라 `game.reevaluate` 를 부른다. 새 장 알림이 거기서 나간다.
+- `src/test/story.test.ts` 가 계열마다 여덟 장, 해금 순서, 자리표시자를 검사한다.
+
