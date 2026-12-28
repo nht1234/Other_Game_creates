@@ -33,6 +33,7 @@ const BLANK: BattleView = {
   round: 1,
   cutin: null,
   bossId: null,
+  lastHit: null,
 };
 
 export interface Playback {

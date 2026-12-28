@@ -71,6 +71,13 @@ export interface ArtEntry {
   prompt?: string;
   /** 생성 출처 (모델명 등) */
   credit?: string;
+  /**
+   * 그림이 어디까지 담겼는지. 'bust' 면 상반신 — 전투 장면이 발밑 대신 소환진 위에 띄운다.
+   * 없으면 전신으로 본다.
+   */
+  framing?: 'full' | 'bust';
+  /** 그림 속 인물이 보는 방향. 전투 장면이 아군은 오른쪽, 적은 왼쪽을 보도록 뒤집는다. */
+  facing?: 'left' | 'right' | 'front';
 }
 
 export interface AssetManifest {
@@ -122,6 +129,12 @@ export class AssetRegistry {
   entry(key: string | undefined): ArtEntry | null {
     if (!key) return null;
     return this.manifest.entries[key] ?? null;
+  }
+
+  /** 그림의 틀(전신/상반신)과 방향 — 매니페스트에 없으면 전신·정면 */
+  meta(key: string | undefined): { framing: 'full' | 'bust'; facing: 'left' | 'right' | 'front' } {
+    const entry = this.entry(key);
+    return { framing: entry?.framing ?? 'full', facing: entry?.facing ?? 'front' };
   }
 
   /**

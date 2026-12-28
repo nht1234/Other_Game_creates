@@ -3,21 +3,14 @@
 import { useState } from 'react';
 import { GATES } from '../../content/index.ts';
 import { RANK_TINT } from '../../core/art.ts';
-import { NODE_LABEL, canEnterGate, knownMonsters, threatLabel } from '../../core/dungeon.ts';
-import type { PathChoice, RunRewards } from '../../core/dungeon.ts';
+import { canEnterGate, knownMonsters, threatLabel } from '../../core/dungeon.ts';
 import {
   SURGE_MULT,
-  abandonRun,
   acceptQuest,
-  acknowledgeEvent,
-  choosePath,
   claimQuest,
   declineQuest,
   enterGate,
   have,
-  restAtCamp,
-  searchCurrentFloor,
-  senseOf,
 } from '../../core/game.ts';
 import type { GameState } from '../../core/game.ts';
 import { describeGoal, progressOf } from '../../core/quests.ts';
@@ -30,12 +23,13 @@ import { Chip, RankBadge } from '../components/Bars.tsx';
 import { StoryNotice } from '../components/Story.tsx';
 import { store } from '../store.ts';
 import { Battle } from './Battle.tsx';
+import { Explore } from './Explore.tsx';
 
 export function Gates({ game }: { game: GameState }): React.ReactElement {
   const run = game.run;
 
   if (run?.phase === 'combat') return <Battle game={game} />;
-  if (run) return <RunProgress game={game} />;
+  if (run) return <Explore game={game} />;
 
   const open = GATES.filter((g) => canEnterGate(g, game.hunter.level, game.clearedGates).ok);
   const ranks = RANKS.filter((r) => GATES.some((g) => g.rank === r));
@@ -250,241 +244,3 @@ function threatTone(diff: number): 'good' | 'warn' | 'bad' | 'neutral' {
   return 'good';
 }
 
-function RunProgress({ game }: { game: GameState }): React.ReactElement {
-  const run = game.run!;
-  const gate = registry.gates.require(run.gateId);
-  const sense = senseOf(game);
-  const canSearch = run.phase === 'floorCleared' && !run.searched;
-  const showChoices =
-    (run.phase === 'briefing' || run.phase === 'floorCleared') && !run.event && run.choices.length > 0;
-
-  return (
-    <div className="run-progress">
-      <header className="section-head">
-        <div className="gate-card__title">
-          <RankBadge rank={gate.rank} />
-          <h2>{gate.name}</h2>
-          {(run.expMult ?? 1) !== 1 && <Chip tone="warn">⚡ 경험치 ×{run.expMult}</Chip>}
-        </div>
-        <p className="muted">
-          {run.floor}층 / {run.maxFloor}층 진행 중
-        </p>
-      </header>
-
-      <div className="floor-track" role="list">
-        {Array.from({ length: run.maxFloor }, (_, i) => (
-          <span
-            key={i}
-            role="listitem"
-            className={[
-              'floor-track__cell',
-              i < run.floor ? 'floor-track__cell--done' : '',
-              i === run.floor - 1 ? 'floor-track__cell--current' : '',
-              i === run.maxFloor - 1 ? 'floor-track__cell--boss' : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-            title={`${i + 1}층${i === run.maxFloor - 1 ? ' (보스)' : ''}`}
-          />
-        ))}
-      </div>
-
-      {run.phase === 'briefing' && (
-        <div className="panel panel--muted">
-          <h3>진입 직후</h3>
-          <p className="muted">{gate.description}</p>
-        </div>
-      )}
-
-      {run.event && <EventPanel event={run.event} phase={run.phase} />}
-
-      {run.phase === 'rest' && (
-        <div className="panel">
-          <h3>안전 구역</h3>
-          <p className="muted">
-            마력 농도가 옅은 구역입니다. 여기서 숨을 돌리면 체력과 마나를 일부 회복합니다.
-          </p>
-          <div className="panel__actions">
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() => store.mutate(restAtCamp)}
-            >
-              휴식하기
-            </button>
-          </div>
-        </div>
-      )}
-
-      {canSearch && (
-        <div className="panel panel--muted">
-          <div className="search-row">
-            <div>
-              <strong>주변을 수색한다</strong>
-              <p className="muted">
-                {sense.track
-                  ? '흔적 추적 — 지도에 없는 길을 찾아낼 수 있습니다.'
-                  : '쓸 만한 것이 떨어져 있을지도 모릅니다.'}
-              </p>
-            </div>
-            <button
-              type="button"
-              className="btn btn--small"
-              onClick={() => store.mutate(searchCurrentFloor)}
-            >
-              🔍 수색
-            </button>
-          </div>
-        </div>
-      )}
-
-      {showChoices && (
-        <div className="paths">
-          <div className="paths__head">
-            <h3>{run.floor + 1 >= run.maxFloor ? '마지막 길' : '어느 길로 갈까'}</h3>
-            {!sense.detect && !sense.track && (
-              <p className="muted">
-                감각이 닿지 않습니다. 탐지 계열 스킬을 배우면 길 너머가 보입니다.
-              </p>
-            )}
-          </div>
-          {run.choices.map((choice, i) => (
-            <PathCard
-              key={`${run.floor}-${i}-${choice.label}`}
-              choice={choice}
-              onPick={() => store.mutate((s) => choosePath(s, i, { deferSettle: true }))}
-            />
-          ))}
-        </div>
-      )}
-
-      <div className="panel panel--muted">
-        <h4>누적 보상</h4>
-        <div className="gate-card__meta">
-          <Chip>경험치 {run.pending.exp}</Chip>
-          <Chip>골드 {run.pending.gold}</Chip>
-          {Object.entries(run.pending.items).map(([id, count]) => (
-            <Chip key={id}>
-              {registry.items.get(id)?.name ?? id} ×{count}
-            </Chip>
-          ))}
-        </div>
-        <div className="panel__actions">
-          <button type="button" className="btn btn--danger btn--small" onClick={() => store.mutate(abandonRun)}>
-            철수 (보상 60%)
-          </button>
-        </div>
-      </div>
-
-      <div className="journal">
-        <h4>공략 기록</h4>
-        {run.journal
-          .slice(-12)
-          .reverse()
-          .map((line, i) => (
-            <p key={`${run.journal.length - i}`} className="muted">
-              {line}
-            </p>
-          ))}
-      </div>
-    </div>
-  );
-}
-
-const DANGER_LABEL = { safe: '조용함', risky: '위험', deadly: '치명적' } as const;
-
-function PathCard({
-  choice,
-  onPick,
-}: {
-  choice: PathChoice;
-  onPick: () => void;
-}): React.ReactElement {
-  const known = choice.reveal === 'exact';
-  const felt = choice.reveal !== 'unknown';
-  return (
-    <button
-      type="button"
-      className={[
-        'path-card',
-        `path-card--${felt ? choice.danger : 'unknown'}`,
-        choice.hidden ? 'path-card--hidden' : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      onClick={onPick}
-    >
-      <span className="path-card__glyph" aria-hidden="true">
-        {known ? NODE_GLYPH[choice.kind] : felt ? '❔' : '🚪'}
-      </span>
-      <span className="path-card__body">
-        <strong>{choice.label}</strong>
-        <em>{choice.hint}</em>
-        <span className="path-card__tags">
-          {known && <Chip>{NODE_LABEL[choice.kind]}</Chip>}
-          {felt && (
-            <Chip tone={choice.danger === 'safe' ? 'good' : choice.danger === 'risky' ? 'warn' : 'bad'}>
-              {DANGER_LABEL[choice.danger]}
-            </Chip>
-          )}
-          {!felt && <Chip>알 수 없음</Chip>}
-          {choice.hidden && <Chip tone="warn">히든</Chip>}
-        </span>
-      </span>
-    </button>
-  );
-}
-
-const NODE_GLYPH: Record<string, string> = {
-  combat: '⚔',
-  elite: '💀',
-  treasure: '🧰',
-  empty: '·',
-  rest: '🔥',
-  boss: '👑',
-  hidden: '🕳',
-};
-
-function EventPanel({
-  event,
-  phase,
-}: {
-  event: NonNullable<GameState['run']>['event'];
-  phase: string;
-}): React.ReactElement | null {
-  if (!event) return null;
-  return (
-    <div className="panel panel--notice">
-      <h3>
-        {NODE_GLYPH[event.kind] ?? '•'} {event.title}
-      </h3>
-      <p className="muted">{event.text}</p>
-      {event.gained && <Haul gained={event.gained} />}
-      <div className="panel__actions">
-        <button
-          type="button"
-          className="btn btn--primary"
-          onClick={() => store.mutate(acknowledgeEvent)}
-        >
-          {phase === 'event' ? '계속' : '확인'}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function Haul({ gained }: { gained: RunRewards }): React.ReactElement {
-  const items = Object.entries(gained.items);
-  return (
-    <div className="gate-card__meta">
-      {gained.gold > 0 && <Chip tone="good">골드 +{gained.gold}</Chip>}
-      {gained.exp > 0 && <Chip tone="good">경험치 +{gained.exp}</Chip>}
-      {items.map(([id, count]) => (
-        <Chip key={id} tone="good">
-          {registry.items.get(id)?.name ?? id} ×{count}
-        </Chip>
-      ))}
-      {gained.gold === 0 && gained.exp === 0 && items.length === 0 && <Chip>소득 없음</Chip>}
-    </div>
-  );
-}

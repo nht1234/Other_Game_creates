@@ -80,6 +80,17 @@ export interface CutIn {
   element: Element;
 }
 
+/** 방금 꽂힌 타격 — 누가 누구를, 근접인지 원거리인지. 화면이 궤적·투사체를 그린다. */
+export interface Hit {
+  key: number;
+  from: string;
+  to: string;
+  element: Element;
+  crit: boolean;
+  /** 시전 자세에서 나간 타격 — 투사체로 그린다 */
+  ranged: boolean;
+}
+
 export interface BattleView {
   units: Record<string, VisualUnit>;
   /** 지금 행동 중인 개체 */
@@ -100,6 +111,8 @@ export interface BattleView {
   cutin: CutIn | null;
   /** 이 전투의 보스 (등장 연출용). 없으면 null */
   bossId: string | null;
+  /** 방금 꽂힌 타격 */
+  lastHit: Hit | null;
 }
 
 export function snapshot(state: CombatState): Record<string, VisualUnit> {
@@ -131,6 +144,7 @@ export function emptyView(state: CombatState): BattleView {
     round: state.round,
     cutin: null,
     bossId: bossOf(state),
+    lastHit: null,
   };
 }
 
@@ -196,6 +210,7 @@ export function startView(state: CombatState): BattleView {
     round: 1,
     cutin: null,
     bossId: bossOf(state),
+    lastHit: null,
   };
 }
 
@@ -270,6 +285,7 @@ export function applyEvent(
   const units = { ...view.units };
   const tier = cutInTier(event, lookup, view.bossId);
   let cutin: CutIn | null = null;
+  let lastHit = view.lastHit;
   const popups = [...view.popups];
   let banner = view.banner;
   let actorId = view.actorId;
@@ -337,6 +353,15 @@ export function applyEvent(
     }
 
     case 'damage': {
+      const source = units[event.actorId];
+      lastHit = {
+        key: ++popupSeq,
+        from: event.actorId,
+        to: event.targetId,
+        element: event.element,
+        crit: event.crit,
+        ranged: source?.motion === 'cast',
+      };
       const unit = units[event.targetId];
       if (unit) {
         units[event.targetId] = {
@@ -473,7 +498,7 @@ export function applyEvent(
   }
 
   // 섬광은 새로 난 것만 남긴다. 그대로 끌고 가면 계속 번쩍인다.
-  return { ...view, units, popups, banner, actorId, round, shake, flash, hitstop, cutin };
+  return { ...view, units, popups, banner, actorId, round, shake, flash, hitstop, cutin, lastHit };
 }
 
 /** 재생이 끝난 뒤 엔진의 최종 상태로 맞춘다. 누적 오차를 여기서 정리한다. */
@@ -488,6 +513,7 @@ export function syncToEngine(view: BattleView, state: CombatState): BattleView {
     played: state.log.length,
     round: state.round,
     cutin: null,
+    lastHit: null,
   };
 }
 

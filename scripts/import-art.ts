@@ -8,6 +8,14 @@
  *                                              # 한 장만. 이름을 안 바꿔도 된다
  *   npx tsx scripts/import-art.ts --keys       # 쓸 수 있는 아트 키 전부
  *
+ * 포즈(상태)별 그림
+ *   파일 이름 끝에 `@포즈` 를 붙이면 그 상태의 그림으로 들어간다.
+ *     class/mage/battler@attack.png   → 공격할 때
+ *     monster__goblin__battler@hit.png → 맞을 때
+ *   포즈: idle(=기본) · attack · cast · hit · down
+ *   전투 입상(battler)의 기본 그림을 새로 넣으면 '상반신' 표시가 지워지고(전신으로 본다),
+ *   보는 방향이 정해진다 — 헌터는 오른쪽, 몬스터는 왼쪽 (프롬프트가 그렇게 요청한다).
+ *
  * 쓰는 법
  *   1. `npx tsx scripts/art-report.ts --pack` 으로 docs/ART-PROMPTS.md 를 뽑는다.
  *      키마다 프롬프트와 **저장할 파일 이름**이 적혀 있다.
@@ -79,8 +87,18 @@ function walk(dir: string, out: string[] = []): string[] {
  * `monster/goblin/battler.png` 도, `monster__goblin__battler.png` 도,
  * `monster-goblin-battler.png` 도 같은 키로 본다.
  */
-export function keyOf(rel: string, keys: Set<string>): string | undefined {
+const POSES = ['idle', 'attack', 'cast', 'hit', 'down'] as const;
+type Pose = (typeof POSES)[number];
+
+/** `…battler@attack.png` → 'attack'. 없으면 undefined */
+export function poseOf(rel: string): Pose | undefined {
   const noExt = rel.slice(0, rel.length - extname(rel).length);
+  const m = /@(idle|attack|cast|hit|down)$/.exec(noExt);
+  return m ? (m[1] as Pose) : undefined;
+}
+
+export function keyOf(rel: string, keys: Set<string>): string | undefined {
+  const noExt = rel.slice(0, rel.length - extname(rel).length).replace(/@(idle|attack|cast|hit|down)$/, '');
   const candidates = [
     noExt,
     noExt.replaceAll('__', '/'),
@@ -173,19 +191,32 @@ function main(): void {
       continue;
     }
 
-    const src = `${key}${ext}`;
+    const pose = poseOf(rel);
+    const state = pose && pose !== 'idle' ? pose : undefined;
+    const src = state ? `${key}.${state}${ext}` : `${key}${ext}`;
     const dest = join(ASSETS, src);
     if (!dry) {
       mkdirSync(dirname(dest), { recursive: true });
       copyFileSync(source.path, dest);
       const prev = manifest.entries[key];
-      manifest.entries[key] = {
-        ...prev,
-        default: { kind, src },
-        credit: CREDIT,
-      };
+      if (state) {
+        // 포즈 그림만 넣고 기본 그림은 그대로 둔다 (기본이 없으면 이 그림을 기본으로도 쓴다)
+        manifest.entries[key] = {
+          ...prev,
+          default: prev?.default ?? { kind, src },
+          states: { ...(prev?.states ?? {}), [state]: { kind, src } },
+          credit: CREDIT,
+        };
+      } else {
+        const next = { ...prev, default: { kind, src }, credit: CREDIT };
+        if (key.endsWith('/battler')) {
+          delete next.framing;
+          next.facing = key.startsWith('class/') ? 'right' : 'left';
+        }
+        manifest.entries[key] = next;
+      }
     }
-    console.log(`  ${rel}  →  ${key}  (${kind})`);
+    console.log(`  ${rel}  →  ${key}${state ? ` [${state}]` : ''}  (${kind})`);
     installed += 1;
   }
 

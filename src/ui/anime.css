@@ -1314,3 +1314,986 @@ h3 {
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
   transform: rotate(35deg);
 }
+
+/* --- 6. 2D 전투 장면 — 횡스크롤 ------------------------------------------- */
+/*
+ * 게이트 그림 위에 아군은 왼쪽, 적은 오른쪽.
+ * 크기는 무대 높이 기준(cqh)이라 화면이 달라도 비율이 유지된다.
+ */
+
+.scene2d {
+  padding: 0;
+  aspect-ratio: 16 / 11;
+  min-height: 320px;
+  max-height: 72vh;
+  container-type: size;
+  border-color: #2c3754;
+  background: #05060a;
+}
+.scene2d .scene2d__world {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.scene2d__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: cover;
+  filter: brightness(0.78) saturate(1.08);
+}
+img.scene2d__bg {
+  filter: brightness(0.78) saturate(1.08);
+}
+.scene2d__bg.art--placeholder {
+  border: 0;
+  background: radial-gradient(90% 60% at 50% 30%, #1d2742 0%, #07090f 75%);
+}
+/* 바닥 — 발이 딛는 곳을 어둡게 눌러 준다 */
+.scene2d__floor {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #000c 0%, #0006 22%, transparent 48%),
+    linear-gradient(180deg, #0008 0%, transparent 18%);
+  pointer-events: none;
+}
+
+/* 개체 */
+.unit {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  transform: translateX(-50%) scale(calc(0.8 + var(--depth, 1) * 0.2));
+  transform-origin: 50% 100%;
+  transition:
+    left 0.36s cubic-bezier(0.3, 0.7, 0.3, 1),
+    bottom 0.36s cubic-bezier(0.3, 0.7, 0.3, 1),
+    opacity 0.4s,
+    filter 0.4s;
+}
+.unit--dash {
+  transition-duration: 0.14s, 0.14s, 0.4s, 0.4s;
+  transition-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
+}
+.unit--selectable {
+  cursor: pointer;
+}
+.unit--selectable:hover .unit__sprite {
+  filter: brightness(1.18);
+}
+.unit__sprite {
+  position: relative;
+  display: block;
+  height: 36cqh;
+  transform-origin: 50% 100%;
+}
+.unit--party .unit__sprite {
+  height: 46cqh;
+}
+.unit--boss .unit__sprite {
+  height: 54cqh;
+}
+.unit .unit__art {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 3 / 4;
+  max-width: none;
+  object-fit: contain;
+  object-position: 50% 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  transform: scaleX(var(--flip, 1));
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 6px 10px #000a);
+}
+.unit .unit__art.art--placeholder {
+  background: transparent;
+  border: 0;
+}
+.unit .unit__art.art--placeholder::after {
+  display: none;
+}
+.unit .unit__art .art__glyph {
+  font-size: 18cqh;
+}
+.unit__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 70%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #000d, transparent);
+  pointer-events: none;
+}
+.unit--acting .unit__shadow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 70%, #fff) 0%, #000a 55%, transparent);
+}
+
+/* 대기 — 적은 둥실, 아군은 숨 */
+.unit--idle .unit__sprite {
+  animation: unit-bob 2.8s ease-in-out infinite;
+}
+.unit--party.unit--idle .unit__sprite,
+.unit--party.unit--heal .unit__sprite {
+  animation: unit-breathe 2.6s ease-in-out infinite;
+}
+.unit:nth-child(2n) .unit__sprite { animation-delay: -0.9s; }
+.unit:nth-child(3n) .unit__sprite { animation-delay: -1.6s; animation-duration: 3.4s; }
+@keyframes unit-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.2%); }
+}
+@keyframes unit-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.028); }
+}
+
+/* 공격 — 앞으로 기울고, 잔상이 남는다 */
+.unit--act .unit__sprite {
+  transform: rotate(calc(var(--lean, 7deg)));
+}
+.unit--party.unit--act .unit__sprite { --lean: 7deg; }
+.unit--enemy.unit--act .unit__sprite { --lean: -7deg; }
+.unit--dash.unit--party .unit__art {
+  filter: drop-shadow(-22px 0 0 #ffffff30) drop-shadow(-44px 0 0 #ffffff18) drop-shadow(0 6px 10px #000a);
+}
+.unit--dash.unit--enemy .unit__art {
+  filter: drop-shadow(22px 0 0 #ffffff30) drop-shadow(44px 0 0 #ffffff18) drop-shadow(0 6px 10px #000a);
+}
+
+/* 시전 — 발밑에 마법진이 돈다 */
+.unit--cast .unit__shadow {
+  width: 120%;
+  height: 22%;
+  bottom: -8%;
+  background:
+    radial-gradient(closest-side, transparent 58%, color-mix(in srgb, var(--accent) 90%, #fff) 60%, transparent 64%),
+    repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 60%, transparent) 0deg 8deg, transparent 8deg 30deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 64%, transparent 66%);
+  mask-image: radial-gradient(closest-side, #000 64%, transparent 66%);
+  animation: unit-circle 1.6s linear infinite;
+}
+@keyframes unit-circle {
+  to { rotate: 360deg; }
+}
+.unit--cast .unit__sprite {
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 80%, transparent));
+  transform: translateY(-2%);
+}
+
+/* 피격 — 뒤로 밀린다 */
+.unit--hit .unit__sprite {
+  animation: unit-knock 0.32s ease-out;
+}
+.unit--crit .unit__sprite {
+  animation: unit-knock 0.48s ease-out;
+  --knock: 2.2;
+}
+.unit--enemy { --away: 1; }
+.unit--party { --away: -1; }
+@keyframes unit-knock {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(calc(var(--away) * 9% * var(--knock, 1))) rotate(calc(var(--away) * 6deg)); }
+  100% { transform: translateX(0); }
+}
+.unit--miss .unit__sprite {
+  animation: unit-dodge 0.34s ease-out;
+}
+@keyframes unit-dodge {
+  40% { transform: translate(calc(var(--away) * 14%), -6%); opacity: 0.6; }
+}
+.unit--heal .unit__sprite {
+  filter: drop-shadow(0 0 14px #4ade80);
+}
+.unit--down {
+  opacity: 0.25;
+  filter: grayscale(0.9);
+}
+.unit--down .unit__sprite {
+  animation: none;
+  transform: translateY(6%) rotate(calc(var(--away) * 12deg));
+  transition: transform 0.5s ease-in;
+}
+
+/* 상반신 그림 — 발이 없으니 소환진 위에 띄운다 */
+.unit--bust .unit__sprite {
+  translate: 0 -6%;
+}
+.unit--bust img.unit__art {
+  -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 68%, transparent 98%);
+}
+.unit__circle {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  width: 92%;
+  height: 16%;
+  translate: -50% 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 80%, #fff);
+  box-shadow: 0 0 18px var(--accent), inset 0 0 14px var(--accent);
+  background: radial-gradient(closest-side, #5aa2ff30, transparent);
+  animation: anime-ring 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 머리 위 이름표 · 체력 */
+.unit__tag {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% -4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.unit__name {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+}
+.unit__name em {
+  font-style: normal;
+  color: #fca5a5;
+}
+.unit__hp {
+  display: block;
+  width: 64px;
+  height: 5px;
+  background: #000a;
+  border: 1px solid #ffffff30;
+  transform: skewX(-20deg);
+  overflow: hidden;
+}
+.unit__hp i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626, #f87171);
+  transition: width 0.35s ease-out;
+}
+.unit__arrow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 30px);
+  translate: -50% 0;
+  font-size: 16px;
+  color: #f87171;
+  text-shadow: 0 0 8px #f87171, 0 1px 0 #000;
+  animation: unit-arrow 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes unit-arrow {
+  50% { transform: translateY(-6px); }
+}
+.unit--selected .unit__shadow {
+  background: radial-gradient(closest-side, #f8717199 0%, #000a 60%, transparent);
+}
+.unit__effects {
+  position: absolute;
+  right: -8px;
+  top: 6%;
+  transform: scale(0.85);
+  transform-origin: right top;
+  pointer-events: none;
+}
+.unit__popups {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.unit .popup {
+  top: 22%;
+}
+.unit .burst {
+  inset: 10% 0 20%;
+}
+
+/* 베기 궤적 */
+.slash {
+  position: absolute;
+  width: 30cqh;
+  height: 30cqh;
+  translate: -50% 0;
+  z-index: 150;
+  pointer-events: none;
+}
+.slash svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.slash path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  filter: drop-shadow(0 0 6px var(--fx-tint)) drop-shadow(0 0 14px var(--fx-tint));
+  animation: slash-draw 0.34s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+.slash--crit path {
+  stroke-width: 10;
+}
+.slash__second {
+  animation-delay: 0.08s !important;
+}
+@keyframes slash-draw {
+  0% { stroke-dashoffset: 180; opacity: 1; }
+  55% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; stroke-width: 1; }
+}
+
+/* 마법 투사체 */
+.bolt {
+  position: absolute;
+  left: var(--x0);
+  bottom: var(--y0);
+  width: 26px;
+  height: 26px;
+  translate: -50% 50%;
+  z-index: 150;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 28%, var(--fx-tint) 46%, transparent 70%);
+  box-shadow: 0 0 22px var(--fx-tint), 0 0 44px var(--fx-tint);
+  pointer-events: none;
+  animation: bolt-fly 0.3s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+}
+.bolt--crit {
+  width: 38px;
+  height: 38px;
+}
+@keyframes bolt-fly {
+  0% { left: var(--x0); bottom: var(--y0); opacity: 1; transform: scale(0.6); }
+  85% { opacity: 1; }
+  100% { left: var(--x1); bottom: var(--y1); opacity: 0; transform: scale(2.2); }
+}
+
+/* 무대 위 머리말 · 행동 순서 · 헌터 정보 */
+.scene2d__hud-top {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  z-index: 300;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.scene2d__where {
+  padding: 2px 12px 2px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(90deg, #000c, #0006);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.scene2d__round {
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--gold);
+  background: #000a;
+  transform: skewX(-12deg);
+  margin-right: 70px;
+}
+.scene2d__order {
+  position: absolute;
+  top: 34px;
+  left: 10px;
+  z-index: 300;
+  padding: 3px 6px;
+  background: #0009;
+  border: 0;
+  gap: 3px;
+}
+.scene2d__order .turn-order__slot {
+  width: 24px;
+  height: 24px;
+}
+.scene2d__player {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  background: linear-gradient(90deg, #070a12e6, #070a12b3 75%, transparent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  pointer-events: none;
+}
+.scene2d__face {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  object-position: 50% 20%;
+  flex: none;
+}
+img.scene2d__face {
+  object-fit: cover;
+  background: #000;
+  filter: none;
+}
+.scene2d__stats {
+  display: grid;
+  gap: 3px;
+  width: min(170px, 38cqw);
+}
+.scene2d__stats strong {
+  font-size: 12px;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+}
+.scene2d__stats strong span {
+  font-style: normal;
+  font-weight: 600;
+  color: #ffffffa0;
+}
+.scene2d__shield {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--good);
+}
+.scene2d__nums {
+  font-size: 10px;
+  color: #ffffffb0;
+  font-variant-numeric: tabular-nums;
+}
+.scene2d .banner {
+  top: 26%;
+  z-index: 320;
+}
+
+/* 겨냥한 적 */
+.target-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 8px 0 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #0b0f1a;
+  border-left: 3px solid #f87171;
+}
+.target-info__label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: #f87171;
+}
+.target-info__hp {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 행동 버튼 — 둥근 기술 구슬 */
+.action-bar--scene .action-bar__skills {
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+  gap: 8px;
+}
+.skill-orb {
+  position: relative;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 6px 2px 4px;
+  clip-path: none;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.skill-orb:hover:not(:disabled) {
+  background: none;
+}
+.skill-orb__glyph {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #ffffff40, transparent 45%),
+    radial-gradient(circle, color-mix(in srgb, var(--skill-tint, var(--accent)) 55%, #0b0f1a) 0%, #0b0f1a 75%);
+  border: 2px solid var(--skill-tint, var(--accent));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--skill-tint, var(--accent)) 55%, transparent), inset 0 -4px 8px #0008;
+  transition: transform 0.12s;
+}
+.skill-orb:hover:not(:disabled) .skill-orb__glyph {
+  transform: translateY(-2px) scale(1.06);
+}
+.skill-orb:active:not(:disabled) .skill-orb__glyph {
+  transform: scale(0.92);
+}
+.skill-orb__name {
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skill-orb__mp,
+.skill-orb__cd {
+  position: absolute;
+  top: 2px;
+  min-width: 20px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 900;
+  border-radius: 999px;
+}
+.skill-orb__mp {
+  right: calc(50% - 34px);
+  color: #dbeafe;
+  background: #1d4ed8;
+}
+.skill-orb__cd {
+  left: calc(50% - 34px);
+  color: #111;
+  background: var(--gold);
+}
+.skill-orb:disabled .skill-orb__glyph {
+  filter: grayscale(0.8) brightness(0.6);
+}
+.item-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  border-radius: 50%;
+  border: 1px solid #ffffff2a;
+  background: radial-gradient(circle at 35% 30%, #ffffff26, transparent 50%), #161d2e;
+  cursor: pointer;
+}
+.item-orb em {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 900;
+  border-radius: 999px;
+  background: #0b0f1a;
+  border: 1px solid #ffffff30;
+}
+.battle__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+@media (max-width: 560px) {
+  .scene2d {
+    aspect-ratio: 1 / 1.02;
+  }
+  .unit__name {
+    font-size: 10px;
+  }
+  .unit__hp {
+    width: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit,
+  .unit__sprite,
+  .slash path,
+  .bolt,
+  .unit__circle,
+  .unit__shadow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 기술 구슬은 한 줄에 — 기본 공격·방어까지 여섯 개 */
+.action-bar--scene .action-bar__skills {
+  grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+}
+@media (max-width: 560px) {
+  .skill-orb__glyph {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+  .skill-orb__name {
+    font-size: 10px;
+  }
+  .skill-orb__mp { right: calc(50% - 30px); }
+  .skill-orb__cd { left: calc(50% - 30px); }
+  .scene2d__player {
+    padding: 4px 10px 4px 4px;
+  }
+  .scene2d__face {
+    width: 36px;
+    height: 36px;
+  }
+  .scene2d__stats {
+    width: 120px;
+  }
+}
+.scene2d__nums {
+  white-space: nowrap;
+}
+
+/* --- 7. 게이트 탐험 장면 -------------------------------------------------- */
+
+.explore__scene {
+  margin-bottom: 8px;
+}
+.explore__bg {
+  transform: scale(1.12) translateX(var(--shift, 0%));
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* 층이 바뀔 때마다 배경을 조금씩 밀어서 '앞으로 나아간' 느낌을 준다 */
+.explore__bgshift {
+  display: none;
+}
+.explore__hud .scene2d__where {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.explore__floor {
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--gold);
+  background: #000a;
+  transform: skewX(-12deg);
+}
+.explore__track {
+  position: absolute;
+  top: 34px;
+  left: 10px;
+  right: 10px;
+  z-index: 300;
+  display: flex;
+  gap: 3px;
+  pointer-events: none;
+}
+.explore__track span {
+  flex: 1;
+  height: 4px;
+  background: #ffffff22;
+  transform: skewX(-20deg);
+}
+.explore__track .is-done {
+  background: var(--accent);
+}
+.explore__track .is-now {
+  background: #fff;
+  box-shadow: 0 0 8px var(--accent);
+}
+.explore__track .is-boss {
+  background: #ef444499;
+}
+.explore__track .is-boss.is-done {
+  background: #ef4444;
+}
+.explore__me {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 300;
+  display: grid;
+  gap: 3px;
+  width: 120px;
+  pointer-events: none;
+}
+.explore__search {
+  position: absolute;
+  right: 10px;
+  top: 48px;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: #fff;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle at 35% 30%, #ffffff30, transparent 55%), #1a1405e6;
+  box-shadow: 0 0 16px #ffcf4d66;
+  cursor: pointer;
+  animation: anime-ring 2s ease-in-out infinite;
+}
+.explore__search span {
+  font-size: 10px;
+  font-weight: 900;
+  margin-top: -6px;
+}
+.explore__prompt {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  z-index: 300;
+  translate: -50% 0;
+  margin: 0;
+  padding: 4px 16px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+  background: linear-gradient(90deg, transparent, #000b 20%, #000b 80%, transparent);
+  pointer-events: none;
+}
+.explore__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.explore__haul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.explore__actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* 걷기 — 통통 튀며 이동 */
+.unit--walk {
+  transition-duration: 0.72s, 0.72s, 0.4s, 0.4s;
+  transition-timing-function: linear;
+}
+.unit--walk .unit__sprite {
+  animation: unit-walk 0.24s ease-in-out infinite;
+}
+@keyframes unit-walk {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-4%) rotate(1.5deg); }
+}
+
+/* 갈림길 물체 */
+.map-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  transform: translateX(-50%);
+  cursor: pointer;
+  --node-glow: #9fb4ff;
+  transition: opacity 0.3s, transform 0.3s, filter 0.3s;
+  animation: node-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.map-node:nth-child(4) { animation-delay: 0.08s; }
+.map-node:nth-child(5) { animation-delay: 0.16s; }
+.map-node:nth-child(6) { animation-delay: 0.24s; }
+@keyframes node-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.8); }
+}
+.map-node--safe { --node-glow: #86efac; }
+.map-node--risky { --node-glow: #fcd34d; }
+.map-node--deadly { --node-glow: #f87171; }
+.map-node--unknown { --node-glow: #a5b4fc; }
+.map-node__obj {
+  display: block;
+  width: 22cqh;
+  height: 26cqh;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--node-glow) 55%, transparent));
+  transition: transform 0.2s;
+}
+.map-node--chest .map-node__obj,
+.map-node--fire .map-node__obj,
+.map-node--hole .map-node__obj,
+.map-node--path .map-node__obj {
+  height: 20cqh;
+}
+.map-node__obj svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.map-node:hover .map-node__obj,
+.map-node:focus-visible .map-node__obj {
+  transform: translateY(-4px) scale(1.06);
+}
+.map-node--chosen .map-node__obj {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 18px var(--node-glow));
+}
+.map-node--dim {
+  opacity: 0.25;
+  filter: grayscale(0.6);
+}
+.map-node--static {
+  cursor: default;
+  transform: translateX(-50%);
+}
+.map-node__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 30cqw;
+  padding: 2px 8px;
+  background: #000b;
+  border-bottom: 2px solid var(--node-glow);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.map-node__label strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+}
+.map-node__tags {
+  display: flex;
+  gap: 4px;
+}
+.map-node__tags em {
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  color: #ffffffa0;
+}
+.map-node__tags .tone-safe { color: #86efac; }
+.map-node__tags .tone-risky { color: #fcd34d; }
+.map-node__tags .tone-deadly { color: #f87171; }
+.map-node__tags .tone-hidden { color: #c4b5fd; }
+.map-node__swirl {
+  animation: node-swirl 2.4s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes node-swirl {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; filter: brightness(1.3); }
+}
+.map-node__flame {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+  animation: node-flame 0.6s ease-in-out infinite alternate;
+}
+@keyframes node-flame {
+  from { transform: scale(1, 1); }
+  to { transform: scale(0.92, 1.1); }
+}
+.map-node__twinkle {
+  animation: node-twinkle 1.4s ease-in-out infinite;
+}
+@keyframes node-twinkle {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* 장면 안의 대사창 */
+.scene-box {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 320;
+  padding: 18px 16px 12px;
+  border: 2px solid #ffffff2e;
+  border-radius: 4px 16px 4px 16px;
+  background: linear-gradient(180deg, #0d1220ee, #070a12f5);
+  box-shadow: 0 0 0 1px #000, 0 12px 30px #000a;
+  animation: vn-box 0.25s ease-out;
+}
+.scene-box--compact {
+  bottom: auto;
+  top: 48px;
+  padding: 14px 14px 8px;
+  opacity: 0.94;
+}
+.scene-box__name {
+  position: absolute;
+  left: 14px;
+  top: -14px;
+  padding: 2px 16px 2px 12px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #0b0d12;
+  background: linear-gradient(90deg, #c4b5fd, #a78bfa);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.scene-box__name em {
+  font-style: normal;
+  font-size: 10px;
+  opacity: 0.7;
+  margin-right: 4px;
+}
+.scene-box__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.scene-box__body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+  color: #e5e8f2;
+}
+.scene-box--compact .scene-box__body p {
+  font-size: 12px;
+  color: #c7cbd8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-node,
+  .map-node *,
+  .explore__search,
+  .unit--walk .unit__sprite {
+    animation: none !important;
+  }
+}
+.explore .unit--party .unit__sprite {
+  height: 40cqh;
+}
+.explore .explore__me {
+  left: auto;
+  right: 10px;
+}
