@@ -34,7 +34,8 @@ import {
 } from './art/prompt.ts';
 import type { Motif } from './art/scene.ts';
 import { GATE_SCENE } from './art/scene.ts';
-import { gateSceneSvg } from './art/gates.ts';
+import { gateSceneSvg, hubSceneSvg } from './art/gates.ts';
+import { HUB } from '../src/content/world.ts';
 
 const ASSET_DIR = resolve(process.cwd(), 'public/assets');
 const MANIFEST_PATH = resolve(ASSET_DIR, 'manifest.json');
@@ -161,6 +162,14 @@ function collect(): Job[] {
       'scene',
     );
   }
+
+  // 거점 — 협회 거리
+  add(
+    HUB.art,
+    (slot) => (slot === 'scene' ? hubSceneSvg(HUB.places) : null),
+    'a modern Korean city street at dusk: a glass hunter association tower on the left, a guarded gate rift in a plaza at the centre, a small shop with a striped awning and an infirmary with a red cross on the right',
+    'scene',
+  );
 
   return jobs;
 }

@@ -1851,3 +1851,198 @@ export function gateSceneSvg(spec: GateSceneSpec): string {
   set.build(st);
   return st.render(spec);
 }
+
+// ---------------------------------------------------------------------------
+// 거점 — 협회 거리
+// ---------------------------------------------------------------------------
+
+export interface HubPlaceSpec {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * 협회 거리 그림. 건물 자리는 content/world.ts 의 숫자를 그대로 쓴다.
+ * 글자 간판은 넣지 않는다 — 글꼴이 없는 기기에서 깨진다. 이름은 화면이 이름표로 붙인다.
+ */
+export function hubSceneSvg(places: readonly HubPlaceSpec[]): string {
+  const rng = createRng('art3:hub:scene');
+  const W = GW;
+  const H = GH;
+  const px = (pct: number) => (pct / 100) * W;
+  const py = (pctFromBottom: number) => H - (pctFromBottom / 100) * H;
+  const line = '#0b0a14';
+  const parts: string[] = [];
+
+  // 하늘 — 해 질 녘
+  parts.push(`<defs>
+<linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1440"/><stop offset=".45" stop-color="#5b2a6e"/><stop offset=".72" stop-color="#e0735a"/><stop offset="1" stop-color="#f6b26b"/></linearGradient>
+<linearGradient id="hground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3350"/><stop offset="1" stop-color="#15121f"/></linearGradient>
+<radialGradient id="hglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#8ab4ff" stop-opacity=".6"/><stop offset="1" stop-color="#5a7cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d4a7a"/><stop offset="1" stop-color="#14203a"/></linearGradient>
+</defs>`);
+  parts.push(`<rect width="${W}" height="${H}" fill="url(#hsky)"/>`);
+  parts.push(stars(rng, 40, 140, '#fff'));
+  parts.push(`<circle cx="840" cy="250" r="54" fill="#ffd9a0" opacity=".55"/>`);
+
+  // 먼 빌딩 숲
+  const far: string[] = [];
+  const lights: string[] = [];
+  let x = -10;
+  while (x < W + 10) {
+    const w = float(rng, 40, 90);
+    const h = float(rng, 80, 210);
+    far.push(`<rect x="${n(x)}" y="${n(330 - h)}" width="${n(w)}" height="${n(h + 80)}"/>`);
+    for (let r = 0; r < h / 22; r += 1) for (let c = 0; c < w / 18; c += 1) if (float(rng, 0, 1) > 0.72) lights.push(`<rect x="${n(x + 6 + c * 18)}" y="${n(330 - h + 8 + r * 22)}" width="6" height="8"/>`);
+    x += w + float(rng, 2, 14);
+  }
+  parts.push(`<g fill="#3b2a55" opacity=".85">${far.join('')}</g><g fill="#ffd27a" opacity=".55">${lights.join('')}</g>`);
+
+  // 광장 바닥 — 소실점을 향한 줄눈
+  const base = py(30);
+  parts.push(`<rect y="${n(base - 6)}" width="${W}" height="${n(H - base + 6)}" fill="url(#hground)"/>`);
+  const grid: string[] = [];
+  for (let i = -8; i <= 8; i += 1) grid.push(`M${n(W / 2 + i * 40)} ${n(base)}L${n(W / 2 + i * 190)} ${H}`);
+  for (let k = 1; k < 6; k += 1) {
+    const y = base + (H - base) * (k / 6) ** 1.4;
+    grid.push(`M0 ${n(y)}L${W} ${n(y)}`);
+  }
+  parts.push(`<path d="${grid.join('')}" stroke="#ffffff14" stroke-width="2"/>`);
+  parts.push(`<rect y="${n(base - 8)}" width="${W}" height="10" fill="#1f1a2e" stroke="${line}" stroke-width="2"/>`);
+
+  const at = (id: string) => places.find((p) => p.id === id);
+
+  // 협회 본부 — 유리 탑과 문장
+  const a = at('association');
+  if (a) {
+    const l = px(a.x - a.w / 2);
+    const r = px(a.x + a.w / 2);
+    const t = py(a.y + a.h);
+    const b = py(a.y);
+    const w = r - l;
+    const win: string[] = [];
+    for (let row = 0; row < 12; row += 1) {
+      for (let col = 0; col < 7; col += 1) {
+        const lit = float(rng, 0, 1) > 0.55;
+        win.push(`<rect x="${n(l + 16 + col * ((w - 32) / 7))}" y="${n(t + 70 + row * 22)}" width="${n((w - 32) / 7 - 6)}" height="14" fill="${lit ? '#ffe2a6' : '#1d2c4c'}" opacity="${lit ? 0.9 : 1}"/>`);
+      }
+    }
+    parts.push(`<g>
+<path d="M${n(l)} ${n(b)}L${n(l)} ${n(t + 40)}L${n(l + w * 0.5)} ${n(t)}L${n(r)} ${n(t + 40)}L${n(r)} ${n(b)}Z" fill="url(#hglass)" stroke="${line}" stroke-width="4"/>
+<path d="M${n(l + w * 0.5)} ${n(t)}L${n(r)} ${n(t + 40)}L${n(r)} ${n(b)}L${n(l + w * 0.62)} ${n(b)}Z" fill="#0c1426" opacity=".45"/>
+${win.join('')}
+<circle cx="${n(l + w / 2)}" cy="${n(t + 44)}" r="24" fill="#f4c95d" stroke="${line}" stroke-width="4"/>
+<path d="M${n(l + w / 2)} ${n(t + 26)}l0 36M${n(l + w / 2 - 12)} ${n(t + 50)}l24 0" stroke="${line}" stroke-width="5" stroke-linecap="round"/>
+<rect x="${n(l + w / 2 - 34)}" y="${n(b - 56)}" width="68" height="56" fill="#ffe9b8" stroke="${line}" stroke-width="4"/>
+<path d="M${n(l + w / 2)} ${n(b - 56)}v56" stroke="${line}" stroke-width="3"/>
+<rect x="${n(l + w / 2 - 54)}" y="${n(b - 74)}" width="108" height="16" fill="#2b3f6b" stroke="${line}" stroke-width="3"/>
+<path d="M${n(l + 10)} ${n(t + 60)}v${n(b - t - 80)}M${n(r - 10)} ${n(t + 60)}v${n(b - t - 80)}" stroke="#5aa2ff" stroke-width="3" opacity=".7"/>
+</g>`);
+  }
+
+  // 게이트 광장 — 결계 기둥 사이에 선 균열
+  const g = at('portal');
+  if (g) {
+    const cx = px(g.x);
+    const b = py(g.y);
+    const t = py(g.y + g.h);
+    const hw = px(g.w) / 2;
+    parts.push(`<ellipse cx="${n(cx)}" cy="${n(b)}" rx="${n(hw * 1.05)}" ry="20" fill="#272140" stroke="${line}" stroke-width="4"/>
+<ellipse cx="${n(cx)}" cy="${n(b - 4)}" rx="${n(hw * 0.8)}" ry="12" fill="#5a7cff" opacity=".45"/>
+<ellipse cx="${n(cx)}" cy="${n((t + b) / 2)}" rx="${n(hw * 1.5)}" ry="${n((b - t) * 0.8)}" fill="url(#hglow)"/>`);
+    for (const sx of [-1, 1]) {
+      const bx = cx + sx * hw * 0.95;
+      parts.push(`<rect x="${n(bx - 9)}" y="${n(t + 30)}" width="18" height="${n(b - t - 30)}" fill="#2d2944" stroke="${line}" stroke-width="3"/><rect x="${n(bx - 13)}" y="${n(t + 22)}" width="26" height="12" fill="#3d3860" stroke="${line}" stroke-width="3"/><circle cx="${n(bx)}" cy="${n(t + 16)}" r="7" fill="#9fd0ff"/>`);
+    }
+    // 균열 — 들쭉날쭉한 세로 틈
+    const left: string[] = [];
+    const right: string[] = [];
+    for (let i = 0; i <= 10; i += 1) {
+      const u = i / 10;
+      const y = t + 24 + u * (b - t - 40);
+      const bulge = Math.sin(u * Math.PI) * hw * 0.42 + float(rng, -6, 6);
+      left.push(`${n(cx - bulge)} ${n(y)}`);
+      right.unshift(`${n(cx + bulge * 0.9)} ${n(y)}`);
+    }
+    parts.push(`<path class="pulse" d="M${left.join('L')}L${right.join('L')}Z" fill="#8ab4ff" stroke="${line}" stroke-width="3"/>`);
+    parts.push(`<path class="pulse" d="M${n(cx)} ${n(t + 40)}Q${n(cx + hw * 0.18)} ${n((t + b) / 2)} ${n(cx)} ${n(b - 26)}Q${n(cx - hw * 0.18)} ${n((t + b) / 2)} ${n(cx)} ${n(t + 40)}Z" fill="#fff"/>`);
+    // 통제선
+    parts.push(`<path d="M${n(cx - hw * 1.25)} ${n(b + 10)}L${n(cx + hw * 1.25)} ${n(b + 10)}" stroke="#facc15" stroke-width="7" stroke-dasharray="16 12"/>`);
+  }
+
+  // 매점 — 줄무늬 차양과 진열창
+  const s = at('shop');
+  if (s) {
+    const l = px(s.x - s.w / 2);
+    const r = px(s.x + s.w / 2);
+    const t = py(s.y + s.h);
+    const b = py(s.y);
+    const w = r - l;
+    const stripes: string[] = [];
+    for (let i = 0; i < 8; i += 1) stripes.push(`<path d="M${n(l - 10 + (i * (w + 20)) / 8)} ${n(t + 52)}l${n((w + 20) / 8)} 0l-6 34l${n(-(w + 20) / 8 + 12)} 0z" fill="${i % 2 ? '#f8fafc' : '#22c55e'}" stroke="${line}" stroke-width="2"/>`);
+    const bottles: string[] = [];
+    for (let i = 0; i < 5; i += 1) {
+      const bx = l + 26 + i * ((w - 52) / 4);
+      const hue = [0, 210, 130, 45, 280][i] ?? 0;
+      bottles.push(`<path d="M${n(bx - 7)} ${n(b - 34)}h14v-10h-4v-8h-6v8h-4z" fill="hsl(${hue} 80% 55%)" stroke="${line}" stroke-width="2"/>`);
+    }
+    parts.push(`<g>
+<rect x="${n(l)}" y="${n(t)}" width="${n(w)}" height="${n(b - t)}" fill="#c98a5a" stroke="${line}" stroke-width="4"/>
+<rect x="${n(l)}" y="${n(t)}" width="${n(w)}" height="24" fill="#8b5a3a" stroke="${line}" stroke-width="3"/>
+<rect x="${n(l + 20)}" y="${n(t + 30)}" width="${n(w - 40)}" height="20" rx="4" fill="#ff5fa8" stroke="${line}" stroke-width="3" class="flick"/>
+${stripes.join('')}
+<rect x="${n(l + 14)}" y="${n(t + 96)}" width="${n(w - 28)}" height="${n(b - t - 104)}" fill="#ffe6b0" stroke="${line}" stroke-width="3"/>
+<rect x="${n(l + 14)}" y="${n(b - 34)}" width="${n(w - 28)}" height="6" fill="#8b5a3a"/>
+${bottles.join('')}
+</g>`);
+  }
+
+  // 의무실 — 하얀 건물과 붉은 십자
+  const m = at('infirmary');
+  if (m) {
+    const l = px(m.x - m.w / 2);
+    const r = px(m.x + m.w / 2);
+    const t = py(m.y + m.h);
+    const b = py(m.y);
+    const w = r - l;
+    const cx = l + w / 2;
+    parts.push(`<g>
+<rect x="${n(l)}" y="${n(t)}" width="${n(w)}" height="${n(b - t)}" fill="#e8ecf4" stroke="${line}" stroke-width="4"/>
+<rect x="${n(l)}" y="${n(t)}" width="${n(w)}" height="18" fill="#b8c2d6" stroke="${line}" stroke-width="3"/>
+<rect x="${n(cx - 26)}" y="${n(t + 34)}" width="52" height="52" rx="8" fill="#fff" stroke="${line}" stroke-width="3"/>
+<path d="M${n(cx - 8)} ${n(t + 42)}h16v14h14v16h-14v14h-16v-14h-14v-16h14z" fill="#ef4444" stroke="${line}" stroke-width="2" class="flick"/>
+<rect x="${n(l + 12)}" y="${n(t + 100)}" width="${n(w / 2 - 18)}" height="34" fill="#9ec5ff" stroke="${line}" stroke-width="3"/>
+<rect x="${n(cx + 6)}" y="${n(t + 100)}" width="${n(w / 2 - 18)}" height="34" fill="#9ec5ff" stroke="${line}" stroke-width="3"/>
+<rect x="${n(cx - 20)}" y="${n(b - 50)}" width="40" height="50" fill="#cfe3ff" stroke="${line}" stroke-width="3"/>
+</g>`);
+  }
+
+  // 가로등 · 지나가는 사람들
+  for (const lx of [330, 640, 990]) {
+    parts.push(`<path d="M${lx} ${n(base)}v-120q0-14 14-14h18" stroke="${line}" stroke-width="6" fill="none"/><circle cx="${lx + 34}" cy="${n(base - 128)}" r="9" fill="#fff1c2" class="flick"/><circle cx="${lx + 34}" cy="${n(base - 128)}" r="30" fill="#fff1c2" opacity=".18"/>`);
+  }
+  const folk: string[] = [];
+  for (let i = 0; i < 7; i += 1) {
+    const fx = float(rng, 40, W - 40);
+    const fy = base + float(rng, 26, 120);
+    const s2 = 0.6 + (fy - base) / 200;
+    folk.push(`<g transform="translate(${n(fx)} ${n(fy)}) scale(${n(s2)})"><circle cx="0" cy="-58" r="9"/><path d="M-11 -46h22l4 46h-30z"/></g>`);
+  }
+  parts.push(`<g fill="#0d0b17" opacity=".8">${folk.join('')}</g>`);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="협회 거리">
+<title>협회 거리</title>
+<style>
+.pulse{animation:pulse 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.flick{animation:flick 3.1s steps(2) infinite}
+@keyframes pulse{0%,100%{transform:scale(.95);opacity:.9}50%{transform:scale(1.05);opacity:1}}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.pulse,.flick{animation:none}}
+</style>
+${parts.join('\n')}
+</svg>
+`;
+}

@@ -1145,6 +1145,14 @@
       "prompt": "small green goblin, pointed ears, loincloth and scavenged leather, rusty cleaver, cunning sneer, rank-E dungeon monster, full body, standing battle-ready pose with weight on one leg, slight three-quarter turn, full transparent background, no ground shadow, anime monster design, intimidating silhouette readable at a glance, glowing eyes, detailed hide, scales or armour plating, wet specular highlights on claws and teeth, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
       "credit": "ai image · 사람이 넣음",
       "facing": "left"
+    },
+    "world/hub/scene": {
+      "default": {
+        "kind": "still",
+        "src": "world/hub/scene.svg"
+      },
+      "prompt": "a modern Korean city street at dusk: a glass hunter association tower on the left, a guarded gate rift in a plaza at the centre, a small shop with a striped awning and an infirmary with a red cross on the right, wide establishing shot of the location, empty of people, eye-level camera, detailed anime background art, matte painting, deep perspective with distinct foreground, midground and far layers, volumetric god rays, atmospheric haze, airborne dust and particles, environmental storytelling through props, debris and wear, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "credit": "procedural svg · scripts/gen-art.ts"
     }
   }
 }

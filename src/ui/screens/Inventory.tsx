@@ -284,7 +284,7 @@ const SECTION_INFO: Record<ShopSection, { title: string; hint: string }> = {
   },
 };
 
-function Shop({ game }: { game: GameState }): React.ReactElement {
+export function Shop({ game }: { game: GameState }): React.ReactElement {
   const sections = shopSections(game.hunter);
   return (
     <div className="shop">

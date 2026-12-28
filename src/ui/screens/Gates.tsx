@@ -24,6 +24,7 @@ import { StoryNotice } from '../components/Story.tsx';
 import { store } from '../store.ts';
 import { Battle } from './Battle.tsx';
 import { Explore } from './Explore.tsx';
+import { Hub } from './Hub.tsx';
 
 export function Gates({ game }: { game: GameState }): React.ReactElement {
   const run = game.run;
@@ -36,25 +37,25 @@ export function Gates({ game }: { game: GameState }): React.ReactElement {
 
   return (
     <div className="gates">
-      <header className="section-head">
-        <h2>게이트 관측 목록</h2>
-        <p className="muted">
-          협회가 실시간으로 추적 중인 게이트입니다. 등급이 높을수록 보상도 위험도 커집니다.
-          지금 진입 가능한 곳은 {open.length}곳입니다.
-        </p>
-        {game.surgeGates.length > 0 && (
-          <p className="surge-note">
-            ⚡ 마력 과포화 경보 —{' '}
-            {game.surgeGates
-              .map((id) => registry.gates.get(id)?.name ?? id)
-              .join(', ')}
-            . 경험치가 ×{SURGE_MULT} 로 들어옵니다.
-          </p>
-        )}
-      </header>
+      <Hub
+        game={game}
+        association={
+          <>
+            <StoryNotice game={game} />
+            <AssociationPanel game={game} />
+          </>
+        }
+        onPortal={() => document.getElementById('gate-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+      />
 
-      <StoryNotice game={game} />
-      <AssociationPanel game={game} />
+      <header className="section-head" id="gate-list">
+        <h2>게이트 광장</h2>
+        <p className="muted">
+          진입 가능 {open.length}곳
+          {game.surgeGates.length > 0 &&
+            ` · ⚡ 과포화 ${game.surgeGates.map((id) => registry.gates.get(id)?.name ?? id).join(', ')} (경험치 ×${SURGE_MULT})`}
+        </p>
+      </header>
 
       {ranks.map((rank) => (
         <RankSection key={rank} rank={rank} game={game} />

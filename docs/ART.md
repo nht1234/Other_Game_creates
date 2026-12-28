@@ -427,6 +427,25 @@ public/assets/
 
 ## 6. 연출 상태 (`states`)
 
+**포즈별 그림을 넣는 가장 쉬운 길** — 파일 이름 끝에 `@포즈` 를 붙여 `art-in/` 에 넣고 `import-art` 를 돌린다.
+
+```
+art-in/class/mage/battler.png          기본(대기)
+art-in/class/mage/battler@attack.png   공격
+art-in/class/mage/battler@cast.png     시전
+art-in/class/mage/battler@hit.png      피격
+art-in/class/mage/battler@down.png     쓰러짐
+```
+
+프롬프트는 `npx tsx scripts/art-report.ts --poses` 가 `docs/ART-PROMPTS-POSES.md` 에 뽑는다
+(헌터 다섯 계열 × 다섯 포즈, GPT·제미나이 둘 다. 몬스터는 `--only goblin,alley_king` 처럼 더한다).
+전투 장면은 헌터를 왼쪽에 세워 **오른쪽을 보게**, 몬스터를 오른쪽에 세워 **왼쪽을 보게** 그려 달라고 한다.
+전투 입상의 기본 그림을 새로 넣으면 '상반신' 표시가 지워지고 그 방향이 기록된다.
+
+거점 거리 그림(`world/hub/scene`)도 AI 그림으로 바꿀 수 있다. 건물 자리를 `src/content/world.ts` 와 맞춰야
+누르는 자리가 어긋나지 않는다 (왼쪽 4분의 1에 협회 탑, 가운데 게이트, 오른쪽에 매점과 의무실).
+프롬프트: `npx tsx scripts/art-report.ts --gpt --only hub --out docs/ART-PROMPTS-HUB-GPT.md`
+
 | 상태 | 언제 |
 | --- | --- |
 | `idle` | 기본. 아무것도 지정하지 않으면 이것 |

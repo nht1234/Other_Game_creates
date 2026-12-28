@@ -726,3 +726,106 @@ export function geminiPromptFor(
 
   return paragraphs.join('\n\n');
 }
+
+// ─────────────────────────────────────────────────────────────────────────
+// 포즈별 전투 입상 — 2D 전투 장면용
+//
+// 전투 장면은 헌터를 왼쪽(오른쪽을 봄), 몬스터를 오른쪽(왼쪽을 봄)에 세운다.
+// 같은 인물이 다섯 장 내내 같아 보여야 하므로, 첫 장(대기)을 만든 뒤
+// **같은 대화창에서** 나머지 포즈를 이어 달라고 하는 게 핵심이다.
+// ─────────────────────────────────────────────────────────────────────────
+
+export type Pose = 'idle' | 'attack' | 'cast' | 'hit' | 'down';
+
+export const POSE_LABEL: Record<Pose, string> = {
+  idle: '대기',
+  attack: '공격 (달려들어 벨 때)',
+  cast: '시전 (기술·마법을 쓸 때)',
+  hit: '피격 (맞았을 때)',
+  down: '쓰러짐',
+};
+
+/** 계열마다 포즈를 구체적으로 — 무기가 다르면 동작도 다르다 */
+export const CLASS_POSE: Record<string, Record<Pose, string>> = {
+  blade: {
+    idle: 'a relaxed battle-ready stance, longsword held low in the right hand, weight on the back leg',
+    attack: 'mid-lunge horizontal slash, body thrown forward, longsword swung out in front at full extension, coat flaring behind',
+    cast: 'sword raised vertically in front of the face with both hands, blue mana flaring up the blade, feet planted',
+    hit: 'recoiling backwards from a blow, torso bent, one arm thrown up to guard, sword arm swinging wide, grimacing',
+    down: 'knocked to one knee, sword planted in the ground as a prop, head bowed, exhausted',
+  },
+  mage: {
+    idle: 'standing poised, staff held upright in one hand, the other hand open with a small floating sigil',
+    attack: 'stepping forward and swinging the staff in a wide arc, sparks trailing from its head',
+    cast: 'both arms thrust forward, a large glowing rune circle blooming in front of the palms, hair and coat lifted by the mana wind',
+    hit: 'flinching backwards, hood blown back, staff clutched to the chest, eyes shut',
+    down: 'collapsed sitting on the ground, leaning on the staff, sigils fading around her',
+  },
+  guardian: {
+    idle: 'solid stance behind a tower shield, weapon resting on the shoulder',
+    attack: 'charging shield bash, shield driven forward with the full weight of the body, one foot off the ground',
+    cast: 'shield raised overhead, an amber barrier dome forming around the body, braced low',
+    hit: 'sliding back a step behind the shield, sparks bursting off its face, teeth gritted',
+    down: 'down on both knees behind the shield, shield propped up as cover, head lowered',
+  },
+  assassin: {
+    idle: 'low crouch on the balls of the feet, twin daggers held reverse grip, hood low',
+    attack: 'dashing slash, body almost horizontal, both daggers sweeping forward in a cross, afterimage-like motion',
+    cast: 'crouched with one hand on the ground, purple shadow pooling and rising around the body',
+    hit: 'knocked back mid-air, cloak whipping, one dagger slipping from the hand',
+    down: 'lying on one side, propped on an elbow, daggers scattered nearby',
+  },
+  healer: {
+    idle: 'standing gently, hands cupped in front of the chest holding a soft ball of light',
+    attack: 'thrusting one palm forward, a sharp shard of golden light bursting out of it',
+    cast: 'hands clasped in prayer, eyes closed, a halo of golden light and floating feathers around her',
+    hit: 'stumbling backwards, robe swirling, one hand raised to shield the face',
+    down: 'kneeling on the ground, hands in her lap, light dimmed to a faint glow',
+  },
+};
+
+const GENERIC_POSE: Record<Pose, string> = {
+  idle: 'standing battle-ready',
+  attack: 'lunging into an attack at full extension',
+  cast: 'channelling power, glowing energy gathering around the body',
+  hit: 'recoiling backwards from a heavy blow',
+  down: 'collapsed on the ground, defeated',
+};
+
+function poseOf(id: string, pose: Pose): string {
+  return CLASS_POSE[id]?.[pose] ?? GENERIC_POSE[pose];
+}
+
+/** GPT 용 포즈 프롬프트 */
+export function gptPosePrompt(id: string, subject: string, kind: SubjectKind, pose: Pose, facing: 'right' | 'left'): string {
+  const first = pose === 'idle';
+  return [
+    first
+      ? 'A single tall image, 3:4 portrait orientation, of a 2D side-view game battle sprite.'
+      : 'Same character as the previous image — identical face, hair, outfit, colours, weapon and drawing style, at the same scale. A single tall image, 3:4 portrait orientation, of a 2D side-view game battle sprite.',
+    '',
+    `Subject: ${subject}.`,
+    `Pose: ${poseOf(id, pose)}.`,
+    `Full body from head to toe, feet near the bottom edge, seen from the side in a three-quarter side view and facing ${facing} (toward the ${facing} edge of the image).`,
+    '',
+    `Style: ${GPT_STYLE[kind]}`,
+    '',
+    'The background must be fully transparent (save as PNG with alpha) and there must be no ground shadow — the sprite will be placed over a 2D battle stage.',
+    '',
+    GPT_AVOID,
+  ].join('\n');
+}
+
+/** 제미나이용 포즈 프롬프트 — 서술형, 순검정 배경 */
+export function geminiPosePrompt(id: string, subject: string, kind: SubjectKind, pose: Pose, facing: 'right' | 'left'): string {
+  const first = pose === 'idle';
+  return [
+    first
+      ? `Create a tall 3:4 image of a single 2D side-view battle sprite for an anime role-playing game: ${subject}.`
+      : `Keep the exact same character from the previous image — the same face, hair, outfit, colours, weapon and painting style, drawn at the same scale — and draw them again as a 2D side-view battle sprite in a new pose.`,
+    `The pose: ${poseOf(id, pose)}. The whole body is in frame from head to toe with the feet near the bottom edge, seen in a three-quarter side view and turned to face ${facing}, toward the ${facing} side of the image.`,
+    GEMINI_STYLE[kind],
+    GEMINI_PLATE.battler ?? '',
+    GEMINI_CLEAN,
+  ].join('\n\n');
+}

@@ -33,6 +33,7 @@ import { dirname, extname, join, relative, resolve } from 'node:path';
 import type { AssetManifest } from '../src/core/art.ts';
 import { registerContent } from '../src/content/index.ts';
 import { registry } from '../src/core/registry.ts';
+import { HUB } from '../src/content/world.ts';
 
 const ROOT = process.cwd();
 const ASSETS = resolve(ROOT, 'public/assets');
@@ -70,6 +71,7 @@ function artKeys(): Set<string> {
   for (const g of registry.gates.all()) add(g.art as never);
   for (const i of registry.items.all()) add(i.art as never);
   for (const s of registry.skills.all()) add(s.art as never);
+  add(HUB.art as never);
   return keys;
 }
 

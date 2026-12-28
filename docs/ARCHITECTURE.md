@@ -160,6 +160,22 @@ syncToEngine()           다 재생하면 엔진 최종값으로 맞춰 오차�
 (게이트 진입 · 일반 전투 돌입 · 레벨 업 · 등급 상승). 게임 상태는 건드리지 않고, 클릭을 막지 않으며,
 정해진 시간이 지나면 사라진다. 탭을 바꾸면 화면이 미끄러져 들어온다(`.screen-enter`).
 
+### 2D 장면
+
+| 화면 | 파일 | 무엇 |
+| --- | --- | --- |
+| 협회 거리 | `ui/screens/Hub.tsx` | 거리 그림 + 건물 버튼, 걸어가기, 아래에서 올라오는 창(Sheet) |
+| 게이트 탐험 | `ui/screens/Explore.tsx` | 층 장면, 갈림길 물체(`MapNode`), 장면 안 대사창(`SceneBox`) |
+| 전투 | `ui/screens/Battle.tsx` | 무대 진형, 달려들기, `HitFx`(베기 궤적 · 투사체) |
+
+- 세 장면 모두 `.scene2d` 컨테이너(`container-type: size`) 안에서 `cqh` 로 크기를 잡는다. 화면이 달라도 비율이 같다.
+- 개체 위치는 무대 위 백분율(left %, bottom %)이다. 달려들기·걷기는 그 값을 바꾸고 CSS transition 이 잇는다.
+- 전투의 '누가 누구를 때렸나' 는 `BattleView.lastHit` (근접/원거리 구분은 시전 자세에서 나갔는지로 본다).
+- 거리 그림의 건물 자리는 `content/world.ts` 의 `HUB.places`. 그림 생성기(`scripts/art/gates.ts` 의 `hubSceneSvg`)와
+  화면의 버튼이 같은 숫자를 쓴다. 거리는 늘 16:9 그대로 그리고, 좁은 화면에서는 옆으로 민다(`.hub__pan`).
+- 아트 매니페스트 항목의 `framing`(`bust`/`full`)과 `facing`(`left`/`right`/`front`)을 장면이 읽는다.
+  상반신은 소환진 위에 띄우고, 아군은 오른쪽·적은 왼쪽을 보게 뒤집는다.
+
 ### 화풍 레이어
 
 `ui/styles.css` 가 배치와 기능을, `ui/anime.css` 가 '애니풍으로 보이는 방식'을 맡는다

@@ -14,7 +14,7 @@ import { resolve } from 'node:path';
 import type { ArtRefs, AssetManifest } from '../core/art.ts';
 import { registerContent } from '../content/index.ts';
 import { registry } from '../core/registry.ts';
-import { keyOf } from '../../scripts/import-art.ts';
+import { keyOf, poseOf } from '../../scripts/import-art.ts';
 
 const ASSET_DIR = resolve(process.cwd(), 'public/assets');
 const manifest = JSON.parse(
@@ -99,3 +99,20 @@ describe('import-art: 파일 이름 → 아트 키', () => {
     expect(keyOf('monster/dragon/battler.png', keys)).toBeUndefined();
   });
 });
+
+describe('포즈별 그림 파일 이름', () => {
+  const keys = new Set(['class/mage/battler', 'monster/goblin/battler']);
+
+  it('`@포즈` 를 떼고 아트 키를 찾는다', () => {
+    expect(keyOf('class/mage/battler@attack.png', keys)).toBe('class/mage/battler');
+    expect(keyOf('monster__goblin__battler@hit.png', keys)).toBe('monster/goblin/battler');
+  });
+
+  it('포즈를 읽는다 — 없으면 기본 그림', () => {
+    expect(poseOf('class/mage/battler@cast.png')).toBe('cast');
+    expect(poseOf('class/mage/battler@down.webp')).toBe('down');
+    expect(poseOf('class/mage/battler.png')).toBeUndefined();
+    expect(poseOf('class/mage/battler@dance.png')).toBeUndefined();
+  });
+});
+

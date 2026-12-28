@@ -10,6 +10,8 @@
  *   npx tsx scripts/art-report.ts --gemini     # docs/ART-PROMPTS-GEMINI.md (제미나이용 서술형)
  *   npx tsx scripts/art-report.ts --gpt --only goblin,stray_hound --out docs/X.md
  *                                              # 몇 개만 따로 — 한 묶음씩 뽑을 때
+ *   npx tsx scripts/art-report.ts --poses      # docs/ART-PROMPTS-POSES.md — 2D 전투용 포즈별 입상
+ *   npx tsx scripts/art-report.ts --poses --only goblin,alley_king   # 몬스터 포즈도 뽑을 때
  *
  * 콘텐츠가 요구하는 art 키를 전부 모아 public/assets/manifest.json 과 비교한다.
  * AI로 그림을 만들 때 "무엇을 몇 장 만들어야 하는지" 목록을 뽑는 용도다.
@@ -34,8 +36,13 @@ import {
   buildOf,
   geminiPromptFor,
   promptFor,
+  POSE_LABEL,
+  geminiPosePrompt,
+  gptPosePrompt,
+  type Pose,
   type SubjectKind,
 } from './art/prompt.ts';
+import { HUB } from '../src/content/world.ts';
 import { GATE_SCENE } from './art/scene.ts';
 
 const MANIFEST_PATH = resolve(process.cwd(), 'public/assets/manifest.json');
@@ -108,6 +115,14 @@ function collect(): Needed[] {
       gateSubject({ id: g.id, rank: g.rank, ...GATE_SCENE[g.id] }),
     );
   }
+  push(
+    HUB.art,
+    'world:hub',
+    HUB.name,
+    '거점 — 협회 거리. 건물 배치는 src/content/world.ts 를 지킬 것 (왼쪽 협회 탑, 가운데 게이트 광장, 오른쪽 매점·의무실)',
+    'scene',
+    'a modern Korean city street at dusk seen from the front: a tall glass hunter association tower filling the left quarter, a guarded gate rift between two barrier pillars in a plaza at the centre, a small shop with a striped awning and a display window of potions right of centre, and a white infirmary with a red cross at the far right, all standing on the same paved plaza',
+  );
   for (const item of registry.items.all()) {
     push(
       item.art,
@@ -355,6 +370,84 @@ function writeGeminiPack(needed: Needed[], out = 'docs/ART-PROMPTS-GEMINI.md'): 
  * 한 번에 140장을 뽑을 일은 없다. 보통 "초반 몬스터 열 마리"처럼
  * 묶음으로 작업하므로, 그 묶음만 따로 뽑을 수 있어야 한다.
  */
+const POSES: Pose[] = ['idle', 'attack', 'cast', 'hit', 'down'];
+
+/**
+ * 2D 전투 장면용 포즈 팩.
+ *
+ * 헌터 다섯 계열은 늘 넣는다 (지금 상반신 그림인 계열이 많아서 가장 시급하다).
+ * --only 로 몬스터 id 를 주면 그 몬스터의 포즈도 넣는다.
+ */
+function writePosePack(out = 'docs/ART-PROMPTS-POSES.md'): void {
+  registerContent({ force: true });
+  const at = process.argv.indexOf('--only');
+  const extra = at >= 0 ? (process.argv[at + 1] ?? '').split(',').map((x) => x.trim()).filter(Boolean) : [];
+  const subjects: { id: string; label: string; key: string; subject: string; kind: SubjectKind; facing: 'right' | 'left' }[] = [];
+  for (const cls of registry.classes.all()) {
+    if (cls.art?.battler) subjects.push({ id: cls.id, label: `${cls.name} (헌터)`, key: cls.art.battler, subject: classSubject(cls.id), kind: 'character', facing: 'right' });
+  }
+  for (const id of extra) {
+    const m = registry.monsters.get(id);
+    if (!m) {
+      console.error(`그런 몬스터가 없습니다: ${id}`);
+      process.exit(1);
+    }
+    if (m.art?.battler) subjects.push({ id: m.id, label: `${m.name} (몬스터)`, key: m.art.battler, subject: monsterSubject(m), kind: 'creature', facing: 'left' });
+  }
+
+  const lines: string[] = [];
+  lines.push('# 포즈별 전투 입상 프롬프트 — 2D 전투 장면용');
+  lines.push('');
+  lines.push(`\`${['npx tsx scripts/art-report.ts', ...process.argv.slice(2)].join(' ')}\` 이 만든 파일이다. 직접 고치지 말 것.`);
+  lines.push('');
+  lines.push('전투 장면은 헌터를 **왼쪽(오른쪽을 봄)**, 몬스터를 **오른쪽(왼쪽을 봄)** 에 세운다.');
+  lines.push('포즈가 바뀔 때 그림이 바뀌므로, 다섯 장이 **같은 인물**로 보여야 한다.');
+  lines.push('');
+  lines.push('## 만드는 순서');
+  lines.push('');
+  lines.push('1. 한 인물마다 **새 대화창**을 연다.');
+  lines.push('2. **대기** 프롬프트로 첫 장을 만든다. 마음에 들 때까지 다시 뽑는다.');
+  lines.push('3. 같은 대화창에서 **공격 → 시전 → 피격 → 쓰러짐** 순서로 이어서 붙여 넣는다. (프롬프트가 "앞 그림과 같은 인물" 이라고 적혀 있다)');
+  lines.push('4. 받은 그림을 아래 파일 이름으로 `art-in/` 에 넣고 설치한다. 제미나이 그림은 검은 배경을 먼저 벗긴다.');
+  lines.push('');
+  lines.push('```bash');
+  lines.push('npx tsx scripts/import-art.ts');
+  lines.push('```');
+  lines.push('');
+  lines.push('포즈 그림은 없어도 된다. 없는 포즈는 대기 그림으로 대신하고, 움직임은 코드가 입힌다.');
+  lines.push('**대기 한 장만 넣어도** 지금의 상반신 그림이 전신으로 바뀐다.');
+  lines.push('');
+
+  for (const s of subjects) {
+    lines.push(`## ${s.label}`);
+    lines.push('');
+    for (const pose of POSES) {
+      const file = pose === 'idle' ? `${s.key}.png` : `${s.key}@${pose}.png`;
+      lines.push(`### ${POSE_LABEL[pose]} — \`art-in/${file}\``);
+      lines.push('');
+      lines.push('<details><summary>GPT</summary>');
+      lines.push('');
+      lines.push('```');
+      lines.push(gptPosePrompt(s.id, s.subject, s.kind, pose, s.facing));
+      lines.push('```');
+      lines.push('');
+      lines.push('</details>');
+      lines.push('');
+      lines.push('<details><summary>제미나이</summary>');
+      lines.push('');
+      lines.push('```');
+      lines.push(geminiPosePrompt(s.id, s.subject, s.kind, pose, s.facing));
+      lines.push('```');
+      lines.push('');
+      lines.push('</details>');
+      lines.push('');
+    }
+  }
+  const path = resolve(process.cwd(), out);
+  writeFileSync(path, `${lines.join('\n')}\n`);
+  console.log(`포즈 프롬프트 ${subjects.length * POSES.length}개를 ${path} 에 적었습니다.`);
+}
+
 function applyOnly(needed: Needed[]): Needed[] {
   const at = process.argv.indexOf('--only');
   if (at < 0) return needed;
@@ -382,6 +475,10 @@ function outPath(fallback: string): string {
 }
 
 function main(): void {
+  if (process.argv.includes('--poses')) {
+    writePosePack(outPath('docs/ART-PROMPTS-POSES.md'));
+    return;
+  }
   const needed = applyOnly(collect());
   const manifest = loadManifest();
   const missing = needed.filter((n) => !(n.key in manifest.entries));
