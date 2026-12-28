@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두부런 — 바이브 코딩 숏츠</title>
+<style>
+  @font-face { font-family: G11B; src: url(fonts/Galmuri11-Bold.woff2); }
+  @font-face { font-family: G14; src: url(fonts/Galmuri14.woff2); }
+  body { margin: 0; height: 100dvh; background: #33232b; color: #fff; font: 15px G14, sans-serif; display: flex; flex-direction: column; align-items: center; }
+  canvas { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; cursor: pointer; }
+  form { display: flex; gap: 12px; align-items: center; width: min(520px, 92vw); padding: 10px 0; }
+  input { flex: 1; accent-color: #ffd84a; }
+  button { font: inherit; min-width: 72px; padding: 8px 12px; border: 0; background: #ffd84a; color: #33232b; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #55c7b0; }
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<form onsubmit="return false"><button id="b" type="button">재생</button><input id="r" type="range" min="0" max="30" step="0.01" value="0" aria-label="재생 위치"><span id="s">0.0초</span></form>
+<script src="scene.js"></script>
+<script src="audio.js"></script>
+<script>
+  const $ = id => document.getElementById(id), ctx = $('c').getContext('2d');
+  let t = 0, ac, buf, src, t0 = 0;
+  const show = () => { Tofu.drawFrame(ctx, t); $('r').value = t; $('s').textContent = t.toFixed(1) + '초'; };
+  window.ready = Promise.all([document.fonts.load('96px G11B', '두부'), document.fonts.load('60px G14', '두부')]).then(show);
+  function stop() { if (src) { src.stop(); src = null; } $('b').textContent = '재생'; }
+  function play() {
+    if (!ac) { ac = new AudioContext(); const a = TofuAudio.synth(Tofu); buf = ac.createBuffer(1, a.data.length, a.rate); buf.copyToChannel(a.data, 0); }
+    ac.resume(); src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(ac.destination); src.start(0, t); t0 = ac.currentTime - t; $('b').textContent = '멈춤'; requestAnimationFrame(tick);
+  }
+  function tick() { if (!src) return; t = (ac.currentTime - t0) % Tofu.DUR; show(); requestAnimationFrame(tick); }
+  $('b').onclick = $('c').onclick = () => src ? stop() : play();
+  $('r').oninput = () => { stop(); t = +$('r').value; show(); };
+</script>
+</html>
