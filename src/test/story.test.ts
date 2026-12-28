@@ -10,6 +10,7 @@ import {
   chapterUnlocked,
   chaptersOf,
   formatStoryText,
+  parseLine,
   storyFlag,
   triggerWeight,
 } from '../core/story.ts';
@@ -49,6 +50,29 @@ describe('서사 콘텐츠', () => {
         // {name:은/는} 이 이미 이름을 포함한다 — 앞에 {name} 을 또 붙이면 이름이 두 번 나온다
         expect(p, chapter.id).not.toContain('{name}{name:');
       }
+    }
+  });
+});
+
+describe('대사 화자', () => {
+  it('`이름|대사` 를 화자와 본문으로 나눈다', () => {
+    expect(parseLine('강태호|“그거, 윤재 거다.”')).toEqual({ speaker: '강태호', text: '“그거, 윤재 거다.”' });
+    expect(parseLine('{name}|“비켜.”')).toEqual({ speaker: '{name}', text: '“비켜.”' });
+    expect(parseLine('그날 밤, 비가 왔다.')).toEqual({ speaker: null, text: '그날 밤, 비가 왔다.' });
+  });
+
+  it('따옴표로 시작하는 대사에는 모두 화자가 붙어 있다', () => {
+    for (const chapter of registry.stories.all()) {
+      for (const p of chapter.body) {
+        expect(/^[“"「]/.test(p), `${chapter.id}: ${p.slice(0, 20)} — 화자 없음`).toBe(false);
+      }
+    }
+  });
+
+  it('장 배경은 있는 게이트다', () => {
+    for (const chapter of registry.stories.all()) {
+      expect(chapter.scene, chapter.id).toBeDefined();
+      expect(registry.gates.has(chapter.scene ?? ''), chapter.id).toBe(true);
     }
   });
 });

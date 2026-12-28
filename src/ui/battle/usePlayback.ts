@@ -10,6 +10,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { find, type CombatState } from '../../core/combat.ts';
 import {
   applyEvent,
+  bossOf,
+  cutInTier,
   durationOf,
   startView,
   syncToEngine,
@@ -29,6 +31,8 @@ const BLANK: BattleView = {
   hitstop: false,
   played: 0,
   round: 1,
+  cutin: null,
+  bossId: null,
 };
 
 export interface Playback {
@@ -37,10 +41,20 @@ export interface Playback {
   playing: boolean;
   /** 남은 연출을 건너뛰고 결과로 점프한다 */
   skip: () => void;
+  /** 지금 컷인이 화면에 머무는 시간(ms, 배속 반영) — CSS 애니메이션 길이를 맞춘다 */
+  cutMs: number;
 }
 
-export function usePlayback(combat: CombatState | null, speed: number): Playback {
+export function usePlayback(
+  combat: CombatState | null,
+  speed: number,
+  /** 끄면 컷인 없이 진행한다 (설정) */
+  cutIns = true,
+): Playback {
   const [view, setView] = useState<BattleView>(BLANK);
+  const [cutMs, setCutMs] = useState(0);
+  const cuts = useRef(cutIns);
+  cuts.current = cutIns;
   const cursor = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const live = useRef(false);
@@ -63,6 +77,7 @@ export function usePlayback(combat: CombatState | null, speed: number): Playback
 
     live.current = true;
     const lookup = (id: string) => find(combat, id);
+    const boss = bossOf(combat);
 
     const step = (): void => {
       if (!live.current) return;
@@ -74,9 +89,15 @@ export function usePlayback(combat: CombatState | null, speed: number): Playback
       }
       cursor.current += 1;
       const at = cursor.current;
-      setView((v) => prunePopups(applyEvent({ ...v, played: at }, event, lookup), MAX_POPUPS));
+      const tier = cuts.current ? cutInTier(event, lookup, boss) : 'none';
+      setView((v) => {
+        const next = prunePopups(applyEvent({ ...v, played: at }, event, lookup), MAX_POPUPS);
+        return cuts.current ? next : { ...next, cutin: null };
+      });
       const prev = cursor.current >= 2 ? combat.log[cursor.current - 2] : undefined;
-      timer.current = setTimeout(step, durationOf(event, prev) / rate.current);
+      const ms = durationOf(event, prev, tier) / rate.current;
+      if (tier !== 'none') setCutMs(ms);
+      timer.current = setTimeout(step, ms);
     };
 
     step();
@@ -94,5 +115,5 @@ export function usePlayback(combat: CombatState | null, speed: number): Playback
     setView((v) => syncToEngine(v, combat));
   }, [combat]);
 
-  return { view, playing: view.played < logLength, skip };
+  return { view, playing: view.played < logLength, skip, cutMs };
 }

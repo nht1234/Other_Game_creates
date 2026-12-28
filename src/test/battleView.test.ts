@@ -21,7 +21,7 @@ import { currentStats } from '../core/combatant.ts';
 import { spawnMonster } from '../core/monster.ts';
 import { registry } from '../core/registry.ts';
 import { makeStats } from '../core/types.ts';
-import { applyEvent, durationOf, startView, syncToEngine } from '../ui/battle/view.ts';
+import { applyEvent, cutInTier, durationOf, startView, syncToEngine } from '../ui/battle/view.ts';
 
 function fighter(overrides: Partial<Combatant> = {}): Combatant {
   const c: Combatant = {
@@ -239,5 +239,52 @@ describe('로그 되먹이기', () => {
 
   it('게이지 최대치는 양수다', () => {
     expect(GAUGE_MAX).toBeGreaterThan(0);
+  });
+});
+
+describe('컷인', () => {
+  beforeEach(() => registerContent({ force: true }));
+
+  const lookupOf = (units: Combatant[]) => (id: string) => units.find((u) => u.id === id);
+
+  it('흔한 기술과 기본 공격에는 컷인이 없다', () => {
+    const hero = fighter();
+    const look = lookupOf([hero]);
+    expect(cutInTier({ type: 'skill', actorId: 'player', skillId: 'basic_attack', text: '' }, look, null)).toBe('none');
+    expect(cutInTier({ type: 'skill', actorId: 'player', skillId: 'slash', text: '' }, look, null)).toBe('none');
+  });
+
+  it('C급 이상 기술은 컷인, A급 이상은 필살기', () => {
+    const hero = fighter({ skills: ['executioner', 'judgment_cut'] });
+    const look = lookupOf([hero]);
+    expect(cutInTier({ type: 'skill', actorId: 'player', skillId: 'executioner', text: '' }, look, null)).toBe('skill');
+    expect(cutInTier({ type: 'skill', actorId: 'player', skillId: 'judgment_cut', text: '' }, look, null)).toBe('ultimate');
+  });
+
+  it('보스가 있으면 전투 시작이 보스 등장이 되고, 보스 기술에도 컷인이 붙는다', () => {
+    const boss = spawnMonster(registry.monsters.require('gate_sovereign'), { instanceId: 'b1' });
+    const mob = spawnMonster(registry.monsters.require('goblin'), { instanceId: 'm1' });
+    const look = lookupOf([boss, mob]);
+    expect(cutInTier({ type: 'battle-start', text: '' }, look, 'b1')).toBe('boss');
+    expect(cutInTier({ type: 'battle-start', text: '' }, look, null)).toBe('none');
+    const bossSkill = boss.skills.find((s) => s !== 'basic_attack') ?? 'basic_attack';
+    expect(cutInTier({ type: 'skill', actorId: 'b1', skillId: bossSkill, text: '' }, look, 'b1')).toBe('skill');
+    expect(cutInTier({ type: 'skill', actorId: 'm1', skillId: mob.skills[0] ?? 'basic_attack', text: '' }, look, 'b1')).toBe('none');
+  });
+
+  it('컷인이 붙은 사건은 그만큼 오래 보여 준다', () => {
+    const event = { type: 'skill', actorId: 'player', skillId: 'judgment_cut', text: '' } as const;
+    expect(durationOf(event, undefined, 'ultimate')).toBeGreaterThan(durationOf(event));
+  });
+
+  it('보스 전투의 시작 스냅샷은 보스를 기억하고, 엔진 동기화는 컷인을 걷는다', () => {
+    const hero = fighter();
+    const boss = spawnMonster(registry.monsters.require('gate_sovereign'), { instanceId: 'b1' });
+    const state = createCombat([hero], [boss], 'cut-seed');
+    const view = startView(state);
+    expect(view.bossId).toBe('b1');
+    const after = applyEvent(view, { type: 'battle-start', text: '보스' }, (id) => find(state, id));
+    expect(after.cutin?.tier).toBe('boss');
+    expect(syncToEngine(after, state).cutin).toBeNull();
   });
 });

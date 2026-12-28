@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { GameState } from '../core/game.ts';
 import { deleteSave, exportSave, importSave, isUsingTemporaryStorage } from '../core/save.ts';
 import { Bar, RankBadge } from './components/Bars.tsx';
+import { Moments } from './components/Moments.tsx';
 import { Awakening } from './screens/Awakening.tsx';
 import { Gates } from './screens/Gates.tsx';
 import { Inventory } from './screens/Inventory.tsx';
@@ -36,12 +37,17 @@ export function App(): React.ReactElement {
       <TopBar game={game} />
 
       <main className="app__main">
-        {tab === 'gates' && <Gates game={game} />}
-        {tab === 'status' && <Status game={game} />}
-        {tab === 'skills' && <Skills game={game} />}
-        {tab === 'inventory' && <Inventory game={game} />}
-        {tab === 'system' && <System game={game} />}
+        {/* 탭을 바꿀 때마다 새로 마운트해 들어오는 연출을 다시 튼다 */}
+        <div key={tab} className="screen-enter">
+          {tab === 'gates' && <Gates game={game} />}
+          {tab === 'status' && <Status game={game} />}
+          {tab === 'skills' && <Skills game={game} />}
+          {tab === 'inventory' && <Inventory game={game} />}
+          {tab === 'system' && <System game={game} />}
+        </div>
       </main>
+
+      <Moments game={game} />
 
       <nav className="app__tabs">
         {TABS.map((item) => (
@@ -127,6 +133,18 @@ function PresentationSettings(): React.ReactElement {
         hint="맞은 자리에 숫자가 떠오릅니다."
         on={prefs.damageNumbers}
         onToggle={() => setPref('damageNumbers', !prefs.damageNumbers)}
+      />
+      <Toggle
+        label="컷인"
+        hint="큰 기술과 보스 등장 때 화면을 가로지르는 연출이 나옵니다."
+        on={prefs.cutIns}
+        onToggle={() => setPref('cutIns', !prefs.cutIns)}
+      />
+      <Toggle
+        label="대사 타이핑"
+        hint="서사 대사가 한 글자씩 나옵니다. 끄면 문장이 한 번에 나옵니다."
+        on={prefs.typewriter}
+        onToggle={() => setPref('typewriter', !prefs.typewriter)}
       />
       <Toggle
         label="화면 흔들림"

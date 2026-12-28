@@ -8,6 +8,7 @@ import { App } from './ui/App.tsx';
 import { loadPrefs } from './ui/prefs.ts';
 import { store } from './ui/store.ts';
 import './ui/styles.css';
+import './ui/anime.css';
 
 async function boot(): Promise<void> {
   registerContent();

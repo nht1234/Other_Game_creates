@@ -39,6 +39,22 @@ export interface StoryChapter {
    * 따옴표(“ 또는 「)로 시작하는 문단은 대사로 그린다.
    */
   body: string[];
+  /** 배경으로 깔 게이트 ID — 비주얼노벨 화면이 그 게이트의 그림을 쓴다 */
+  scene?: string;
+}
+
+/** 한 문단을 화자와 본문으로 나눈다. `강태호|“…”` → { speaker: '강태호', text: '“…”' } */
+export interface StoryLine {
+  speaker: string | null;
+  text: string;
+}
+
+const SPEAKER = /^([^|“"「\n]{1,16})\|([\s\S]*)$/;
+
+export function parseLine(paragraph: string): StoryLine {
+  const m = SPEAKER.exec(paragraph);
+  if (!m) return { speaker: null, text: paragraph };
+  return { speaker: (m[1] ?? '').trim() || null, text: m[2] ?? '' };
 }
 
 /** 이 상태에서 열렸는지 판단하는 데 필요한 것만 */

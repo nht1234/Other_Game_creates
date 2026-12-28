@@ -71,6 +71,8 @@ npx tsx scripts/tune-pressure.ts S A 40        # 게이트별 적 배율(gates.t
      연출이 끝난 뒤 `settleCombat(state)` 를 부른다.
    - 연출 유무와 상관없이 게임이 성립해야 한다. `설정 → 전투 연출 → 즉시` 로
      전부 꺼도 진행에 문제가 없어야 한다.
+   - 컷인을 붙일지는 `ui/battle/view.ts` 의 `cutInTier` 하나가 정한다. 화면과 재생 시간이 같은 판단을 쓴다.
+   - 보이는 방식(애니풍 연출·테마)은 `ui/anime.css` 에 모은다. 기능 배치는 `ui/styles.css`.
 
 11. 커밋 전에 `npm test` 와 `npm run build` 가 모두 통과해야 한다.
 

@@ -20,6 +20,10 @@ export interface Prefs {
   screenShake: boolean;
   /** 피해 숫자 표시 */
   damageNumbers: boolean;
+  /** 큰 기술·보스 등장 컷인 */
+  cutIns: boolean;
+  /** 서사 대사를 한 글자씩 */
+  typewriter: boolean;
 }
 
 const DEFAULTS: Prefs = {
@@ -27,6 +31,8 @@ const DEFAULTS: Prefs = {
   skipBattleAnim: false,
   screenShake: true,
   damageNumbers: true,
+  cutIns: true,
+  typewriter: true,
 };
 
 let current: Prefs = { ...DEFAULTS };
@@ -53,6 +59,8 @@ export function loadPrefs(): void {
       skipBattleAnim: parsed.skipBattleAnim === true,
       screenShake: parsed.screenShake !== false,
       damageNumbers: parsed.damageNumbers !== false,
+      cutIns: parsed.cutIns !== false,
+      typewriter: parsed.typewriter !== false,
     };
     emit();
   } catch {

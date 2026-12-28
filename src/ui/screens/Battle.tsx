@@ -23,14 +23,14 @@ import { EffectIcons } from '../components/EffectIcons.tsx';
 import { store } from '../store.ts';
 import { BATTLE_SPEEDS, setPref, usePrefs } from '../prefs.ts';
 import { usePlayback } from '../battle/usePlayback.ts';
-import type { BattleView, UnitMotion, VisualUnit } from '../battle/view.ts';
+import type { BattleView, CutIn, UnitMotion, VisualUnit } from '../battle/view.ts';
 
 export function Battle({ game }: { game: GameState }): React.ReactElement | null {
   const run = game.run;
   const combat = run?.combat ?? null;
   const prefs = usePrefs();
   const speed = prefs.skipBattleAnim ? 1000 : prefs.battleSpeed;
-  const { view, playing, skip } = usePlayback(combat, speed);
+  const { view, playing, skip, cutMs } = usePlayback(combat, speed, prefs.cutIns && !prefs.skipBattleAnim);
   const [picked, setPicked] = useState<string | null>(null);
 
   // 연출이 끝난 뒤에야 보상을 정산한다 (act는 deferSettle로 미뤄 뒀다)
@@ -170,6 +170,10 @@ export function Battle({ game }: { game: GameState }): React.ReactElement | null
           />
         )}
 
+        {view.cutin && playing && (
+          <CutInLayer cut={view.cutin} unit={combat.combatants.find((c) => c.id === view.cutin?.actorId)} ms={cutMs} />
+        )}
+
         {playing && <span className="stage__skip">탭하면 건너뜀</span>}
       </div>
 
@@ -183,6 +187,51 @@ export function Battle({ game }: { game: GameState }): React.ReactElement | null
       )}
 
       <BattleLog combat={combat} played={view.played} />
+    </div>
+  );
+}
+
+/**
+ * 컷인 — 기술명이 박힌 띠가 화면을 가로지른다.
+ *
+ * 길이는 재생 시간(ms)에 맞춘다. 배속을 올리면 같이 빨라지고, 즉시 모드나
+ * 설정에서 끄면 아예 그리지 않는다. 엔진은 아무것도 모른다.
+ */
+function CutInLayer({ cut, unit, ms }: { cut: CutIn; unit?: Combatant; ms: number }): React.ReactElement {
+  const tint = ELEMENT_TINT[cut.element];
+  const label = cut.tier === 'boss' ? 'WARNING' : cut.tier === 'ultimate' ? '필살' : cut.side === 'enemy' ? '적의 기술' : 'SKILL';
+  return (
+    <div
+      key={cut.key}
+      className={`cutin cutin--${cut.tier} cutin--${cut.side}`}
+      style={{ '--cut-ms': `${Math.max(240, Math.round(ms))}ms`, '--cut-tint': tint } as React.CSSProperties}
+      aria-hidden="true"
+    >
+      {cut.tier === 'ultimate' && <span className="cutin__dim" />}
+      {cut.tier === 'boss' && (
+        <>
+          <span className="cutin__tape cutin__tape--top">{'WARNING · BOSS · '.repeat(8)}</span>
+          <span className="cutin__tape cutin__tape--bottom">{'WARNING · BOSS · '.repeat(8)}</span>
+        </>
+      )}
+      <div className="cutin__band">
+        <span className="cutin__lines" />
+        {unit && (
+          <Art
+            refs={unit.art}
+            slot="portrait"
+            glyph={unit.glyph ?? (unit.side === 'party' ? '🧍' : '👾')}
+            tint={unit.side === 'enemy' ? hashTint(unit.sourceId) : 'var(--accent)'}
+            label={unit.name}
+            className="cutin__face"
+          />
+        )}
+        <div className="cutin__text">
+          <span className="cutin__label">{label}</span>
+          <strong className="cutin__title">{cut.title}</strong>
+          {unit && cut.tier !== 'boss' && <span className="cutin__who">{unit.name}</span>}
+        </div>
+      </div>
     </div>
   );
 }

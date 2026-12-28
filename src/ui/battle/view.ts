@@ -10,6 +10,9 @@
  */
 
 import type { CombatEvent, CombatState } from '../../core/combat.ts';
+import { lookupSkill } from '../../core/combat.ts';
+import { registry } from '../../core/registry.ts';
+import { RANK_ORDER } from '../../core/types.ts';
 import { maxHp, maxMp } from '../../core/combatant.ts';
 import type { Combatant } from '../../core/combatant.ts';
 import type { ActiveEffect } from '../../core/effects.ts';
@@ -58,6 +61,25 @@ export interface Banner {
   tone: 'skill' | 'victory' | 'defeat' | 'boss';
 }
 
+/**
+ * 컷인 — 큰 기술을 쓰는 순간 화면을 가로지르는 띠.
+ *
+ *   skill    중간 기술: 초상화가 미끄러져 들어오고 기술명이 박힌다
+ *   ultimate 필살기(A급 이상): 화면이 어두워지고 한 박자 멈춘다
+ *   boss     보스 등장: 경고 띠와 보스 이름
+ */
+export type CutTier = 'none' | 'skill' | 'ultimate' | 'boss';
+
+export interface CutIn {
+  key: number;
+  tier: Exclude<CutTier, 'none'>;
+  actorId: string;
+  side: 'party' | 'enemy';
+  /** 띠에 크게 박히는 글자 (기술명이나 보스 이름) */
+  title: string;
+  element: Element;
+}
+
 export interface BattleView {
   units: Record<string, VisualUnit>;
   /** 지금 행동 중인 개체 */
@@ -74,6 +96,10 @@ export interface BattleView {
   played: number;
   /** 재생 시점의 라운드. 엔진 값을 그대로 쓰면 연출보다 앞서간다. */
   round: number;
+  /** 지금 재생 중인 컷인 — 다음 사건이 오면 걷힌다 */
+  cutin: CutIn | null;
+  /** 이 전투의 보스 (등장 연출용). 없으면 null */
+  bossId: string | null;
 }
 
 export function snapshot(state: CombatState): Record<string, VisualUnit> {
@@ -103,8 +129,46 @@ export function emptyView(state: CombatState): BattleView {
     hitstop: false,
     played: state.log.length,
     round: state.round,
+    cutin: null,
+    bossId: bossOf(state),
   };
 }
+
+/** 이 전투에서 등장 연출을 받을 보스 */
+export function bossOf(state: CombatState): string | null {
+  const boss = state.combatants.find((c) => c.side === 'enemy' && registry.monsters.get(c.sourceId)?.boss);
+  return boss?.id ?? null;
+}
+
+/**
+ * 이 사건에 컷인을 붙일지.
+ *
+ * 매 턴 띠가 지나가면 금방 지친다. 그래서
+ *   - 아군: 재사용 대기 3턴 이상이거나 C급 이상 기술만. A급 이상은 필살기.
+ *   - 적: 보스의 기술만.
+ *   - 보스가 있는 전투의 시작은 보스 등장.
+ */
+export function cutInTier(
+  event: CombatEvent,
+  lookup: (id: string) => Combatant | undefined,
+  bossId: string | null,
+): CutTier {
+  if (event.type === 'battle-start') return bossId ? 'boss' : 'none';
+  if (event.type !== 'skill') return 'none';
+  if (event.skillId === 'basic_attack' || event.skillId === 'defend') return 'none';
+  const skill = lookupSkill(event.skillId);
+  const actor = lookup(event.actorId);
+  if (!skill || !actor) return 'none';
+  if (actor.side === 'enemy') {
+    return registry.monsters.get(actor.sourceId)?.boss ? 'skill' : 'none';
+  }
+  if (RANK_ORDER[skill.rank] >= RANK_ORDER.A) return 'ultimate';
+  if (RANK_ORDER[skill.rank] >= RANK_ORDER.C || (skill.cooldown ?? 0) >= 3) return 'skill';
+  return 'none';
+}
+
+/** 컷인이 차지하는 시간(ms, 1배속 기준) */
+export const CUT_MS: Record<CutTier, number> = { none: 0, skill: 1050, ultimate: 1650, boss: 1900 };
 
 /** 전투 시작 지점. 여기서부터 로그를 하나씩 되먹인다. */
 export function startView(state: CombatState): BattleView {
@@ -130,6 +194,8 @@ export function startView(state: CombatState): BattleView {
     hitstop: false,
     played: 0,
     round: 1,
+    cutin: null,
+    bossId: bossOf(state),
   };
 }
 
@@ -139,7 +205,8 @@ export function startView(state: CombatState): BattleView {
  * prev를 받는 이유는 연타 때문이다. 같은 대상에게 연속으로 꽂히는 타격은
  * 한 대 한 대 같은 간격을 주면 늘어진다. 뒤쪽을 짧게 끊어 한 묶음으로 읽히게 한다.
  */
-export function durationOf(event: CombatEvent, prev?: CombatEvent): number {
+export function durationOf(event: CombatEvent, prev?: CombatEvent, cut: CutTier = 'none'): number {
+  if (cut !== 'none') return CUT_MS[cut];
   if (
     event.type === 'damage' &&
     prev?.type === 'damage' &&
@@ -201,6 +268,8 @@ export function applyEvent(
   lookup: (id: string) => Combatant | undefined,
 ): BattleView {
   const units = { ...view.units };
+  const tier = cutInTier(event, lookup, view.bossId);
+  let cutin: CutIn | null = null;
   const popups = [...view.popups];
   let banner = view.banner;
   let actorId = view.actorId;
@@ -219,9 +288,15 @@ export function applyEvent(
   };
 
   switch (event.type) {
-    case 'battle-start':
+    case 'battle-start': {
       banner = { key: ++popupSeq, text: event.text, tone: 'boss' };
+      const boss = view.bossId ? lookup(view.bossId) : undefined;
+      if (tier === 'boss' && boss) {
+        cutin = { key: ++popupSeq, tier: 'boss', actorId: boss.id, side: 'enemy', title: boss.name, element: 'shadow' };
+        banner = null;
+      }
       break;
+    }
 
     case 'round':
       round = event.round;
@@ -250,6 +325,13 @@ export function applyEvent(
       // 기본 공격처럼 흔한 행동까지 배너를 띄우면 피로하다
       if (skill !== 'basic_attack' && skill !== 'defend') {
         banner = { key: ++popupSeq, text: event.text, tone: 'skill' };
+      }
+      const actor = lookup(event.actorId);
+      const def = lookupSkill(skill);
+      if (tier !== 'none' && tier !== 'boss' && actor && def) {
+        cutin = { key: ++popupSeq, tier, actorId: actor.id, side: actor.side, title: def.name, element: def.element };
+        // 컷인이 기술명을 크게 보여 주므로 작은 배너는 겹쳐 띄우지 않는다
+        banner = null;
       }
       break;
     }
@@ -391,7 +473,7 @@ export function applyEvent(
   }
 
   // 섬광은 새로 난 것만 남긴다. 그대로 끌고 가면 계속 번쩍인다.
-  return { ...view, units, popups, banner, actorId, round, shake, flash, hitstop };
+  return { ...view, units, popups, banner, actorId, round, shake, flash, hitstop, cutin };
 }
 
 /** 재생이 끝난 뒤 엔진의 최종 상태로 맞춘다. 누적 오차를 여기서 정리한다. */
@@ -405,6 +487,7 @@ export function syncToEngine(view: BattleView, state: CombatState): BattleView {
     hitstop: false,
     played: state.log.length,
     round: state.round,
+    cutin: null,
   };
 }
 
