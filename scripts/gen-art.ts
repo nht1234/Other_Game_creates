@@ -133,6 +133,27 @@ function collect(): Job[] {
     );
   }
 
+  // 대화 인물 — 헌터와 같은 사람 그림, 계열 색을 빌려 쓴다
+  for (const c of registry.characters.all()) {
+    const fig = c.figure ?? { hair: 'short', prop: 'none', palette: 'blade' };
+    const spec: CreatureSpec = {
+      id: `char:${c.id}`,
+      name: c.name,
+      family: 'humanoid',
+      rank: 'C',
+      element: CLASS_ELEMENT[fig.palette] ?? 'physical',
+      prop: fig.prop,
+      hair: fig.hair,
+      classId: fig.palette,
+    };
+    add(
+      c.art,
+      (slot) => (slot === 'portrait' ? portraitSvg(spec) : slot === 'battler' ? battlerSvg(spec) : null),
+      `${c.look ?? 'modern-day Korean person'}, modern-day South Korean gate hunter world`,
+      'character',
+    );
+  }
+
   for (const m of registry.monsters.all()) {
     const spec: CreatureSpec = {
       id: m.id,

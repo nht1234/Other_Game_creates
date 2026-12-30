@@ -1153,6 +1153,54 @@
       },
       "prompt": "a modern Korean city street at dusk: a glass hunter association tower on the left, a guarded gate rift in a plaza at the centre, a small shop with a striped awning and an infirmary with a red cross on the right, wide establishing shot of the location, empty of people, eye-level camera, detailed anime background art, matte painting, deep perspective with distinct foreground, midground and far layers, volumetric god rays, atmospheric haze, airborne dust and particles, environmental storytelling through props, debris and wear, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
       "credit": "procedural svg · scripts/gen-art.ts"
+    },
+    "char/harin/portrait": {
+      "default": {
+        "kind": "still",
+        "src": "char/harin/portrait.svg"
+      },
+      "prompt": "young Korean woman in her mid-twenties, hunter association staff uniform with lanyard ID card, neat low ponytail, holding a coffee cup and a clipboard, bright professional smile, modern-day South Korean gate hunter world, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "credit": "procedural svg · scripts/gen-art.ts"
+    },
+    "char/taeho/portrait": {
+      "default": {
+        "kind": "still",
+        "src": "char/taeho/portrait.svg"
+      },
+      "prompt": "weathered Korean swordsman in his early fifties, short greying hair, stubble, old faded hunter association jacket, katana in a worn scabbard, unlit cigarette, tired sharp eyes, modern-day South Korean gate hunter world, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "credit": "procedural svg · scripts/gen-art.ts"
+    },
+    "char/seojin/portrait": {
+      "default": {
+        "kind": "still",
+        "src": "char/seojin/portrait.svg"
+      },
+      "prompt": "composed Korean woman in her early forties, long black hair loosely tied, rimless glasses, white lab coat over a dark turtleneck, faint burn scars on her fingertips, holding a tablet with readings, modern-day South Korean gate hunter world, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "credit": "procedural svg · scripts/gen-art.ts"
+    },
+    "char/dongcheol/portrait": {
+      "default": {
+        "kind": "still",
+        "src": "char/dongcheol/portrait.svg"
+      },
+      "prompt": "big broad-shouldered Korean man in his late fifties, buzz cut, warm grin, rescue team vest over a thermal shirt, mechanical prosthetic left arm, carrying a folded blanket and a thermos, modern-day South Korean gate hunter world, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "credit": "procedural svg · scripts/gen-art.ts"
+    },
+    "char/ryu/portrait": {
+      "default": {
+        "kind": "still",
+        "src": "char/ryu/portrait.svg"
+      },
+      "prompt": "lean androgynous Korean person in their late twenties, messy dark hair under a black hood, silver earrings, lazy smile that does not reach the eyes, black streetwear, a knife spinning between fingers, modern-day South Korean gate hunter world, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "credit": "procedural svg · scripts/gen-art.ts"
+    },
+    "char/soyeon/portrait": {
+      "default": {
+        "kind": "still",
+        "src": "char/soyeon/portrait.svg"
+      },
+      "prompt": "gentle elderly Korean woman in her late sixties, silver hair in a low bun, soft cardigan over a white healer coat, holding a teacup, kind eyes with a hard steady gaze, modern-day South Korean gate hunter world, bust portrait, chest up, three-quarter view, looking at the viewer, simple dark gradient background, soft gradient on skin, large expressive anime eyes with layered iris and specular highlights, glossy hair with angel-ring highlight, detailed costume with straps, buckles and fabric folds, painterly digital illustration, soft airbrushed rendering with sharp accent shadows, dark low-key palette, deep shadows, average value kept low, cool night key light with warm city glow as the only accent, high contrast between the lit rim and the dark mass, anime key visual, modern Japanese TV anime production quality, light novel adaptation art style, strong rim light, cinematic contrast, modern urban fantasy, present-day South Korea gate-hunter setting, highly detailed, official artwork, masterpiece",
+      "credit": "procedural svg · scripts/gen-art.ts"
     }
   }
 }

@@ -34,8 +34,10 @@ import { BALANCE } from './formulas.ts';
 import { w } from './korean.ts';
 import { chapterUnlocked, storyFlag, unreadChapters } from './story.ts';
 import type { StoryChapter } from './story.ts';
+import type { ChatThread } from './chat.ts';
+import { CHAT_LOG_MAX, greetingFor, newsSince, snapshotOf } from './chat.ts';
 
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 
 /**
  * 경험치 급증 게이트 — '과포화'.
@@ -74,6 +76,8 @@ export interface GameState {
 
   /** 스토리/업적 플래그 */
   flags: Record<string, number | boolean | string>;
+  /** 인물 ID → 대화 기록 */
+  chats: Record<string, ChatThread>;
   /** 최근 알림 로그 (최대 200줄) */
   log: string[];
   stats: {
@@ -110,6 +114,7 @@ export function createGame(params: NewGameParams): GameState {
     run: null,
     surgeGates: [],
     flags: {},
+    chats: {},
     log: [],
     stats: {
       battlesWon: 0,
@@ -767,6 +772,46 @@ export function reevaluate(state: GameState): Rank | null {
 /** 열렸지만 아직 읽지 않은 장 */
 export function pendingStory(state: GameState): StoryChapter[] {
   return unreadChapters(state);
+}
+
+// ---------------------------------------------------------------------------
+// 인물과의 대화 — 기록만 여기서. AI 호출은 화면(ui/ai.ts)의 일이다.
+// ---------------------------------------------------------------------------
+
+/**
+ * 대화창을 연다. 처음이면 첫마디를 남기고, 아니면 지난 대화 뒤로 있었던 일을 한 줄로 남긴다.
+ * 돌려주는 값: 새로 생긴 소식 (없으면 빈 배열). 소식이 있으면 화면이 인물의 반응을 받아 온다.
+ */
+export function chatOpen(state: GameState, charId: string): string[] {
+  const def = registry.characters.get(charId);
+  if (!def) return [];
+  const thread = state.chats[charId];
+  if (!thread) {
+    state.chats[charId] = {
+      log: [{ from: 'char', text: greetingFor(def, state), at: Date.now() }],
+      seen: snapshotOf(state),
+    };
+    return [];
+  }
+  const news = newsSince(state, thread.seen);
+  thread.seen = snapshotOf(state);
+  if (news.length > 0) chatPost(state, charId, 'news', news.join('\n'));
+  return news;
+}
+
+/** 대화 한 줄을 남긴다 */
+export function chatPost(state: GameState, charId: string, from: 'me' | 'char' | 'news', text: string): void {
+  const body = text.trim();
+  if (!body || !registry.characters.get(charId)) return;
+  const thread = (state.chats[charId] ??= { log: [], seen: snapshotOf(state) });
+  thread.log.push({ from, text: body.slice(0, 2000), at: Date.now() });
+  if (thread.log.length > CHAT_LOG_MAX) thread.log.splice(0, thread.log.length - CHAT_LOG_MAX);
+  state.updatedAt = Date.now();
+}
+
+/** 대화 기록을 지운다 (처음 만난 것처럼) */
+export function chatReset(state: GameState, charId: string): void {
+  delete state.chats[charId];
 }
 
 /** 장을 읽었다. 열리지 않은 장은 읽을 수 없다. */

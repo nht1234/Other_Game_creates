@@ -6,9 +6,12 @@ import { deleteSave, exportSave, importSave, isUsingTemporaryStorage } from '../
 import { Bar, RankBadge } from './components/Bars.tsx';
 import { Moments } from './components/Moments.tsx';
 import { gateThemeClass, gateThemeVars } from './gateTheme.tsx';
+import { HUB } from '../content/world.ts';
 import { registry } from '../core/registry.ts';
 import { Awakening } from './screens/Awakening.tsx';
 import { Gates } from './screens/Gates.tsx';
+import { Chat } from './screens/Chat.tsx';
+import { chatAttention } from '../core/chat.ts';
 import { Inventory } from './screens/Inventory.tsx';
 import { Skills } from './screens/Skills.tsx';
 import { Status } from './screens/Status.tsx';
@@ -16,10 +19,11 @@ import { store, useGame } from './store.ts';
 import { BATTLE_SPEEDS, setPref, usePrefs } from './prefs.ts';
 import { currentDerived } from '../core/hunter.ts';
 
-type Tab = 'gates' | 'status' | 'skills' | 'inventory' | 'system';
+type Tab = 'gates' | 'chat' | 'status' | 'skills' | 'inventory' | 'system';
 
 const TABS: { id: Tab; label: string; glyph: string }[] = [
   { id: 'gates', label: '게이트', glyph: '🌀' },
+  { id: 'chat', label: '대화', glyph: '💬' },
   { id: 'status', label: '헌터', glyph: '🧬' },
   { id: 'skills', label: '스킬', glyph: '✦' },
   { id: 'inventory', label: '장비', glyph: '🎒' },
@@ -38,10 +42,13 @@ export function App(): React.ReactElement {
   if (!game) return <Awakening />;
 
   const inCombat = game.run?.phase === 'combat';
+  const chatCount = chatAttention(game).length;
   // 게이트 안에 있는 동안은 앱 전체가 그 게이트의 테마를 입는다
   const runGate = game.run ? registry.gates.get(game.run.gateId) : undefined;
-  const runTheme = gateThemeClass(runGate?.ui);
-  const runVars = gateThemeVars(runGate?.ui);
+  // 거리에 있을 때는 거리 테마
+  const theme = runGate?.ui ?? HUB.ui;
+  const runTheme = gateThemeClass(theme);
+  const runVars = gateThemeVars(theme);
 
   return (
     <div className={`app ${runTheme}`} style={runVars}>
@@ -51,6 +58,7 @@ export function App(): React.ReactElement {
         {/* 탭을 바꿀 때마다 새로 마운트해 들어오는 연출을 다시 튼다 */}
         <div key={tab} className="screen-enter">
           {tab === 'gates' && <Gates game={game} />}
+          {tab === 'chat' && <Chat game={game} />}
           {tab === 'status' && <Status game={game} />}
           {tab === 'skills' && <Skills game={game} />}
           {tab === 'inventory' && <Inventory game={game} />}
@@ -72,6 +80,7 @@ export function App(): React.ReactElement {
           >
             <span aria-hidden="true">{item.glyph}</span>
             <span>{item.label}</span>
+            {item.id === 'chat' && chatCount > 0 && <em className="tab__dot">{chatCount}</em>}
             {item.id === 'status' && game.hunter.statPoints > 0 && <em className="tab__dot">{game.hunter.statPoints}</em>}
             {item.id === 'skills' && game.hunter.skillPoints > 0 && <em className="tab__dot">{game.hunter.skillPoints}</em>}
           </button>

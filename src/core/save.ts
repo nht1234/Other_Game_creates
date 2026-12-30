@@ -18,6 +18,11 @@ type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
 const MIGRATIONS: Record<number, Migration> = {
   /**
+   * v6 → v7: 인물과의 대화가 생겼다. 빈 대화 목록을 넣는다.
+   */
+  6: (data) => ({ ...data, chats: data.chats ?? {}, version: 7 }),
+
+  /**
    * v5 → v6: 스킬 강화와 장비 슬롯 강화가 생겼다. 헌터에 단계 기록을 0으로 채운다.
    */
   5: (data) => {

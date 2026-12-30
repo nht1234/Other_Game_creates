@@ -30,6 +30,7 @@ npx tsx scripts/tune-pressure.ts S A 40        # 게이트별 적 배율(gates.t
 1. **콘텐츠를 추가할 때는 `src/content/` 의 데이터만 고친다.**
    몬스터·스킬·아이템·게이트·클래스·상태이상·직업별 서사(`stories.ts`) 모두 데이터 주도다.
    게이트를 추가하면 화면 테마 `ui` (테두리·입자·색·분위기)도 함께 넣는다.
+   대화 인물은 `characters.ts` — 성격·말투·배경·숨긴 것과 첫마디, AI가 없을 때의 대사까지 넣는다.
    엔진(`src/core/`)을 고쳐야 한다면, 정말로 새로운 **메커니즘**인지 먼저 따진다.
 
 2. **`src/core/` 에 DOM이나 React를 들이지 않는다.** 순수 TypeScript로 유지한다.
@@ -77,6 +78,9 @@ npx tsx scripts/tune-pressure.ts S A 40        # 게이트별 적 배율(gates.t
    - 보이는 방식(애니풍 연출·테마)은 `ui/anime.css` 에 모은다. 기능 배치는 `ui/styles.css`.
 
 11. 커밋 전에 `npm test` 와 `npm run build` 가 모두 통과해야 한다.
+
+12. **AI 호출은 `ui/ai.ts` 하나로만 한다.** 엔진(`core/chat.ts`)은 프롬프트만 만든다.
+   AI가 없어도(`npm run dev`, 다른 호스팅) 대화는 준비된 대사로 돌아야 한다.
 
 ## 문서
 

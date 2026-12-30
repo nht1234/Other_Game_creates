@@ -14,6 +14,7 @@ import type { HunterClassDef } from './hunter.ts';
 import type { QuestDef } from './quests.ts';
 import type { ShopGood } from './shop.ts';
 import type { StoryChapter } from './story.ts';
+import type { CharacterDef } from './chat.ts';
 
 export class Table<T extends { id: string }> {
   private map = new Map<string, T>();
@@ -68,6 +69,7 @@ export const registry = {
   quests: new Table<QuestDef>('협회 의뢰'),
   shopGoods: new Table<ShopGood>('매점 매물'),
   stories: new Table<StoryChapter>('서사'),
+  characters: new Table<CharacterDef>('인물'),
 };
 
 export function clearRegistry(): void {
@@ -81,6 +83,13 @@ export function clearRegistry(): void {
 export function validateContent(): string[] {
   const problems: string[] = [];
   const note = (msg: string) => problems.push(msg);
+
+  for (const c of registry.characters.all()) {
+    if (c.classId && !registry.classes.has(c.classId)) note(`인물 '${c.id}' 의 계열 '${c.classId}' 가 없습니다`);
+    if (c.classId && !registry.stories.has(`${c.classId}_${c.storyChapter ?? 0}`)) {
+      note(`인물 '${c.id}' 가 등장하는 장 '${c.classId}_${c.storyChapter ?? 0}' 이 없습니다`);
+    }
+  }
 
   for (const skill of registry.skills.all()) {
     for (const app of skill.applies ?? []) {

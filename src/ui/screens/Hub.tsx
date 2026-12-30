@@ -18,6 +18,8 @@ import type { GameState } from '../../core/game.ts';
 import { currentDerived } from '../../core/hunter.ts';
 import { registry } from '../../core/registry.ts';
 import { Art } from '../components/Art.tsx';
+import { StoryReader } from '../components/Story.tsx';
+import { GateFxLayer, gateThemeClass, gateThemeVars } from '../gateTheme.tsx';
 import { Bar } from '../components/Bars.tsx';
 import { usePrefs } from '../prefs.ts';
 import { store } from '../store.ts';
@@ -40,6 +42,9 @@ export function Hub({
   const [open, setOpen] = useState<HubPlaceId | null>(null);
   const [walkTo, setWalkTo] = useState<number | null>(null);
   const pan = useRef<HTMLDivElement>(null);
+  const [reading, setReading] = useState<string | null>(null);
+  const nextChapter = pendingStory(game)[0];
+  const period = timeOfDay(new Date().getHours());
 
   // 좁은 화면에서는 거리가 옆으로 넘친다 — 처음엔 광장을 가운데에 둔다
   useEffect(() => {
@@ -89,10 +94,12 @@ export function Hub({
 
   return (
     <>
-      <div className="stage scene2d hub">
+      <div className={`stage scene2d hub hub--${period}`}>
         <div className="hub__pan" ref={pan}>
         <div className="scene2d__world hub__world">
           <Art refs={HUB.art} slot="scene" glyph={HUB.glyph} label={HUB.name} className="scene2d__bg hub__bg" />
+          <span className="hub__sky" aria-hidden="true" />
+          <GateFxLayer ui={HUB.ui} />
 
           {HUB.places.map((place) => (
             <button
@@ -153,14 +160,27 @@ export function Hub({
             {dir === 'left' ? '‹' : '›'}
           </button>
         ))}
+        {/* 새 이야기가 열리면 협회 안에 숨기지 않고 거리 한가운데에 띄운다 */}
+        {nextChapter && (
+          <button type="button" className="hub__story" onClick={() => setReading(nextChapter.id)}>
+            <span className="hub__story-kicker">새로운 기록 · {nextChapter.label}</span>
+            <strong>{nextChapter.title}</strong>
+            <span className="hub__story-go">읽기 ›</span>
+          </button>
+        )}
+
         <div className="explore__me hub__me">
           <Bar value={game.hunter.hp} max={derived.maxHp} kind="hp" compact />
           <Bar value={game.hunter.mp} max={derived.maxMp} kind="mp" compact />
         </div>
       </div>
 
+      {reading && (
+        <StoryReader game={game} chapterId={reading} onClose={() => setReading(null)} onNext={(id) => setReading(id)} />
+      )}
+
       {open && (
-        <Sheet title={HUB.places.find((p) => p.id === open)?.name ?? ''} onClose={() => setOpen(null)}>
+        <Sheet place={HUB.places.find((p) => p.id === open)} onClose={() => setOpen(null)}>
           {open === 'association' && (
             <>
               {association}
@@ -197,7 +217,16 @@ function Infirmary({ game }: { game: GameState }): React.ReactElement {
 }
 
 /** 아래에서 올라오는 창 — 건물 안 */
-function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }): React.ReactElement {
+/** 지금 시각으로 거리의 분위기를 고른다 — 화면만의 일이라 게임 상태와 무관하다 */
+function timeOfDay(hour: number): 'dawn' | 'day' | 'dusk' | 'night' {
+  if (hour >= 5 && hour < 9) return 'dawn';
+  if (hour >= 9 && hour < 17) return 'day';
+  if (hour >= 17 && hour < 20) return 'dusk';
+  return 'night';
+}
+
+function Sheet({ place, onClose, children }: { place?: HubPlace; onClose: () => void; children: React.ReactNode }): React.ReactElement {
+  const title = place?.name ?? '';
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -206,10 +235,21 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+    <div
+      className={`sheet ${gateThemeClass(place?.ui)} sheet--${place?.id ?? 'none'}`}
+      style={gateThemeVars(place?.ui)}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={onClose}
+    >
       <div className="sheet__page" onClick={(e) => e.stopPropagation()}>
         <header className="sheet__head">
-          <h2>{title}</h2>
+          <span className="sheet__emblem" aria-hidden="true">{place?.glyph}</span>
+          <div className="sheet__title">
+            <h2>{title}</h2>
+            {place?.ui?.mood && <span>{place.ui.mood}</span>}
+          </div>
           <button type="button" className="btn btn--small" onClick={onClose}>
             나가기
           </button>

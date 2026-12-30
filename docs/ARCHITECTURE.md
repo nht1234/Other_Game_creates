@@ -190,6 +190,21 @@ syncToEngine()           다 재생하면 엔진 최종값으로 맞춰 오차�
 (컷인, 만화풍 숫자, 대기 모션, 비주얼노벨, 전환 연출, 테마). 둘 다 `main.tsx` 가 순서대로 불러온다.
 모든 움직임은 `prefers-reduced-motion` 에서 멈추거나 정지 화면으로 바뀐다.
 
+## 인물 대화
+
+```
+content/characters.ts ─┐
+core/chat.ts ──────────┼─ characterMet · newsSince · chatPrompt (순수, 테스트 가능)
+core/game.ts ──────────┘  chatOpen · chatPost · chatReset (state.chats 에 기록)
+ui/ai.ts ─ window.claude.use('sample') — 아티팩트 안에서만. 없으면 null
+ui/screens/Chat.tsx ─ 목록 · 대화방. 대답 하나는 effect 하나 (떠나면 abort)
+```
+
+- 엔진은 AI를 모른다. `chatPrompt` 가 '무엇을 물을지'만 만들고, 화면이 그걸 들고 Claude 에게 간다.
+- 프롬프트의 첫 메시지는 지시문(세계·인물·상대·규칙·읽은 장 본문), 마지막은 늘 user, 중간은 번갈아 온다.
+- AI가 없으면 `offlineReply` — 기록 길이로 고르는 준비된 대사. 결정적이다.
+- 아티팩트에 올릴 때는 `sample` 능력을 선언해 둬야 한다(선언 → 그다음 올리기).
+
 ## 피해 계산
 
 ```
