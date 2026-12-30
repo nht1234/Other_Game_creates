@@ -107,7 +107,7 @@ export const ITEMS: ItemDef[] = [
   {
     id: 'w_training_sword',
     name: '협회 지급 검',
-    description: '각성 직후 모든 헌터에게 지급되는 표준형 장검.',
+    description: '협회 매점이 신입 헌터에게 싸게 내주는 표준형 장검. 첫 무기로 무난하다.',
     kind: 'equipment',
     rank: 'E',
     stack: 1,

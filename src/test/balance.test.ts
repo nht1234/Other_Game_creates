@@ -10,7 +10,7 @@
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import { registerContent } from '../content/index.ts';
-import { acknowledgeEvent, choosePath, enterGate, restAtCamp } from '../core/game.ts';
+import { acknowledgeEvent, choosePath, createGame, enterGate, restAtCamp } from '../core/game.ts';
 import { advance } from '../core/combat.ts';
 import { registry } from '../core/registry.ts';
 import { buildHunter, pickPath, playTurn, runGate } from '../sim/policy.ts';
@@ -62,6 +62,22 @@ describe('권장 레벨에서는 모든 계열이 게이트를 공략할 수 있
         30_000,
       );
     }
+  }
+});
+
+describe('갓 각성한 헌터', () => {
+  // 기준 플레이어는 '배울 수 있는 건 다 배운' 헌터다. 실제 첫 판은 스킬도 안 배우고 시작 지급품만 들고 들어온다.
+  // 그 상태로 첫 게이트를 못 깨면 게임의 첫인상이 '진다' 가 된다.
+  for (const cls of ['blade', 'mage', 'guardian', 'assassin', 'healer']) {
+    it(`${cls} — 아무것도 손대지 않고 뒷골목을 깬다`, () => {
+      let wins = 0;
+      for (let t = 0; t < TRIALS; t++) {
+        const game = createGame({ hunterName: '신입', classId: cls, seed: `fresh-${cls}-${t}` });
+        enterGate(game, 'gate_alley');
+        if (runGate(game).cleared) wins++;
+      }
+      expect(wins / TRIALS, `클리어율 ${Math.round((wins / TRIALS) * 100)}%`).toBeGreaterThanOrEqual(0.8);
+    });
   }
 });
 

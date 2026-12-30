@@ -1,6 +1,6 @@
 /** 최상위 앱 — 화면 전환과 상단 바 */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { GameState } from '../core/game.ts';
 import { deleteSave, exportSave, importSave, isUsingTemporaryStorage } from '../core/save.ts';
 import { Bar, RankBadge } from './components/Bars.tsx';
@@ -27,6 +27,11 @@ const TABS: { id: Tab; label: string; glyph: string }[] = [
 export function App(): React.ReactElement {
   const game = useGame();
   const [tab, setTab] = useState<Tab>('gates');
+
+  // 탭을 바꾸거나 새로 각성하면 맨 위에서 시작한다 (각성 화면에서 내려온 스크롤이 남아 거리가 안 보였다)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [tab, game?.createdAt]);
 
   if (!game) return <Awakening />;
 
@@ -61,6 +66,8 @@ export function App(): React.ReactElement {
           >
             <span aria-hidden="true">{item.glyph}</span>
             <span>{item.label}</span>
+            {item.id === 'status' && game.hunter.statPoints > 0 && <em className="tab__dot">{game.hunter.statPoints}</em>}
+            {item.id === 'skills' && game.hunter.skillPoints > 0 && <em className="tab__dot">{game.hunter.skillPoints}</em>}
           </button>
         ))}
       </nav>

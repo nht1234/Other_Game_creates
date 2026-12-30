@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { HUB } from '../../content/world.ts';
 import type { HubPlace, HubPlaceId } from '../../content/world.ts';
 import { assets } from '../../core/art.ts';
+import { canEnterGate } from '../../core/dungeon.ts';
 import { healAtBase, healCost, pendingStory, SURGE_MULT } from '../../core/game.ts';
 import type { GameState } from '../../core/game.ts';
 import { currentDerived } from '../../core/hunter.ts';
@@ -56,7 +57,11 @@ export function Hub({
   else if (story > 0) badges.association = '새 기록';
   else if (game.quests.active) badges.association = '진행 중';
   if (hurt) badges.infirmary = '치료';
-  if (game.surgeGates.length > 0) badges.portal = `⚡×${SURGE_MULT}`;
+  const surgeOpen = game.surgeGates.filter((id) => {
+    const gate = registry.gates.get(id);
+    return gate && canEnterGate(gate, game.hunter.level, game.clearedGates).ok;
+  });
+  if (surgeOpen.length > 0) badges.portal = `⚡×${SURGE_MULT}`;
 
   useEffect(() => {
     if (walkTo === null) return;

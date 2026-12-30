@@ -25,6 +25,10 @@ import {
 import type { GameState } from '../core/game.ts';
 import { currentDerived, grantExp, learnSkill, canLearnSkill, rankUp, canRankUp, allocateStat } from '../core/hunter.ts';
 import { registry } from '../core/registry.ts';
+import { BALANCE } from '../core/formulas.ts';
+
+/** 시작 지급 포션 수 — BALANCE.startKit 를 따른다 */
+const START_POTIONS = BALANCE.startKit.potion_small;
 import { pickPath } from '../sim/policy.ts';
 import { isCombatNode, maxQuietFloors } from '../core/dungeon.ts';
 
@@ -69,7 +73,7 @@ describe('새 게임', () => {
     expect(g.hunter.name).toBe('시험체');
     expect(g.hunter.level).toBe(1);
     expect(g.hunter.rank).toBe('E');
-    expect(have(g, 'potion_small')).toBe(3);
+    expect(have(g, 'potion_small')).toBe(START_POTIONS);
     expect(g.gold).toBeGreaterThan(0);
   });
 
@@ -168,7 +172,7 @@ describe('소모품', () => {
     g.hunter.hp = 1;
     expect(useItemOutOfCombat(g, 'potion_small')).toBe(true);
     expect(g.hunter.hp).toBeGreaterThan(1);
-    expect(have(g, 'potion_small')).toBe(2);
+    expect(have(g, 'potion_small')).toBe(START_POTIONS - 1);
   });
 
   it('전투 전용 아이템은 밖에서 쓸 수 없다', () => {
@@ -184,7 +188,7 @@ describe('상점', () => {
     const gold = g.gold;
     expect(buy(g, 'potion_small', 1)).toBe(true);
     expect(g.gold).toBe(gold - registry.items.require('potion_small').value);
-    expect(have(g, 'potion_small')).toBe(4);
+    expect(have(g, 'potion_small')).toBe(START_POTIONS + 1);
   });
 
   it('골드가 모자라면 구매할 수 없다', () => {
@@ -198,7 +202,7 @@ describe('상점', () => {
     const gold = g.gold;
     expect(sell(g, 'potion_small', 1)).toBe(true);
     expect(g.gold).toBeGreaterThan(gold);
-    expect(have(g, 'potion_small')).toBe(2);
+    expect(have(g, 'potion_small')).toBe(START_POTIONS - 1);
   });
 });
 

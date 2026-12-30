@@ -124,8 +124,7 @@ export function createGame(params: NewGameParams): GameState {
   refreshShop(state);
 
   // 시작 지급품
-  give(state, 'potion_small', 3);
-  give(state, 'mana_small', 2);
+  for (const [itemId, count] of Object.entries(BALANCE.startKit)) give(state, itemId, count);
   note(state, `${state.hunter.name} — 각성 판정 완료. E급 헌터로 등록되었습니다.`);
   announceStory(state, new Set());
   return state;

@@ -75,6 +75,13 @@ export const store = {
     if (!state) return false;
     return saveGame(state);
   },
+  /** 기다리는 자동 저장이 있으면 지금 한다 — 탭을 닫거나 숨길 때 */
+  flush(): void {
+    if (!saveTimer) return;
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    if (state) saveGame(state);
+  },
 };
 
 /** 컴포넌트에서 현재 게임 상태를 구독한다. */

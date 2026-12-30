@@ -33,6 +33,8 @@ export function Gates({ game }: { game: GameState }): React.ReactElement {
   if (run) return <Explore game={game} />;
 
   const open = GATES.filter((g) => canEnterGate(g, game.hunter.level, game.clearedGates).ok);
+  // 과포화 안내는 지금 들어갈 수 있는 곳만 — 못 가는 곳을 알려 봐야 헷갈린다
+  const surgeOpen = open.filter((g) => game.surgeGates.includes(g.id));
   const ranks = RANKS.filter((r) => GATES.some((g) => g.rank === r));
 
   return (
@@ -52,8 +54,8 @@ export function Gates({ game }: { game: GameState }): React.ReactElement {
         <h2>게이트 광장</h2>
         <p className="muted">
           진입 가능 {open.length}곳
-          {game.surgeGates.length > 0 &&
-            ` · ⚡ 과포화 ${game.surgeGates.map((id) => registry.gates.get(id)?.name ?? id).join(', ')} (경험치 ×${SURGE_MULT})`}
+          {surgeOpen.length > 0 &&
+            ` · ⚡ 과포화 ${surgeOpen.map((g) => g.name).join(', ')} (경험치 ×${SURGE_MULT})`}
         </p>
       </header>
 

@@ -20,6 +20,12 @@ async function boot(): Promise<void> {
   loadPrefs();
   store.loadFromStorage();
 
+  // 자동 저장은 0.6초 늦게 한다. 그 사이에 탭을 닫으면 마지막 행동이 사라지므로 닫기 전에 비운다.
+  window.addEventListener('pagehide', () => store.flush());
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') store.flush();
+  });
+
   const root = document.getElementById('root');
   if (!root) throw new Error('#root 를 찾을 수 없습니다');
   createRoot(root).render(
