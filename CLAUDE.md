@@ -29,6 +29,7 @@ npx tsx scripts/tune-pressure.ts S A 40        # 게이트별 적 배율(gates.t
 
 1. **콘텐츠를 추가할 때는 `src/content/` 의 데이터만 고친다.**
    몬스터·스킬·아이템·게이트·클래스·상태이상·직업별 서사(`stories.ts`) 모두 데이터 주도다.
+   게이트를 추가하면 화면 테마 `ui` (테두리·입자·색·분위기)도 함께 넣는다.
    엔진(`src/core/`)을 고쳐야 한다면, 정말로 새로운 **메커니즘**인지 먼저 따진다.
 
 2. **`src/core/` 에 DOM이나 React를 들이지 않는다.** 순수 TypeScript로 유지한다.

@@ -33,6 +33,27 @@ export interface GateRewards {
   items?: DropEntry[];
 }
 
+/**
+ * 게이트 안에서의 화면 꾸밈 — 그 게이트에 들어가 있는 동안 UI 전체가 이 테마를 입는다.
+ * 데이터일 뿐이다. 어떻게 그리는지는 UI(ui/anime.css) 몫이다.
+ */
+export type GateFrame = 'urban' | 'nature' | 'organic' | 'stone' | 'gothic' | 'ice' | 'metal' | 'tech' | 'void';
+export type GateFx = 'none' | 'rain' | 'snow' | 'embers' | 'bubbles' | 'spores' | 'dust' | 'sparks' | 'shards' | 'motes' | 'fog';
+
+export interface GateUi {
+  /** 창·대사창·행동 막대의 테두리 모양 */
+  frame: GateFrame;
+  /** 장면 위를 떠다니는 것 */
+  fx: GateFx;
+  /** 주 강조색 · 보조 강조색 (#rrggbb) */
+  accent: string;
+  accent2: string;
+  /** 제목 글꼴 — 성당·사당·옥좌는 명조, 기계·전기는 고정폭 */
+  font?: 'sans' | 'serif' | 'mono';
+  /** 목록 카드에 붙는 분위기 한마디 */
+  mood: string;
+}
+
 export interface GateDef {
   id: string;
   name: string;
@@ -62,6 +83,8 @@ export interface GateDef {
   requires?: string[];
   /** 보물 노드에서 나올 수 있는 것. 없으면 등급 기본표를 쓴다. */
   treasures?: DropEntry[];
+  /** 화면 테마. 없으면 기본 테마 */
+  ui?: GateUi;
   art?: ArtRefs;
   glyph?: string;
 }

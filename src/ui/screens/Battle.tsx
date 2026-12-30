@@ -28,6 +28,7 @@ import { store } from '../store.ts';
 import { BATTLE_SPEEDS, setPref, usePrefs } from '../prefs.ts';
 import { usePlayback } from '../battle/usePlayback.ts';
 import type { BattleView, CutIn, Hit, UnitMotion, VisualUnit } from '../battle/view.ts';
+import { GateFxLayer } from '../gateTheme.tsx';
 
 /** 무대 위 자리 (left %, bottom %). 위로 갈수록 멀다. */
 interface Spot {
@@ -146,6 +147,7 @@ export function Battle({ game }: { game: GameState }): React.ReactElement | null
         >
           <Art refs={gate?.art} slot="scene" glyph="" label={gate?.name ?? ''} className="scene2d__bg" />
           <span className="scene2d__floor" aria-hidden="true" />
+          <GateFxLayer ui={gate?.ui} />
 
           {[...party, ...enemies]
             .slice()

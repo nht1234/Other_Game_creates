@@ -2586,3 +2586,542 @@ img.hub__bg,
   border-radius: 999px;
   box-shadow: 0 0 8px #ffcf4d88;
 }
+
+/* --- 9. 게이트 테마 — 들어가 있는 동안 화면 전체가 그 게이트를 입는다 -------- */
+/*
+ * 데이터: content/gates.ts 의 ui { frame, fx, accent, accent2, font, mood }
+ * 변수: --accent / --accent-2 (App 이 .app 에 박는다) — 상단 바·탭·버튼이 같이 바뀐다
+ * 프레임: .gt--frame-{urban|nature|organic|stone|gothic|ice|metal|tech|void}
+ * 입자: .gate-fx--{rain|snow|embers|bubbles|spores|dust|sparks|shards|motes|fog}
+ */
+
+/* 공통 — 강조색을 따라가는 부분 */
+.gt .btn--primary {
+  color: #0b0d12;
+  text-shadow: none;
+  background: linear-gradient(100deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 60%, #fff) 60%, var(--accent-2) 100%);
+}
+.gt .btn--primary:hover:not(:disabled) {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 85%, #fff), var(--accent-2));
+}
+.gt .scene2d,
+.gt .stage {
+  border-color: color-mix(in srgb, var(--accent) 45%, #000);
+  box-shadow: 0 0 0 1px #000, 0 0 34px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.gt .scene-box {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, #0d1220f0), #070a12f5);
+}
+.gt .scene-box__name {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.gt .scene2d__where {
+  border-bottom: 2px solid var(--accent);
+}
+.gt .explore__track .is-done {
+  background: var(--accent);
+}
+.gt .explore__track .is-now {
+  box-shadow: 0 0 8px var(--accent);
+}
+.gt .action-bar,
+.gt .target-info {
+  border-color: color-mix(in srgb, var(--accent) 35%, #2c3754);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, #111726), #0b0f19);
+}
+.gt .target-info {
+  border-left-color: var(--accent);
+}
+.gt .scene2d__player {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, #070a12e6), #070a12b3 75%, transparent);
+}
+.gt .scene2d__face {
+  border-color: var(--accent);
+}
+.gt .unit--acting .unit__shadow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 80%, #fff) 0%, #000a 55%, transparent);
+}
+
+/* 제목 글꼴 */
+.gt--font-serif .scene2d__where,
+.gt--font-serif .scene-box__name,
+.gt--font-serif .explore__prompt,
+.gt--font-serif .banner,
+.gt--font-serif .gate-card__title strong,
+.gt--font-serif .gate-card__mood {
+  font-family: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+.gt--font-mono .scene2d__where,
+.gt--font-mono .scene-box__name,
+.gt--font-mono .explore__prompt,
+.gt--font-mono .banner,
+.gt--font-mono .gate-card__title strong,
+.gt--font-mono .gate-card__mood {
+  font-family: 'D2Coding', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+
+/* 프레임 장식 — 무대 위에 한 겹 */
+.gt .scene2d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 290;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* 도시 — 네온 이중선과 모서리 꺾쇠 */
+.gt--frame-urban .scene2d::after {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 0 0 5px #000a, inset 0 0 0 6px color-mix(in srgb, var(--accent-2) 60%, transparent), inset 0 0 26px color-mix(in srgb, var(--accent) 40%, transparent);
+  background:
+    linear-gradient(var(--accent-2), var(--accent-2)) top 8px left 8px / 22px 3px no-repeat,
+    linear-gradient(var(--accent-2), var(--accent-2)) top 8px left 8px / 3px 22px no-repeat,
+    linear-gradient(var(--accent-2), var(--accent-2)) bottom 8px right 8px / 22px 3px no-repeat,
+    linear-gradient(var(--accent-2), var(--accent-2)) bottom 8px right 8px / 3px 22px no-repeat;
+  animation: gt-neon 3.4s steps(1) infinite;
+}
+@keyframes gt-neon {
+  0%, 92%, 96%, 100% { opacity: 1; }
+  94% { opacity: 0.55; }
+}
+.gt--frame-urban .scene-box {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #000, 0 0 0 3px color-mix(in srgb, var(--accent-2) 40%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.gt--frame-urban .scene-box__name {
+  clip-path: none;
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* 숲 — 둥근 나무 테두리와 잎사귀 모서리 */
+.gt--frame-nature .scene2d,
+.gt--frame-nature .scene-box,
+.gt--frame-nature .action-bar {
+  border-radius: 26px;
+}
+.gt--frame-nature .scene2d::after {
+  box-shadow: inset 0 0 0 3px #3f2d1b, inset 0 0 0 5px color-mix(in srgb, var(--accent-2) 55%, #2a1d10), inset 0 0 30px #1a3a1a99;
+  background:
+    radial-gradient(14px 8px at 22px 18px, color-mix(in srgb, var(--accent-2) 80%, #14532d) 90%, transparent 100%),
+    radial-gradient(10px 6px at 40px 12px, color-mix(in srgb, var(--accent-2) 70%, #14532d) 90%, transparent 100%),
+    radial-gradient(14px 8px at calc(100% - 22px) calc(100% - 18px), color-mix(in srgb, var(--accent-2) 80%, #14532d) 90%, transparent 100%),
+    radial-gradient(10px 6px at calc(100% - 40px) calc(100% - 12px), color-mix(in srgb, var(--accent-2) 70%, #14532d) 90%, transparent 100%);
+}
+.gt--frame-nature .scene-box__name {
+  clip-path: none;
+  border-radius: 999px;
+  padding-inline: 16px;
+  color: #1c1305;
+}
+
+/* 점액 — 윗변에서 흘러내리는 방울, 물렁한 모서리 */
+.gt--frame-organic .scene2d,
+.gt--frame-organic .scene-box {
+  border-radius: 22px 10px 26px 12px;
+}
+.gt--frame-organic .scene2d::after {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent), inset 0 0 40px color-mix(in srgb, var(--accent) 22%, transparent);
+  background:
+    radial-gradient(circle at 50% 0, color-mix(in srgb, var(--accent) 75%, #052e16) 6px, transparent 7px) top left / 34px 16px repeat-x,
+    radial-gradient(5px 12px at 50% 0, color-mix(in srgb, var(--accent) 65%, #052e16) 90%, transparent 100%) top 2px left 14px / 71px 22px repeat-x;
+}
+.gt--frame-organic .scene-box::before {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 8%;
+  top: -2px;
+  height: 12px;
+  background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--accent) 70%, #052e16) 5px, transparent 6px) left top / 28px 12px repeat-x;
+  pointer-events: none;
+}
+
+/* 돌 — 깎은 듯한 두꺼운 테두리, 돌결 */
+.gt--frame-stone .scene2d,
+.gt--frame-stone .scene-box,
+.gt--frame-stone .action-bar {
+  border-radius: 3px;
+}
+.gt--frame-stone .scene2d::after {
+  box-shadow: inset 0 0 0 4px #2a241c, inset 0 0 0 5px color-mix(in srgb, var(--accent) 40%, #6b5b44), inset 3px 3px 0 6px #0006, inset -2px -2px 0 6px #ffffff10;
+  background: repeating-linear-gradient(135deg, transparent 0 22px, #ffffff05 22px 24px);
+}
+.gt--frame-stone .scene-box {
+  border-width: 3px;
+  border-color: color-mix(in srgb, var(--accent) 40%, #4a3f30);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, #ffffff04 18px 20px),
+    linear-gradient(180deg, #1c1813f2, #0e0c09f7);
+}
+.gt--frame-stone .scene-box__name {
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+  padding-inline: 18px;
+  color: #1c1409;
+}
+
+/* 고딕 — 금빛 이중선, 모서리 마름모, 뾰족한 이름표 */
+.gt--frame-gothic .scene2d,
+.gt--frame-gothic .scene-box,
+.gt--frame-gothic .action-bar {
+  border-radius: 2px;
+  border-color: color-mix(in srgb, var(--accent) 70%, #000);
+}
+.gt--frame-gothic .scene2d::after {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 0 0 6px #0009, inset 0 0 0 7px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 0 40px #0008;
+  background:
+    linear-gradient(45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) top 3px left 3px / 16px 16px no-repeat,
+    linear-gradient(-45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) top 3px right 3px / 16px 16px no-repeat,
+    linear-gradient(-45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) bottom 3px left 3px / 16px 16px no-repeat,
+    linear-gradient(45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) bottom 3px right 3px / 16px 16px no-repeat;
+}
+.gt--frame-gothic .scene-box {
+  box-shadow: 0 0 0 1px #000, inset 0 0 0 4px #0008, inset 0 0 0 5px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.gt--frame-gothic .scene-box__name {
+  clip-path: polygon(0 100%, 0 30%, 50% 0, 100% 30%, 100% 100%);
+  padding: 8px 22px 3px;
+  top: -20px;
+  color: #1a1204;
+}
+
+/* 얼음 — 서리 낀 유리, 윗변의 고드름 */
+.gt--frame-ice .scene2d::after {
+  box-shadow: inset 0 0 0 2px #e0f2fecc, inset 0 0 34px #7dd3fc66;
+  background: linear-gradient(135deg, #ffffff 30%, transparent 31%) top left / 0 0 no-repeat;
+}
+.gt--frame-ice .scene2d::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  z-index: 291;
+  pointer-events: none;
+  background:
+    linear-gradient(170deg, #e0f2fe 0 40%, transparent 41%) left top / 22px 22px repeat-x,
+    linear-gradient(190deg, #bae6fd 0 30%, transparent 31%) 11px top / 38px 18px repeat-x;
+  opacity: 0.85;
+}
+.gt--frame-ice .scene-box,
+.gt--frame-ice .action-bar {
+  border-color: #e0f2fe88;
+  background: linear-gradient(180deg, #bae6fd1f, #0c1a2ccc);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: inset 0 1px 0 #ffffff55, 0 0 22px #7dd3fc33;
+}
+.gt--frame-ice .scene-box__name {
+  color: #062033;
+}
+
+/* 금속 — 리벳과 경고 줄무늬 */
+.gt--frame-metal .scene2d,
+.gt--frame-metal .scene-box,
+.gt--frame-metal .action-bar {
+  border-radius: 4px;
+  border-width: 2px;
+  border-color: #4b5563;
+}
+.gt--frame-metal .scene2d::after {
+  box-shadow: inset 0 0 0 4px #374151, inset 0 0 0 5px #111, inset 0 0 30px color-mix(in srgb, var(--accent) 25%, transparent);
+  background:
+    radial-gradient(circle, #9ca3af 0 2.5px, #111 3px, transparent 3.5px) top 6px left 6px / 7px 7px no-repeat,
+    radial-gradient(circle, #9ca3af 0 2.5px, #111 3px, transparent 3.5px) top 6px right 6px / 7px 7px no-repeat,
+    radial-gradient(circle, #9ca3af 0 2.5px, #111 3px, transparent 3.5px) bottom 6px left 6px / 7px 7px no-repeat,
+    radial-gradient(circle, #9ca3af 0 2.5px, #111 3px, transparent 3.5px) bottom 6px right 6px / 7px 7px no-repeat;
+}
+.gt--frame-metal .action-bar,
+.gt--frame-metal .scene-box {
+  border-top: 6px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #111 10px 20px) 6 0 0 0 / 6px 0 0 0;
+}
+.gt--frame-metal .scene-box__name {
+  clip-path: none;
+  border-radius: 2px;
+  color: #111;
+}
+
+/* 전기 — 가는 선, 모서리 눈금, 주사선 */
+.gt--frame-tech .scene2d,
+.gt--frame-tech .scene-box,
+.gt--frame-tech .action-bar {
+  border-radius: 0;
+}
+.gt--frame-tech .scene2d::after {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent);
+  background:
+    repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 4px),
+    linear-gradient(var(--accent), var(--accent)) top 0 left 0 / 40px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top 0 left 0 / 2px 40px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 0 right 0 / 40px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 0 right 0 / 2px 40px no-repeat;
+}
+.gt--frame-tech .scene-box {
+  border-radius: 0;
+  /* 모서리를 잘라 내면 위로 튀어나온 이름표까지 잘린다 — 눈금선으로만 표시한다 */
+  background:
+    linear-gradient(var(--accent), var(--accent)) top 0 right 0 / 18px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top 0 right 0 / 2px 18px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 0 left 0 / 18px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 0 left 0 / 2px 18px no-repeat,
+    repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, #0d1220f0), #070a12f5);
+}
+.gt--frame-tech .scene-box__name {
+  clip-path: none;
+  color: #111;
+}
+
+/* 공허 — 색이 어긋나는 테두리, 가끔 튀는 화면 */
+.gt--frame-void .scene2d,
+.gt--frame-void .scene-box,
+.gt--frame-void .action-bar {
+  border-radius: 0;
+  box-shadow: -2px 0 0 color-mix(in srgb, var(--accent) 80%, transparent), 2px 0 0 color-mix(in srgb, var(--accent-2) 80%, transparent), 0 0 34px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.gt--frame-void .scene2d::after {
+  box-shadow: inset 0 0 60px #000c, inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: gt-glitch 5s steps(1) infinite;
+}
+@keyframes gt-glitch {
+  0%, 90%, 100% { transform: none; opacity: 1; }
+  91% { transform: translateX(-3px); box-shadow: inset 4px 0 0 var(--accent), inset -4px 0 0 var(--accent-2); }
+  92% { transform: translateX(2px); }
+  93% { transform: none; opacity: 0.7; }
+}
+.gt--frame-void .scene-box__name {
+  clip-path: none;
+  text-shadow: -1px 0 var(--accent-2), 1px 0 #fff;
+}
+
+/* --- 입자 — 무대 앞쪽에 옅게 ---------------------------------------------- */
+.gate-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 190;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gate-fx::before,
+.gate-fx::after {
+  content: '';
+  position: absolute;
+  inset: -50% -10%;
+  background-repeat: repeat;
+}
+.gate-fx--rain::before {
+  background-image: repeating-linear-gradient(105deg, transparent 0 22px, #c7d7ff38 22px 23px, transparent 23px 47px);
+  background-size: 160px 160px;
+  animation: fx-rain 0.5s linear infinite;
+}
+.gate-fx--rain::after {
+  background-image: repeating-linear-gradient(105deg, transparent 0 40px, #c7d7ff20 40px 41px);
+  background-size: 240px 240px;
+  animation: fx-rain 0.8s linear infinite;
+}
+@keyframes fx-rain {
+  to { transform: translate(-40px, 160px); }
+}
+.gate-fx--snow::before {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff 99%, transparent),
+    radial-gradient(3px 3px at 90px 80px, #fffc 99%, transparent),
+    radial-gradient(2px 2px at 150px 20px, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 60px 140px, #fff 99%, transparent);
+  background-size: 180px 180px;
+  animation: fx-fall 9s linear infinite;
+}
+.gate-fx--snow::after {
+  background-image: radial-gradient(4px 4px at 50px 60px, #ffffffb0 99%, transparent), radial-gradient(3px 3px at 130px 150px, #ffffffa0 99%, transparent);
+  background-size: 220px 220px;
+  animation: fx-fall 6s linear infinite;
+  filter: blur(0.6px);
+}
+@keyframes fx-fall {
+  to { transform: translate(-30px, 220px); }
+}
+.gate-fx--embers::before,
+.gate-fx--embers::after {
+  background-image:
+    radial-gradient(2px 2px at 30px 160px, #fdba74 99%, transparent),
+    radial-gradient(3px 3px at 110px 60px, #fb923c 99%, transparent),
+    radial-gradient(2px 2px at 170px 120px, #fde68a 99%, transparent);
+  background-size: 200px 200px;
+  animation: fx-rise 7s linear infinite;
+  filter: drop-shadow(0 0 4px #f97316);
+}
+.gate-fx--embers::after {
+  background-size: 140px 140px;
+  animation-duration: 4.5s;
+  opacity: 0.7;
+}
+@keyframes fx-rise {
+  to { transform: translate(30px, -200px); }
+}
+.gate-fx--bubbles::before {
+  background-image:
+    radial-gradient(circle at 40px 150px, transparent 4px, color-mix(in srgb, var(--accent) 70%, #fff) 4.5px, transparent 5.5px),
+    radial-gradient(circle at 130px 90px, transparent 6px, color-mix(in srgb, var(--accent) 60%, #fff) 6.5px, transparent 7.5px),
+    radial-gradient(circle at 90px 30px, transparent 3px, color-mix(in srgb, var(--accent) 70%, #fff) 3.5px, transparent 4.5px);
+  background-size: 180px 180px;
+  animation: fx-rise 10s linear infinite;
+  opacity: 0.55;
+}
+.gate-fx--spores::before,
+.gate-fx--spores::after {
+  background-image:
+    radial-gradient(3px 3px at 40px 50px, #fef08a 99%, transparent),
+    radial-gradient(2px 2px at 140px 130px, #d9f99d 99%, transparent),
+    radial-gradient(2.5px 2.5px at 90px 170px, #fef08a 99%, transparent);
+  background-size: 210px 210px;
+  animation: fx-drift 14s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 5px #fde047);
+}
+.gate-fx--spores::after {
+  background-size: 300px 300px;
+  animation-duration: 9s;
+  animation-direction: alternate-reverse;
+  opacity: 0.6;
+}
+@keyframes fx-drift {
+  to { transform: translate(60px, -40px); }
+}
+.gate-fx--dust::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 30px 40px, #ffffffa0 99%, transparent),
+    radial-gradient(1px 1px at 120px 110px, #ffffff90 99%, transparent),
+    radial-gradient(2px 2px at 80px 170px, #ffffff70 99%, transparent);
+  background-size: 190px 190px;
+  animation: fx-drift 18s linear infinite alternate;
+}
+.gate-fx--sparks::before {
+  background-image:
+    linear-gradient(60deg, transparent 48%, #fde047 49% 51%, transparent 52%),
+    linear-gradient(-30deg, transparent 48%, #fef9c3 49% 51%, transparent 52%);
+  background-size: 14px 14px, 10px 10px;
+  background-position: 70px 40px, 150px 120px;
+  background-repeat: no-repeat;
+  inset: 0;
+  animation: fx-spark 1.6s steps(1) infinite;
+  filter: drop-shadow(0 0 6px #facc15);
+}
+.gate-fx--sparks::after {
+  background-image: linear-gradient(80deg, transparent 47%, #fde047 48% 52%, transparent 53%);
+  background-size: 18px 18px;
+  background-position: 78% 30%;
+  background-repeat: no-repeat;
+  inset: 0;
+  animation: fx-spark 2.3s steps(1) infinite reverse;
+  filter: drop-shadow(0 0 6px #facc15);
+}
+@keyframes fx-spark {
+  0%, 70% { opacity: 0; }
+  72%, 78% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+.gate-fx--shards::before {
+  background-image:
+    linear-gradient(45deg, transparent 40%, color-mix(in srgb, var(--accent) 80%, #fff) 41% 59%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, color-mix(in srgb, var(--accent-2) 80%, #fff) 41% 59%, transparent 60%);
+  background-size: 9px 9px, 6px 6px;
+  background-position: 40px 60px, 160px 150px;
+  background-repeat: no-repeat;
+  inset: 0;
+  animation: fx-drift 12s ease-in-out infinite alternate;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+.gate-fx--shards::after {
+  background-image: radial-gradient(1.5px 1.5px at 30px 30px, #fff 99%, transparent), radial-gradient(1px 1px at 120px 90px, #fff 99%, transparent);
+  background-size: 160px 160px;
+  animation: fx-rise 16s linear infinite;
+  opacity: 0.6;
+}
+.gate-fx--motes::before,
+.gate-fx--motes::after {
+  background-image:
+    radial-gradient(3px 3px at 50px 120px, color-mix(in srgb, var(--accent) 80%, #fff) 99%, transparent),
+    radial-gradient(2px 2px at 150px 40px, color-mix(in srgb, var(--accent-2) 70%, #fff) 99%, transparent);
+  background-size: 220px 220px;
+  animation: fx-rise 16s linear infinite;
+  filter: drop-shadow(0 0 6px var(--accent));
+  opacity: 0.75;
+}
+.gate-fx--motes::after {
+  background-size: 160px 160px;
+  animation-duration: 11s;
+  opacity: 0.45;
+}
+.gate-fx--fog::before,
+.gate-fx--fog::after {
+  inset: 0 -60%;
+  background: linear-gradient(90deg, transparent 0%, #d1fae522 20%, transparent 40%, #d1fae518 60%, transparent 80%);
+  animation: fx-fog 22s linear infinite;
+}
+.gate-fx--fog::after {
+  top: 40%;
+  opacity: 0.8;
+  animation-duration: 15s;
+  animation-direction: reverse;
+}
+@keyframes fx-fog {
+  to { transform: translateX(30%); }
+}
+
+/* --- 목록의 게이트 카드 — 들어가기 전에 분위기를 미리 보인다 ---------------- */
+.gate-card__frame {
+  position: relative;
+  min-width: 0;
+}
+.gt-card {
+  border-left: 3px solid var(--accent);
+}
+.gt-card::before {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
+}
+.gt-card .gate-card__art {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.gate-card__mood {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #0b0d12;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  pointer-events: none;
+}
+.gt-card.gt--frame-gothic .gate-card__art,
+.gt-card.gt--frame-stone .gate-card__art,
+.gt-card.gt--frame-metal .gate-card__art,
+.gt-card.gt--frame-tech .gate-card__art,
+.gt-card.gt--frame-void .gate-card__art {
+  border-radius: 2px;
+}
+.gt-card.gt--frame-nature .gate-card__art,
+.gt-card.gt--frame-organic .gate-card__art {
+  border-radius: 16px;
+}
+.gt-card.gt--frame-urban .gate-card__art {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px #000, 0 0 0 5px var(--accent-2), 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.gt-card.gt--frame-ice .gate-card__art {
+  box-shadow: 0 0 0 2px #e0f2fe99, 0 0 18px #7dd3fc55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-fx::before,
+  .gate-fx::after,
+  .gt .scene2d::after {
+    animation: none !important;
+  }
+}

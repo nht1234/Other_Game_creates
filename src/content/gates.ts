@@ -40,6 +40,7 @@ export const GATES: GateDef[] = [
         { itemId: 'core_f', chance: 1, min: 2, max: 4 },
       ],
     },
+    ui: { frame: 'urban', fx: 'rain', accent: '#c084fc', accent2: '#22d3ee', mood: '네온 빗길' },
     art: { scene: 'gate/alley/scene' },
     glyph: '🚧',
   },
@@ -71,6 +72,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.34, dmg: 1.19 }, // scripts/tune-pressure.ts
+    ui: { frame: 'nature', fx: 'spores', accent: '#fbbf24', accent2: '#86efac', mood: '반딧불 놀이터' },
     art: { scene: 'gate/park/scene' },
     glyph: '🛝',
   },
@@ -102,6 +104,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.25, dmg: 1.14 }, // scripts/tune-pressure.ts
+    ui: { frame: 'metal', fx: 'dust', accent: '#f59e0b', accent2: '#94a3b8', mood: '녹슨 창고' },
     art: { scene: 'gate/depot/scene' },
     glyph: '📦',
   },
@@ -133,6 +136,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.49, dmg: 1.27 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'bubbles', accent: '#22d3ee', accent2: '#0ea5e9', mood: '고인 물' },
     art: { scene: 'gate/canal/scene' },
     glyph: '🚰',
   },
@@ -165,6 +169,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.94, dmg: 1.51 }, // scripts/tune-pressure.ts
+    ui: { frame: 'urban', fx: 'dust', accent: '#a78bfa', accent2: '#f472b6', mood: '밤의 운동장' },
     art: { scene: 'gate/schoolyard/scene' },
     glyph: '🏫',
   },
@@ -202,6 +207,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.74, dmg: 1.41 }, // scripts/tune-pressure.ts
+    ui: { frame: 'nature', fx: 'spores', accent: '#a3e635', accent2: '#fde047', mood: '훈련장 숲' },
     art: { scene: 'gate/training/scene' },
     glyph: '🌲',
   },
@@ -234,6 +240,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.98, dmg: 1.54 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'dust', accent: '#f59e0b', accent2: '#fcd34d', mood: '흙먼지' },
     art: { scene: 'gate/quarry/scene' },
     glyph: '⛏',
   },
@@ -267,6 +274,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.28, dmg: 1.7 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'motes', accent: '#fde68a', accent2: '#f87171', font: 'serif', mood: '등불과 나방' },
     art: { scene: 'gate/shrine/scene' },
     glyph: '⛩',
   },
@@ -300,6 +308,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.13, dmg: 1.62 }, // scripts/tune-pressure.ts
+    ui: { frame: 'organic', fx: 'fog', accent: '#84cc16', accent2: '#65a30d', mood: '짙은 안개' },
     art: { scene: 'gate/marsh/scene' },
     glyph: '🌫',
   },
@@ -335,6 +344,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.03, dmg: 1.57 }, // scripts/tune-pressure.ts
+    ui: { frame: 'tech', fx: 'sparks', accent: '#facc15', accent2: '#f87171', font: 'mono', mood: '끊긴 전선' },
     art: { scene: 'gate/tunnel/scene' },
     glyph: '🚇',
   },
@@ -375,6 +385,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.3, dmg: 1.16 }, // scripts/tune-pressure.ts
+    ui: { frame: 'organic', fx: 'bubbles', accent: '#4ade80', accent2: '#a3e635', mood: '독성 점액' },
     art: { scene: 'gate/sewer/scene' },
     glyph: '🕳',
   },
@@ -409,6 +420,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.69, dmg: 1.38 }, // scripts/tune-pressure.ts
+    ui: { frame: 'nature', fx: 'spores', accent: '#86efac', accent2: '#fbbf24', mood: '봉인된 숲' },
     art: { scene: 'gate/forest/scene' },
     glyph: '🌳',
   },
@@ -444,6 +456,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.74, dmg: 1.41 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'dust', accent: '#c4b5fd', accent2: '#e2e8f0', font: 'serif', mood: '뼈와 거미줄' },
     art: { scene: 'gate/catacomb/scene' },
     glyph: '⚱',
   },
@@ -480,6 +493,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.54, dmg: 1.3 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'rain', accent: '#facc15', accent2: '#60a5fa', mood: '폭풍 절벽' },
     art: { scene: 'gate/cliff/scene' },
     glyph: '🌊',
   },
@@ -517,6 +531,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.64, dmg: 1.35 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'dust', accent: '#fde68a', accent2: '#d97706', mood: '밀가루 먼지' },
     art: { scene: 'gate/mill/scene' },
     glyph: '⚙',
   },
@@ -558,6 +573,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 1.2, dmg: 1.11 }, // scripts/tune-pressure.ts
+    ui: { frame: 'tech', fx: 'sparks', accent: '#facc15', accent2: '#818cf8', font: 'mono', mood: '방전 구역' },
     art: { scene: 'gate/rift/scene' },
     glyph: '🌀',
   },
@@ -593,6 +609,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.33, dmg: 1.73 }, // scripts/tune-pressure.ts
+    ui: { frame: 'metal', fx: 'embers', accent: '#f97316', accent2: '#ef4444', mood: '쇳물과 불티' },
     art: { scene: 'gate/foundry/scene' },
     glyph: '🏭',
   },
@@ -628,6 +645,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.82, dmg: 2 }, // scripts/tune-pressure.ts
+    ui: { frame: 'gothic', fx: 'motes', accent: '#fcd34d', accent2: '#a78bfa', font: 'serif', mood: '촛불과 장미창' },
     art: { scene: 'gate/cathedral/scene' },
     glyph: '⛪',
   },
@@ -661,6 +679,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 3.31, dmg: 2.27 }, // scripts/tune-pressure.ts
+    ui: { frame: 'ice', fx: 'snow', accent: '#7dd3fc', accent2: '#e0f2fe', mood: '영하 60도' },
     art: { scene: 'gate/glacier/scene' },
     glyph: '🧊',
   },
@@ -698,6 +717,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.08, dmg: 1.6 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'embers', accent: '#fb923c', accent2: '#dc2626', mood: '용암 둥지' },
     art: { scene: 'gate/nest/scene' },
     glyph: '🐉',
   },
@@ -732,6 +752,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.77, dmg: 1.97 }, // scripts/tune-pressure.ts
+    ui: { frame: 'stone', fx: 'fog', accent: '#93c5fd', accent2: '#facc15', mood: '구름 위 폐허' },
     art: { scene: 'gate/citadel/scene' },
     glyph: '🏰',
   },
@@ -766,6 +787,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 2.28, dmg: 1.7 }, // scripts/tune-pressure.ts
+    ui: { frame: 'void', fx: 'motes', accent: '#a855f7', accent2: '#ef4444', mood: '끝없는 어둠' },
     art: { scene: 'gate/abyssgate/scene' },
     glyph: '🕯',
   },
@@ -804,6 +826,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 3.02, dmg: 2.11 }, // scripts/tune-pressure.ts
+    ui: { frame: 'gothic', fx: 'dust', accent: '#f59e0b', accent2: '#be123c', font: 'serif', mood: '죽은 왕국' },
     art: { scene: 'gate/throne/scene' },
     glyph: '🪑',
   },
@@ -839,6 +862,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 5.28, dmg: 3.36 }, // scripts/tune-pressure.ts
+    ui: { frame: 'void', fx: 'shards', accent: '#d946ef', accent2: '#22d3ee', mood: '어긋난 시간' },
     art: { scene: 'gate/void/scene' },
     glyph: '🌑',
   },
@@ -877,6 +901,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 5.09, dmg: 3.25 }, // scripts/tune-pressure.ts
+    ui: { frame: 'void', fx: 'shards', accent: '#fde047', accent2: '#ffffff', font: 'serif', mood: '정점의 빛' },
     art: { scene: 'gate/apex/scene' },
     glyph: '🜏',
   },
@@ -913,6 +938,7 @@ export const GATES: GateDef[] = [
       ],
     },
     pressure: { hp: 6.36, dmg: 3.95 }, // scripts/tune-pressure.ts
+    ui: { frame: 'void', fx: 'embers', accent: '#f43f5e', accent2: '#f97316', mood: '세계의 상처' },
     art: { scene: 'gate/calamity/scene' },
     glyph: '🌌',
   },

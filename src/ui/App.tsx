@@ -5,6 +5,8 @@ import type { GameState } from '../core/game.ts';
 import { deleteSave, exportSave, importSave, isUsingTemporaryStorage } from '../core/save.ts';
 import { Bar, RankBadge } from './components/Bars.tsx';
 import { Moments } from './components/Moments.tsx';
+import { gateThemeClass, gateThemeVars } from './gateTheme.tsx';
+import { registry } from '../core/registry.ts';
 import { Awakening } from './screens/Awakening.tsx';
 import { Gates } from './screens/Gates.tsx';
 import { Inventory } from './screens/Inventory.tsx';
@@ -36,9 +38,13 @@ export function App(): React.ReactElement {
   if (!game) return <Awakening />;
 
   const inCombat = game.run?.phase === 'combat';
+  // 게이트 안에 있는 동안은 앱 전체가 그 게이트의 테마를 입는다
+  const runGate = game.run ? registry.gates.get(game.run.gateId) : undefined;
+  const runTheme = gateThemeClass(runGate?.ui);
+  const runVars = gateThemeVars(runGate?.ui);
 
   return (
-    <div className="app">
+    <div className={`app ${runTheme}`} style={runVars}>
       <TopBar game={game} />
 
       <main className="app__main">

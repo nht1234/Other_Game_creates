@@ -25,6 +25,7 @@ import { store } from '../store.ts';
 import { Battle } from './Battle.tsx';
 import { Explore } from './Explore.tsx';
 import { Hub } from './Hub.tsx';
+import { gateThemeClass, gateThemeVars } from '../gateTheme.tsx';
 
 export function Gates({ game }: { game: GameState }): React.ReactElement {
   const run = game.run;
@@ -186,18 +187,23 @@ function RankSection({ rank, game }: { rank: Rank; game: GameState }): React.Rea
                   'gate-card',
                   check.ok ? '' : 'gate-card--locked',
                   surging ? 'gate-card--surge' : '',
+                  gate.ui ? `gt-card ${gateThemeClass(gate.ui)}` : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
+                style={gateThemeVars(gate.ui)}
               >
-                <Art
-                  refs={gate.art}
-                  slot="scene"
-                  glyph={gate.glyph}
-                  tint={RANK_TINT[gate.rank]}
-                  label={gate.name}
-                  className="gate-card__art"
-                />
+                <div className="gate-card__frame">
+                  <Art
+                    refs={gate.art}
+                    slot="scene"
+                    glyph={gate.glyph}
+                    tint={RANK_TINT[gate.rank]}
+                    label={gate.name}
+                    className="gate-card__art"
+                  />
+                  {gate.ui && <span className="gate-card__mood">{gate.ui.mood}</span>}
+                </div>
                 <div className="gate-card__body">
                   <div className="gate-card__title">
                     <RankBadge rank={gate.rank} />

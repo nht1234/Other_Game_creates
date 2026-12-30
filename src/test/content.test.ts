@@ -206,3 +206,27 @@ describe('게이트 데이터 규약', () => {
     }
   });
 });
+
+describe('게이트 화면 테마', () => {
+  it('모든 게이트가 테마를 갖고, 색은 #rrggbb 다', () => {
+    registerContent({ force: true });
+    for (const gate of registry.gates.all()) {
+      expect(gate.ui, gate.id).toBeDefined();
+      expect(gate.ui?.accent, gate.id).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(gate.ui?.accent2, gate.id).toMatch(/^#[0-9a-f]{6}$/i);
+      expect((gate.ui?.mood ?? '').length, gate.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('같은 등급 안에서 이웃한 게이트끼리 테마가 똑같지 않다', () => {
+    registerContent({ force: true });
+    const gates = registry.gates.all();
+    for (let i = 1; i < gates.length; i += 1) {
+      const a = gates[i - 1]?.ui;
+      const b = gates[i]?.ui;
+      if (!a || !b || gates[i - 1]?.rank !== gates[i]?.rank) continue;
+      expect(`${a.frame}/${a.fx}/${a.accent}`, gates[i]?.id).not.toBe(`${b.frame}/${b.fx}/${b.accent}`);
+    }
+  });
+});
+

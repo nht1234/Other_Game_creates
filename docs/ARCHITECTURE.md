@@ -176,6 +176,14 @@ syncToEngine()           다 재생하면 엔진 최종값으로 맞춰 오차�
 - 아트 매니페스트 항목의 `framing`(`bust`/`full`)과 `facing`(`left`/`right`/`front`)을 장면이 읽는다.
   상반신은 소환진 위에 띄우고, 아군은 오른쪽·적은 왼쪽을 보게 뒤집는다.
 
+### 게이트 테마
+
+`GateDef.ui` (`core/dungeon.ts` 의 `GateUi`: frame · fx · accent · accent2 · font · mood) 는 데이터일 뿐이다.
+`ui/gateTheme.tsx` 가 그걸 CSS 변수(`--accent`, `--accent-2`)와 클래스(`gt gt--frame-* gt--font-*`)로 바꾸고,
+`App` 이 공략 중에 `.app` 에 붙인다 — 그래서 기존 화면(상단 바·탭·버튼)이 손대지 않아도 강조색을 따른다.
+입자는 `GateFxLayer` 가 무대 안에 한 장 깔고(`.gate-fx--*`), 목록 카드는 같은 함수로 미리보기를 입는다.
+새 게이트는 `ui` 를 꼭 넣는다 (`content.test.ts` 가 검사한다).
+
 ### 화풍 레이어
 
 `ui/styles.css` 가 배치와 기능을, `ui/anime.css` 가 '애니풍으로 보이는 방식'을 맡는다

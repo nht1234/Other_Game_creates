@@ -20,6 +20,7 @@ import { Bar, Chip, RankBadge } from '../components/Bars.tsx';
 import { usePrefs } from '../prefs.ts';
 import { store } from '../store.ts';
 import { currentDerived } from '../../core/hunter.ts';
+import { GateFxLayer } from '../gateTheme.tsx';
 
 interface Spot {
   x: number;
@@ -84,6 +85,7 @@ export function Explore({ game }: { game: GameState }): React.ReactElement {
             className="scene2d__bg explore__bg"
           />
           <span className="scene2d__floor" aria-hidden="true" />
+          <GateFxLayer ui={gate.ui} />
 
           {showChoices &&
             run.choices.map((choice, i) => (
